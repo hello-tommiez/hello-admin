@@ -8,15 +8,26 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Project · Tam Nguyen Hong" />
     <meta property="og:description" content="Portfolio and resume of Tam Nguyen Hong (TM Studio) — product design, design systems and AI-assisted UI." />
-    <link rel="icon" href="/assets/site/img/monogram.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Inter:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/site/site.css" />
-    <script type="module" src="/assets/site/project.js"></script>
+    <script>
+      // 404.html được GitHub Pages trả về ở mọi độ sâu (vd. /hello-admin/portfolio/<slug>/),
+      // nên phải tự tìm gốc site: phần đường dẫn đứng trước "/portfolio/".
+      (function () {
+        var m = location.pathname.match(/^(.*?\/)portfolio\//);
+        var base = m ? m[1] : '/';
+        var a = base + 'assets/site/';
+        document.write(
+          '<link rel="icon" href="' + a + 'img/monogram.svg" type="image/svg+xml" />' +
+          '<link rel="stylesheet" href="' + a + 'site.css" />' +
+          '<script type="module" src="' + a + 'project.js"><\/script>'
+        );
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>

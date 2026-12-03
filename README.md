@@ -79,7 +79,7 @@ assets/site/
 - Link project: `/portfolio/<slug>/`. Next project = 2 project kế tiếp theo thứ tự trên trang Portfolio (featured → more).
 - Màu project (`color` trong CMS) đổi toàn bộ màu nhấn của trang detail (badge, tile, ô gallery, outcome).
 - Banner TM's System: nếu CMS chưa có ảnh banner thì website tự dựng banner bằng code theo thiết kế; có ảnh thì dùng ảnh.
-- Đường dẫn file dùng `/assets/...` tuyệt đối → site cần chạy ở gốc domain (đúng với `hello-tommiez.github.io`).
+- Đường dẫn file là tương đối (404.html tự tìm gốc site) → chạy được cả ở gốc domain lẫn trong thư mục repo, ví dụ `hello-tommiez.github.io/hello-admin/`. Nhớ để `repo` và `siteUrl` trong `admin/config.js` khớp với repo thật.
 
 ## Chạy thử local
 
