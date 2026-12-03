@@ -60,13 +60,34 @@ const { items: projects } = await fetch('/content/projects.json').then((r) => r.
 
 Schema xem trong `admin/js/seed.js` (đây cũng là dữ liệu ban đầu trong `content/`).
 
+## Website public (About · Portfolio · Project)
+
+Dựng theo Figma *TM · Resume - Portfolio* (About, Portfolio · Overview, Portfolio · Perfima). HTML + JS thuần, không build; đọc dữ liệu từ `content/*.json` nên mọi chỉnh sửa trong CMS hiện ra sau khi GitHub Pages build xong.
+
+```
+index.html                 ← About (home)       · content/about.json (+ projects.json cho thẻ project)
+portfolio/index.html       ← Portfolio overview · content/portfolio.json + projects.json
+portfolio/project/index.html  ← Project detail (?p=<slug>)
+404.html                   ← GitHub Pages trả file này cho /portfolio/<slug>/ → mở đúng project
+assets/site/
+  site.css                 ← token + layout (desktop 1440 · tablet · mobile 390)
+  site.js                  ← đọc JSON, header/footer, menu mobile, card project, escape HTML
+  about.js, portfolio.js, project.js
+  img/                     ← logo, icon, hình banner TM's System
+```
+
+- Link project: `/portfolio/<slug>/`. Next project = 2 project kế tiếp theo thứ tự trên trang Portfolio (featured → more).
+- Màu project (`color` trong CMS) đổi toàn bộ màu nhấn của trang detail (badge, tile, ô gallery, outcome).
+- Banner TM's System: nếu CMS chưa có ảnh banner thì website tự dựng banner bằng code theo thiết kế; có ảnh thì dùng ảnh.
+- Đường dẫn file dùng `/assets/...` tuyệt đối → site cần chạy ở gốc domain (đúng với `hello-tommiez.github.io`).
+
 ## Chạy thử local
 
 ```bash
 node .claude/serve.mjs
 ```
 
-Mở http://localhost:8788/admin/?demo — **chế độ demo** đọc `content/*.json` local, không cần token, và Save không ghi gì lên GitHub.
+Website: http://localhost:8788/ · CMS: http://localhost:8788/admin/?demo — **chế độ demo** đọc `content/*.json` local, không cần token, và Save không ghi gì lên GitHub.
 
 ## Ghi chú
 
