@@ -1,0 +1,215 @@
+// Lõi dùng chung cho website public: đọc content/*.json (do CMS /admin ghi), dựng header/footer.
+// Không framework, không bước build — chạy thẳng trên GitHub Pages.
+
+/** Gốc website, suy ra từ vị trí file này: /assets/site/site.js → / */
+export const ROOT = new URL('../../', import.meta.url);
+const ASSETS = new URL('./img/', import.meta.url);
+export const asset = (name) => new URL(name, ASSETS).href;
+
+// ---------- HTML an toàn ----------
+const RAW = Symbol('raw');
+export const raw = (s) => ({ [RAW]: String(s) });
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
+const out = (v) => {
+  if (v == null || v === false || v === true) return '';
+  if (Array.isArray(v)) return v.map(out).join('');
+  if (typeof v === 'object' && RAW in v) return v[RAW];
+  return esc(v);
+};
+/** Tagged template: mọi giá trị chèn vào đều được escape, trừ html`` lồng nhau / raw(). */
+export const html = (strings, ...values) =>
+  raw(strings.reduce((acc, s, i) => acc + s + (i < values.length ? out(values[i]) : ''), ''));
+export const render = (el, tpl) => (el.innerHTML = out(tpl));
+
+// ---------- URL ----------
+/** Đường dẫn trong repo ("assets/uploads/…") → URL đầy đủ. Giữ nguyên http(s)/data. */
+export const media = (path) => {
+  if (!path) return '';
+  if (/^(https?:|data:)/i.test(path)) return path;
+  return new URL(String(path).replace(/^\/+/, ''), ROOT).href;
+};
+/** Link do CMS nhập: chặn javascript:, đường dẫn tương đối tính từ gốc website. */
+export const href = (url) => {
+  const u = String(url || '').trim();
+  if (!u) return '';
+  if (/^(javascript|vbscript|data):/i.test(u)) return '';
+  if (/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(u)) return u;
+  if (u.startsWith('/')) return new URL(u.slice(1), ROOT).href;
+  return new URL(u, ROOT).href;
+};
+export const isExternal = (url) => /^https?:/i.test(url) && !String(url).startsWith(ROOT.origin);
+export const extAttrs = (url) => (isExternal(url) ? raw(' target="_blank" rel="noopener"') : '');
+export const ensureHttps = (u) => (!u ? '' : /^[a-z]+:/i.test(u) ? u : `https://${u.replace(/^\/+/, '')}`);
+
+export const PAGES = { about: ROOT.href, portfolio: new URL('portfolio/', ROOT).href };
+export const projectUrl = (slug) => new URL(`portfolio/${encodeURIComponent(slug)}/`, ROOT).href;
+
+// ---------- Dữ liệu ----------
+const getJSON = (name) =>
+  fetch(new URL(`content/${name}.json`, ROOT), { cache: 'no-cache' }).then((r) => {
+    if (!r.ok) throw new Error(`Không tải được content/${name}.json (${r.status})`);
+    return r.json();
+  });
+
+/** Tải các file content cần cho trang. Trả về { site, about, portfolio, projects } (tuỳ yêu cầu). */
+export async function loadContent(names) {
+  const list = await Promise.all(names.map(getJSON));
+  const data = Object.fromEntries(names.map((n, i) => [n, list[i]]));
+  if (data.projects) data.projects = data.projects.items || [];
+  return data;
+}
+export const findProject = (projects, slug) => projects.find((p) => p.slug === slug);
+
+// ---------- Mảnh UI dùng chung ----------
+export const Img = (src, { alt = '', cls = 'cover-img', label = '', eager = false } = {}) =>
+  src
+    ? html`<img class="${cls}" src="${media(src)}" alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" />`
+    : html`<div class="${`ph ${cls}`}" role="img" aria-label="${alt || label}">${label}</div>`;
+
+export const Lines = (text = '') =>
+  String(text)
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((l) => html`<p>${l}</p>`);
+
+export const Tags = (items = [], cls = 'tag') =>
+  items.filter(Boolean).length ? html`<div class="row-8">${items.filter(Boolean).map((t) => html`<span class="${cls}">${t}</span>`)}</div>` : '';
+
+export const Button = ({ label, url, variant = 'primary', size = 'lg', icon = '' }) => {
+  const link = href(url);
+  if (!label) return '';
+  const cls = `btn btn--${variant}${size === 'md' ? '' : ` btn--${size}`}`;
+  return link
+    ? html`<a class="${cls}" href="${link}"${extAttrs(link)}>${label}${icon}</a>`
+    : html`<span class="${cls}">${label}${icon}</span>`;
+};
+
+/** Card project. layout: 'v' (ảnh trên) | 'h' (ảnh trái, dùng cho Next project) */
+export const ProjectCard = (p, layout = 'v') =>
+  p
+    ? html`<article class="${`p-card${layout === 'h' ? ' p-card--h' : ''}`}">
+        <div class="p-card__media">${Img(p.cover, { label: '' })}</div>
+        <div class="p-card__body">
+          ${p.category && html`<p class="p-card__eyebrow">${p.category}</p>`}
+          <h3 class="p-card__title"><a href="${projectUrl(p.slug)}">${p.name}</a></h3>
+          ${p.summary && html`<p class="p-card__desc">${p.summary}</p>`}
+        </div>
+      </article>`
+    : '';
+
+// ---------- Header / Footer ----------
+const ICON_MENU = raw(
+  '<svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+);
+const ICON_CLOSE = raw(
+  '<svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+);
+
+const menuUrl = (name) => {
+  const key = String(name).trim().toLowerCase();
+  if (PAGES[key]) return PAGES[key];
+  return new URL(`${key.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/`, ROOT).href;
+};
+
+function Header(g, current) {
+  const items = (g.menu || []).map((name) => ({ name, url: menuUrl(name), active: name.toLowerCase() === current }));
+  const logo = html`<a class="logo" href="${PAGES.about}" aria-label="TM Studio — About">
+    <img class="logo-mono" src="${asset('monogram.svg')}" alt="" />
+    <img class="logo-word" src="${asset('wordmark.svg')}" alt="" />
+  </a>`;
+  const cv = g.cv && g.headerButton ? Button({ label: g.headerButton, url: g.cv, size: 'md' }) : '';
+  return html`<header class="site-header wrap">
+      ${logo}
+      <nav class="site-nav" aria-label="Main">
+        ${items.map(
+          (i) =>
+            html`<a class="${`btn ${i.active ? 'btn--secondary' : 'btn--ghost'}`}" href="${i.url}" ${i.active ? raw('aria-current="page"') : ''}>${i.name}</a>`,
+        )}
+      </nav>
+      ${cv}
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        ${ICON_MENU}${ICON_CLOSE}
+      </button>
+    </header>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu">
+      ${items.map((i) => html`<a class="m-link" href="${i.url}" ${i.active ? raw('aria-current="page"') : ''}>${i.name}</a>`)}
+      ${g.cv && g.headerButton ? Button({ label: g.headerButton, url: g.cv }) : ''}
+    </nav>`;
+}
+
+function Footer(g) {
+  const mail = g.email ? `mailto:${g.email}` : '';
+  const li = ensureHttps(g.linkedin);
+  return html`<footer class="site-footer wrap">
+    <p>${g.copyright}</p>
+    <nav aria-label="Contact">
+      ${mail && html`<a href="${mail}">Email</a>`}
+      ${li && html`<a href="${li}" target="_blank" rel="noopener">LinkedIn</a>`}
+    </nav>
+  </footer>`;
+}
+
+function wireMenu() {
+  const btn = document.querySelector('.menu-btn');
+  if (!btn) return;
+  const set = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  btn.addEventListener('click', () => set(!document.body.classList.contains('menu-open')));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && set(false));
+  document.querySelectorAll('.mobile-menu a').forEach((a) => a.addEventListener('click', () => set(false)));
+  matchMedia('(min-width: 768px)').addEventListener('change', (e) => e.matches && set(false));
+}
+
+function setMeta(seo = {}, title) {
+  document.title = title || seo.title || document.title;
+  const set = (sel, attr, val) => {
+    if (!val) return;
+    let m = document.head.querySelector(sel);
+    if (!m) {
+      m = document.createElement('meta');
+      const [k, v] = sel.match(/\[(\w+)="([^"]+)"\]/).slice(1);
+      m.setAttribute(k, v);
+      document.head.appendChild(m);
+    }
+    m.setAttribute(attr, val);
+  };
+  set('meta[name="description"]', 'content', seo.description);
+  set('meta[property="og:title"]', 'content', document.title);
+  set('meta[property="og:description"]', 'content', seo.description);
+  if (seo.ogImage) set('meta[property="og:image"]', 'content', media(seo.ogImage));
+  const icon = document.head.querySelector('link[rel="icon"]');
+  if (icon) icon.href = seo.favicon ? media(seo.favicon) : asset('monogram.svg');
+}
+
+/**
+ * Dựng 1 trang: tải content, vẽ header + main + footer.
+ * @param {{ page: 'about'|'portfolio', needs: string[], main: (data) => ({ body, title?, theme? }) }} opts
+ */
+export async function mount({ page, needs, main }) {
+  const app = document.getElementById('app');
+  render(app, html`<div class="page-state" role="status"><div class="spinner"></div></div>`);
+  let data;
+  try {
+    data = await loadContent(['site', ...needs.filter((n) => n !== 'site')]);
+  } catch (err) {
+    console.error(err);
+    render(app, html`<div class="page-state"><p>Couldn’t load this page. Please try again later.</p></div>`);
+    return;
+  }
+  const g = data.site.general || {};
+  const result = main(data);
+  render(
+    app,
+    html`${Header(g, page)}
+      <main id="main" ${result.theme ? raw(`data-theme="${esc(result.theme)}"`) : ''}>${result.body}</main>
+      ${Footer(g)}`,
+  );
+  setMeta(data.site.seo, result.title);
+  wireMenu();
+  result.after?.();
+}
