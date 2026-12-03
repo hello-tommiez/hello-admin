@@ -409,11 +409,25 @@
         "rows": []
       },
       "demo": {
-        "sections": [],
+        "sections": [
+          {
+            "badge": "Design",
+            "title": "From research to 150+ screens.",
+            "tags": [
+              "Wireframes",
+              "150+ screens",
+              "AI companion · Permi",
+              "11 nudge types",
+              "Built on TM's System",
+              "EN · VN"
+            ],
+            "rows": []
+          }
+        ],
         "outcome": {
           "badge": "Outcome",
-          "title": "",
-          "description": "",
+          "title": "Ready for real users.",
+          "description": "150+ screens across five modules, built 100% on TM's System. Next: 5–8 interviews, a survey and usability tests on voice logging.",
           "image": ""
         }
       }
