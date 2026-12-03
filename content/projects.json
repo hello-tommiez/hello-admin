@@ -325,7 +325,7 @@
     {
       "slug": "perfima",
       "color": "yellow",
-      "eyebrow": "",
+      "eyebrow": "a",
       "name": "Perfima - AI Finance Companion",
       "summary": "A finance app for people who never track. Say what you spent, and Permi, the AI companion, does the rest.",
       "company": "",
