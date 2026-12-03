@@ -1,0 +1,228 @@
+import config from '../config.js';
+import { GitHub, DemoGitHub } from './github.js';
+import { seed } from './seed.js';
+
+const TOKEN_KEY = 'tm-cms-token';
+const FILES = ['site', 'about', 'portfolio', 'projects'];
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+export const store = {
+  config,
+  gh: null,
+  user: null,
+  status: 'boot', // boot | login | loading | ready
+  content: {},
+  original: {}, // JSON string đã có trên repo (null = file chưa tồn tại)
+  uploads: new Map(), // path trong repo -> { dataUrl, base64 }
+  saving: false,
+  toast: null,
+  listeners: new Set(),
+
+  subscribe(fn) {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  },
+  emit() {
+    this.listeners.forEach((fn) => fn());
+  },
+  /** Gọi sau mỗi lần sửa content để re-render. */
+  touch() {
+    this.emit();
+  },
+
+  notify(message, kind = 'info', ms = 5000) {
+    const toast = { message, kind, id: Date.now() };
+    this.toast = toast;
+    this.emit();
+    if (ms) {
+      setTimeout(() => {
+        if (this.toast === toast) {
+          this.toast = null;
+          this.emit();
+        }
+      }, ms);
+    }
+  },
+
+  // ---------- Auth ----------
+  savedToken() {
+    try {
+      return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+    } catch {
+      return null;
+    }
+  },
+
+  async login(token, remember) {
+    const gh = new GitHub(token.trim(), config);
+    let user, repo;
+    try {
+      user = await gh.getUser();
+    } catch (e) {
+      throw new Error(e.status === 401 ? 'Token không hợp lệ hoặc đã hết hạn.' : e.message);
+    }
+    if (config.allowedUsers.length && !config.allowedUsers.map((u) => u.toLowerCase()).includes(user.login.toLowerCase())) {
+      throw new Error(`Tài khoản @${user.login} không có quyền vào CMS này.`);
+    }
+    try {
+      repo = await gh.getRepo();
+    } catch (e) {
+      throw new Error(
+        e.status === 404
+          ? `Token không truy cập được repo ${config.owner}/${config.repo}. Kiểm tra mục "Repository access".`
+          : e.message,
+      );
+    }
+    if (repo.permissions && !repo.permissions.push) {
+      throw new Error(`@${user.login} không có quyền ghi vào ${config.owner}/${config.repo}.`);
+    }
+    try {
+      sessionStorage.setItem(TOKEN_KEY, token.trim());
+      if (remember) localStorage.setItem(TOKEN_KEY, token.trim());
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch {}
+    this.gh = gh;
+    this.user = user;
+    await this.load();
+  },
+
+  logout() {
+    if (this.isDirty() && !confirm('Có thay đổi chưa lưu. Vẫn đăng xuất?')) return;
+    try {
+      sessionStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(TOKEN_KEY);
+    } catch {}
+    this.gh = null;
+    this.user = null;
+    this.content = {};
+    this.original = {};
+    this.uploads.clear();
+    this.status = 'login';
+    this.emit();
+  },
+
+  async boot() {
+    if (new URLSearchParams(location.search).has('demo')) {
+      this.gh = new DemoGitHub(config);
+      this.user = await this.gh.getUser();
+      await this.load();
+      this.notify('Chế độ demo: Save sẽ không ghi lên GitHub.', 'info', 6000);
+      return;
+    }
+    const token = this.savedToken();
+    if (!token) {
+      this.status = 'login';
+      return this.emit();
+    }
+    try {
+      this.status = 'loading';
+      this.emit();
+      await this.login(token, !!localStorage.getItem(TOKEN_KEY));
+    } catch (e) {
+      try {
+        sessionStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(TOKEN_KEY);
+      } catch {}
+      this.status = 'login';
+      this.notify(e.message, 'error');
+    }
+  },
+
+  // ---------- Content ----------
+  filePath(key) {
+    return `${config.contentDir}/${key}.json`;
+  },
+
+  async load() {
+    this.status = 'loading';
+    this.emit();
+    const results = await Promise.all(FILES.map((k) => this.gh.readJson(this.filePath(k))));
+    this.missing = [];
+    FILES.forEach((k, i) => {
+      const data = results[i];
+      if (data) {
+        this.content[k] = data;
+        this.original[k] = JSON.stringify(data);
+      } else {
+        this.content[k] = clone(seed[k]);
+        this.original[k] = null;
+        this.missing.push(k);
+      }
+    });
+    this.uploads.clear();
+    this.status = 'ready';
+    this.emit();
+  },
+
+  isDirty(key) {
+    if (key) return JSON.stringify(this.content[key]) !== this.original[key];
+    return FILES.some((k) => this.isDirty(k)) || this.pendingUploads().length > 0;
+  },
+
+  /** Ảnh đã chọn nhưng chưa commit, và vẫn còn được dùng trong content. */
+  pendingUploads() {
+    const all = JSON.stringify(this.content);
+    return [...this.uploads.keys()].filter((p) => !this.uploads.get(p).committed && all.includes(JSON.stringify(p)));
+  },
+
+  async save() {
+    if (this.saving || !this.isDirty()) return;
+    this.saving = true;
+    this.emit();
+    try {
+      const changed = FILES.filter((k) => this.isDirty(k));
+      const images = this.pendingUploads();
+      const files = [
+        ...changed.map((k) => ({ path: this.filePath(k), text: JSON.stringify(this.content[k], null, 2) + '\n' })),
+        ...images.map((p) => ({ path: p, base64: this.uploads.get(p).base64 })),
+      ];
+      const parts = [...changed, ...(images.length ? [`${images.length} ảnh`] : [])];
+      const commit = await this.gh.commit(files, `cms: cập nhật ${parts.join(', ')}`);
+      changed.forEach((k) => (this.original[k] = JSON.stringify(this.content[k])));
+      // Giữ dataURL để hiển thị đến khi Pages build xong, nhưng đánh dấu đã commit.
+      images.forEach((p) => (this.uploads.get(p).committed = true));
+      this.missing = [];
+      this.notify(`Đã lưu · commit ${commit.sha.slice(0, 7)} — website build lại sau ~1–2 phút.`, 'success', 7000);
+    } catch (e) {
+      const conflict = e.status === 409 || e.status === 422;
+      this.notify(
+        conflict ? 'Repo vừa có commit khác. Thử Save lại.' : `Lưu thất bại: ${e.message}`,
+        'error',
+        9000,
+      );
+    } finally {
+      this.saving = false;
+      this.emit();
+    }
+  },
+
+  // ---------- Ảnh ----------
+  addUpload(path, dataUrl) {
+    this.uploads.set(path, { dataUrl, base64: dataUrl.split(',')[1], committed: false });
+  },
+
+  imgUrl(path) {
+    if (!path) return '';
+    if (/^(https?:|data:)/.test(path)) return path;
+    const u = this.uploads.get(path);
+    if (u) return u.dataUrl;
+    return `https://raw.githubusercontent.com/${config.owner}/${config.repo}/${config.branch}/${path}`;
+  },
+
+  // ---------- Helpers ----------
+  get projects() {
+    return this.content.projects?.items || [];
+  },
+  project(slug) {
+    return this.projects.find((p) => p.slug === slug);
+  },
+};
+
+/** Binding cho input: obj[key] <-> value */
+export const bind = (obj, key) => ({
+  value: obj[key] ?? '',
+  onChange: (v) => {
+    obj[key] = v;
+    store.touch();
+  },
+});

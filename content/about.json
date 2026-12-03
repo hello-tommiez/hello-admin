@@ -1,0 +1,179 @@
+{
+  "hero": {
+    "showBadge": true,
+    "badge": "Open to new opportunities",
+    "name": "Tam Nguyen Hong",
+    "title": "Product Designer (UI/UX) | Design Systems",
+    "intro": "Product designer, 5 years. Built design systems and led a 5-person team across a 124-module HRMS; now sole designer on QVID, an AI video product. I design from logic: challenge flows that cost users effort, back it with numbers, and keep systems consistent at scale.",
+    "portrait": "",
+    "primary": {
+      "label": "Download CV",
+      "href": "https://drive.google.com/file/d/1eGDQ2d-rOMRSDDbNGnFFDOh0oFwHhLI8/view?usp=drive_link"
+    },
+    "secondary": {
+      "label": "Get in touch",
+      "href": "https://mail.google.com/mail/?view=cm&fs=1&to=hello.tommiez@gmail.com"
+    }
+  },
+  "experiences": {
+    "title": "Experience",
+    "subtitle": "5+ years across outsourcing, enterprise and startup teams.",
+    "items": [
+      {
+        "role": "Product Designer",
+        "company": "OceanLabs JSC",
+        "period": "10/2025 – Now",
+        "description": "QVID: AI video platform for non-editors (30+ modules).\n• Sole designer for QVID, an AI video tool for non-editors, working with 1 BA and 3 devs.\n• Co-designed clip stitching to pass the 4–10s limit, then fixed character drift with per-character prompts.\n• Simplified inputs for non-editors: story plus style, or a UGC ad from 3 inputs (character, product, script).",
+        "project": "qvid",
+        "skills": [
+          "Product Design",
+          "Problem Framing",
+          "Artificial Intelligence",
+          "Prototyping",
+          "ProtoPie",
+          "Claude Skills"
+        ]
+      },
+      {
+        "role": "Design Lead",
+        "company": "Paydaes HRMS",
+        "period": "06/2024 – 10/2025",
+        "description": "HRMS and payroll platform for a Malaysian corporate group (124 modules).\n• Led up to 5 designers: set design rules, onboarded them to the design system, and reviewed every module before client handoff.\n• Built the design system at kickoff, so one change syncs across 124 modules instead of editing screens one by one.\n• Persuaded client to replace Payslip drag-and-drop with multi-select and bulk swap, cutting steps 40% and requests 5 to 1.",
+        "project": "paydaes",
+        "skills": [
+          "Design Systems",
+          "Design Leadership",
+          "Stakeholder Management",
+          "Interaction Design",
+          "Design Review",
+          "Design Tokens",
+          "Team Leadership",
+          "Enterprise Software"
+        ]
+      },
+      {
+        "role": "UI/UX Designer",
+        "company": "Designveloper",
+        "period": "11/2023 – 06/2024",
+        "description": "Internal HRM web app for HR, PMs and POs; joined mid-build.\n• Owned design for an assessment platform: candidates take tests, HR reviews results on a dashboard.\n• Designed the Final Coding Task screen based on a survey of devs' workspace habits: requirement left, code and test right.\n• Rebuilt the design system (40+ components) to replace inconsistent legacy styles.",
+        "project": "hrm",
+        "skills": [
+          "Design Systems",
+          "Dashboards",
+          "Data-heavy UI",
+          "User Research",
+          "UI/UX Design"
+        ]
+      },
+      {
+        "role": "UI/UX Designer",
+        "company": "AMIT GROUP JSC",
+        "period": "01/2021 – 06/2023",
+        "description": "Outsourcing agency: web, mobile, SaaS, ERP for E-commerce, Healthcare, Education.\n• Designed BuyMed's payment flow with trust-building wording and clear step and success/failure feedback.\n• Mentored design interns on real client tasks, reviewing their work before handoff.",
+        "project": "",
+        "skills": [
+          "Interaction Design",
+          "Mentoring",
+          "UX Writing",
+          "UI/UX Design"
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "title": "Skills",
+    "groups": [
+      {
+        "name": "Product & Strategy",
+        "tags": [
+          "Product Thinking",
+          "Problem Framing",
+          "Competitive Analysis",
+          "Stakeholder Persuasion",
+          "Design Leadership"
+        ]
+      },
+      {
+        "name": "Design Execution",
+        "tags": [
+          "System Thinking",
+          "UX Writing",
+          "Design System & Tokens",
+          "Interaction Design / HCI",
+          "Data-heavy UI & Dashboard",
+          "Prototyping in Code"
+        ]
+      },
+      {
+        "name": "Tools",
+        "tags": [
+          "Figma",
+          "Claude",
+          "ProtoPie",
+          "Google Analytics",
+          "Jira",
+          "Google Sheet",
+          "Antigravity",
+          "HTML/CSS"
+        ]
+      }
+    ]
+  },
+  "education": {
+    "title": "Education & Certificates",
+    "items": [
+      {
+        "name": "Bachelor of Science in Information Technology (Software Engineering)",
+        "short": "B.S. Information Technology",
+        "issuer": "HUFLIT University",
+        "period": "2017 – 2021",
+        "details": "• Degree: Bachelor of Science (B.S.)\n• Major: Information Technology\n• Specialization: Software Engineering\n• Grade: 7.33/10",
+        "credential": "",
+        "tags": [
+          "CSS3",
+          "C#",
+          "HTML5",
+          "Python",
+          "Software Engineering Practices"
+        ]
+      },
+      {
+        "name": "Comprehensive UI/UX Design",
+        "short": "",
+        "issuer": "colorME Sài Gòn",
+        "period": "Issued 09/2022",
+        "details": "• Credential ID 101535",
+        "credential": "",
+        "tags": [
+          "Interaction Design",
+          "Figma",
+          "UI/UX Design",
+          "Wireframing"
+        ]
+      },
+      {
+        "name": "Google UX Design Certificate",
+        "short": "",
+        "issuer": "Coursera",
+        "period": "2026",
+        "details": "",
+        "credential": "",
+        "tags": []
+      }
+    ]
+  },
+  "contact": {
+    "title": "Let’s work together",
+    "email": "hello.tommiez@gmail.com",
+    "phone": "(+84) 389 297 320",
+    "address": "Ho Chi Minh City",
+    "primary": {
+      "label": "Email me",
+      "href": "https://mail.google.com/mail/?view=cm&fs=1&to=hello.tommiez@gmail.com"
+    },
+    "secondary": {
+      "label": "View portfolio",
+      "href": "/portfolio"
+    }
+  }
+}

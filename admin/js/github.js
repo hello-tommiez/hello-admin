@@ -1,0 +1,134 @@
+// Thin client cho GitHub REST API — chạy hoàn toàn trên trình duyệt.
+const API = 'https://api.github.com';
+
+export class GitHubError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}
+
+/**
+ * Chế độ demo (admin/?demo): đọc content/*.json cạnh thư mục admin, không ghi gì lên GitHub.
+ * Dùng để xem thử giao diện khi chạy local.
+ */
+export class DemoGitHub {
+  constructor(config) {
+    Object.assign(this, config);
+  }
+  async getUser() {
+    return { login: 'demo', avatar_url: '' };
+  }
+  async getRepo() {
+    return { permissions: { push: true } };
+  }
+  async readJson(path) {
+    const res = await fetch(`../${path}`, { cache: 'no-store' });
+    return res.ok ? res.json() : null;
+  }
+  async commit(files, message) {
+    console.info('[demo] commit bỏ qua:', message, files.map((f) => f.path));
+    await new Promise((r) => setTimeout(r, 400));
+    return { sha: 'demo000000' };
+  }
+}
+
+export class GitHub {
+  constructor(token, { owner, repo, branch }) {
+    this.token = token;
+    this.owner = owner;
+    this.repo = repo;
+    this.branch = branch;
+  }
+
+  get repoPath() {
+    return `/repos/${this.owner}/${this.repo}`;
+  }
+
+  async req(path, { method = 'GET', body, accept } = {}) {
+    const res = await fetch(API + path, {
+      method,
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+        Accept: accept || 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        ...(body ? { 'Content-Type': 'application/json' } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+      cache: 'no-store',
+    });
+    if (!res.ok) {
+      let msg = res.statusText;
+      try {
+        msg = (await res.json()).message || msg;
+      } catch {}
+      throw new GitHubError(res.status, msg);
+    }
+    if (res.status === 204) return null;
+    return accept && accept.includes('raw') ? res.text() : res.json();
+  }
+
+  getUser() {
+    return this.req('/user');
+  }
+
+  getRepo() {
+    return this.req(this.repoPath);
+  }
+
+  /** Đọc file JSON trong repo. Trả về null nếu file chưa tồn tại. */
+  async readJson(path) {
+    try {
+      const text = await this.req(
+        `${this.repoPath}/contents/${encodeURI(path)}?ref=${encodeURIComponent(this.branch)}`,
+        { accept: 'application/vnd.github.raw+json' },
+      );
+      return JSON.parse(text);
+    } catch (e) {
+      if (e.status === 404) return null;
+      throw e;
+    }
+  }
+
+  /**
+   * Ghi nhiều file trong MỘT commit (Git Data API).
+   * files: [{ path, text }] hoặc [{ path, base64 }]
+   */
+  async commit(files, message) {
+    const ref = await this.req(`${this.repoPath}/git/ref/heads/${encodeURIComponent(this.branch)}`);
+    const parentSha = ref.object.sha;
+    const parent = await this.req(`${this.repoPath}/git/commits/${parentSha}`);
+
+    const tree = [];
+    for (const f of files) {
+      const blob = await this.req(`${this.repoPath}/git/blobs`, {
+        method: 'POST',
+        body: { content: f.base64 ?? utf8ToBase64(f.text), encoding: 'base64' },
+      });
+      tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
+    }
+
+    const newTree = await this.req(`${this.repoPath}/git/trees`, {
+      method: 'POST',
+      body: { base_tree: parent.tree.sha, tree },
+    });
+    const newCommit = await this.req(`${this.repoPath}/git/commits`, {
+      method: 'POST',
+      body: { message, tree: newTree.sha, parents: [parentSha] },
+    });
+    await this.req(`${this.repoPath}/git/refs/heads/${encodeURIComponent(this.branch)}`, {
+      method: 'PATCH',
+      body: { sha: newCommit.sha },
+    });
+    return newCommit;
+  }
+}
