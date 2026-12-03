@@ -379,11 +379,10 @@
         "title": "Why money apps lose people by day 30.",
         "methods": [
           "Desk research",
+          "Market data",
           "Competitor audit",
-          "Proto-personas",
-          "How might we",
-          "Insight → decision",
-          "IA"
+          "3 proto-personas",
+          "How might we"
         ],
         "stats": [
           {
@@ -407,36 +406,7 @@
             "source": "Vero & Kadence, 2026"
           }
         ],
-        "rows": [
-          {
-            "template": "2-1",
-            "device": "laptop",
-            "cells": [
-              {
-                "image": "",
-                "caption": "Proto-personas"
-              },
-              {
-                "image": "",
-                "caption": "How might we"
-              }
-            ]
-          },
-          {
-            "template": "2",
-            "device": "laptop",
-            "cells": [
-              {
-                "image": "",
-                "caption": "Insight → decision"
-              },
-              {
-                "image": "",
-                "caption": "Information architecture"
-              }
-            ]
-          }
-        ]
+        "rows": []
       },
       "demo": {
         "sections": [],
