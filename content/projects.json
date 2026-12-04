@@ -324,32 +324,53 @@
     },
     {
       "slug": "perfima",
-      "color": "yellow",
-      "eyebrow": "",
+      "color": "purple",
+      "eyebrow": "Fintech · AI · 2023",
       "name": "Perfima - AI Finance Companion",
       "summary": "A finance app for people who never track. Say what you spent, and Permi, the AI companion, does the rest.",
-      "company": "",
-      "role": "",
-      "timeline": "",
-      "tools": "",
-      "heroDesktop": "",
-      "heroMobile": "",
-      "cover": "assets/uploads/projects/perfima-cover.jpg",
+      "company": "TM Studio (personal project)",
+      "role": "Product Designer",
+      "timeline": "Nov 2023",
+      "tools": "Figma, TM's System, Claude",
+      "heroDesktop": "assets/uploads/projects/perfima/hero-mx7n9cmr.png",
+      "heroMobile": "assets/uploads/projects/perfima/hero-m-mx7n9gao.png",
+      "cover": "assets/uploads/projects/perfima/cover-mx7na40o.png",
       "category": "FINTECH · AI",
-      "link": "",
+      "link": "/perfima",
       "howItWorks": {
-        "title": "",
-        "steps": []
+        "title": "One sentence, logged",
+        "steps": [
+          {
+            "name": "Speak",
+            "description": "“Trà sữa 45k, Phúc Long”"
+          },
+          {
+            "name": "Read",
+            "description": "Permi finds amount, name, category"
+          },
+          {
+            "name": "Ask",
+            "description": "Only for what is missing"
+          },
+          {
+            "name": "Logged",
+            "description": "Right wallet, under 3 seconds"
+          }
+        ]
       },
       "brief": {
-        "text": "",
-        "audience": [],
-        "challengeStat": "",
-        "challengeText": "",
+        "text": "Make money management effortless for people who never track.",
+        "audience": [
+          "Gen Z",
+          "Millennials",
+          "Vietnam first"
+        ],
+        "challengeStat": "3 sec",
+        "challengeText": "Forms take 30 seconds, so people quit. Logging had to fit in one breath, without asking for bank access.",
         "challengeSteps": [
-          "",
-          "",
-          ""
+          "Browse",
+          "Cart",
+          "Order"
         ]
       },
       "research": {
@@ -358,11 +379,10 @@
         "title": "Why money apps lose people by day 30.",
         "methods": [
           "Desk research",
+          "Market data",
           "Competitor audit",
-          "Proto-personas",
-          "How might we",
-          "Insight → decision",
-          "IA"
+          "3 proto-personas",
+          "How might we"
         ],
         "stats": [
           {
@@ -386,43 +406,43 @@
             "source": "Vero & Kadence, 2026"
           }
         ],
-        "rows": [
+        "rows": []
+      },
+      "demo": {
+        "sections": [
           {
-            "template": "2-1",
-            "device": "laptop",
-            "cells": [
+            "badge": "Design",
+            "title": "From research to 150+ screens.",
+            "tags": [
+              "Wireframes",
+              "150+ screens",
+              "AI companion · Permi",
+              "11 nudge types",
+              "Built on TM's System",
+              "EN · VN"
+            ],
+            "rows": [
               {
-                "image": "",
-                "caption": "Proto-personas"
-              },
-              {
-                "image": "",
-                "caption": "How might we"
-              }
-            ]
-          },
-          {
-            "template": "2",
-            "device": "laptop",
-            "cells": [
-              {
-                "image": "",
-                "caption": "Insight → decision"
-              },
-              {
-                "image": "",
-                "caption": "Information architecture"
+                "template": "2-1",
+                "device": "laptop",
+                "cells": [
+                  {
+                    "image": "",
+                    "caption": ""
+                  },
+                  {
+                    "image": "",
+                    "caption": ""
+                  }
+                ]
               }
             ]
           }
-        ]
-      },
-      "demo": {
-        "sections": [],
+        ],
         "outcome": {
           "badge": "Outcome",
-          "title": "",
-          "description": "",
+          "title": "Ready for real users.",
+          "description": "150+ screens across five modules, built 100% on TM's System. Next: 5–8 interviews, a survey and usability tests on voice logging.",
           "image": ""
         }
       }
