@@ -185,8 +185,13 @@ export const store = {
       this.notify(`Đã lưu · commit ${commit.sha.slice(0, 7)} — website build lại sau ~1–2 phút.`, 'success', 7000);
     } catch (e) {
       const conflict = e.status === 409 || e.status === 422;
+      const noWrite = e.status === 403 && /personal access token/i.test(e.message);
       this.notify(
-        conflict ? 'Repo vừa có commit khác. Thử Save lại.' : `Lưu thất bại: ${e.message}`,
+        conflict
+          ? 'Repo vừa có commit khác. Thử Save lại.'
+          : noWrite
+            ? `Lưu thất bại: token chưa có quyền ghi. Sửa token → Permissions → Contents: "Read and write" cho repo ${config.repo}, rồi đăng nhập lại.`
+            : `Lưu thất bại: ${e.message}`,
         'error',
         9000,
       );
