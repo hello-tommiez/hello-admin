@@ -129,20 +129,41 @@ export const store = {
   },
 
   // ---------- Content ----------
+  /** File CMS ghi vào (dataDir — không nằm trong folder code nên upload code không ghi đè). */
   filePath(key) {
+    return `${config.dataDir || config.contentDir}/${key}.json`;
+  },
+  /** File mặc định đi kèm code — chỉ đọc khi dataDir chưa có. */
+  defaultPath(key) {
     return `${config.contentDir}/${key}.json`;
+  },
+
+  async readFile(key) {
+    const data = await this.gh.readJson(this.filePath(key));
+    if (data) return { data, from: 'data' };
+    if (this.defaultPath(key) !== this.filePath(key)) {
+      const def = await this.gh.readJson(this.defaultPath(key));
+      if (def) return { data: def, from: 'content' };
+    }
+    return { data: null, from: null };
   },
 
   async load() {
     this.status = 'loading';
     this.emit();
-    const results = await Promise.all(FILES.map((k) => this.gh.readJson(this.filePath(k))));
+    const results = await Promise.all(FILES.map((k) => this.readFile(k)));
     this.missing = [];
+    this.legacy = [];
     FILES.forEach((k, i) => {
-      const data = results[i];
-      if (data) {
+      const { data, from } = results[i];
+      if (from === 'data') {
         this.content[k] = data;
         this.original[k] = JSON.stringify(data);
+      } else if (from === 'content') {
+        // Chưa có file trong dataDir: dùng dữ liệu cũ ở content/, Save sẽ ghi sang dataDir.
+        this.content[k] = data;
+        this.original[k] = null;
+        this.legacy.push(k);
       } else {
         this.content[k] = clone(seed[k]);
         this.original[k] = null;
@@ -182,6 +203,7 @@ export const store = {
       // Giữ dataURL để hiển thị đến khi Pages build xong, nhưng đánh dấu đã commit.
       images.forEach((p) => (this.uploads.get(p).committed = true));
       this.missing = [];
+      this.legacy = [];
       this.notify(`Đã lưu · commit ${commit.sha.slice(0, 7)} — website build lại sau ~1–2 phút.`, 'success', 7000);
     } catch (e) {
       const conflict = e.status === 409 || e.status === 422;

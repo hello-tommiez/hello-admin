@@ -197,8 +197,13 @@ function App() {
       ${view.tabs}
       ${store.missing?.length > 0 &&
       html`<div class="notice">
-        Repo chưa có ${store.missing.map((k) => html`<code>${store.config.contentDir}/${k}.json</code> `)}— đang dùng dữ liệu mẫu. Bấm
+        Repo chưa có ${store.missing.map((k) => html`<code>${store.filePath(k)}</code> `)}— đang dùng dữ liệu mẫu. Bấm
         <b>Save</b> để tạo.
+      </div>`}
+      ${store.legacy?.length > 0 &&
+      html`<div class="notice">
+        Đang đọc dữ liệu từ ${store.legacy.map((k) => html`<code>${store.defaultPath(k)}</code> `)}(file đi kèm code). Kiểm tra lại nội dung rồi bấm
+        <b>Save</b> một lần để chuyển sang <code>${store.config.dataDir}/</code> — từ đó upload code mới sẽ không ghi đè dữ liệu CMS.
       </div>`}
       <div class="body">${view.body}</div>
     </div>
