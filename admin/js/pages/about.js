@@ -59,7 +59,7 @@ const Experiences = ({ d }) => html`<${Split} title="Experiences" path="#experie
       <${Input} label="Vị trí" ...${bind(it, 'role')} />
       <${Input} label="Công ty" ...${bind(it, 'company')} />
       <${Input} label="Thời gian" placeholder="10/2025 – Now" ...${bind(it, 'period')} />
-      <${TextArea} label="Mô tả" hint="Mỗi dòng một ý. Dòng bắt đầu bằng • sẽ thành bullet." ...${bind(it, 'description')} />
+      <${TextArea} label="Mô tả" ...${bind(it, 'description')} />
       <${ProjectPicker} label="Project liên quan" list=${(it.projects ||= [])} />
       <${Tags} label="Kỹ năng" value=${it.skills} onChange=${touch(it, 'skills')} />
     `}
