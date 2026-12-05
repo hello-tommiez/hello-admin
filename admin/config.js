@@ -5,8 +5,12 @@ export default {
   repo: 'hello-admin',
   branch: 'main',
 
-  // Nơi CMS đọc/ghi dữ liệu và ảnh (đường dẫn trong repo)
+  // Nơi CMS GHI dữ liệu (đường dẫn trong repo). Thư mục này chỉ CMS tạo trên GitHub —
+  // KHÔNG để trong folder code local, nên upload code thủ công sẽ không ghi đè dữ liệu đã nhập.
+  dataDir: 'data',
+  // Dữ liệu mặc định (đi kèm code). CMS/website chỉ dùng khi dataDir chưa có file.
   contentDir: 'content',
+  // Thư mục ảnh upload từ CMS
   uploadsDir: 'assets/uploads',
 
   // URL website public (nút "Xem website" + preview link)
