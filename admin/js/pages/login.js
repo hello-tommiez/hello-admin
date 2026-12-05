@@ -1,7 +1,10 @@
 import { html, useState } from '../vendor/standalone.module.js';
 import { store } from '../store.js';
 import { Icon } from '../icons.js';
-import { Button } from '../ui.js';
+
+// Trang About của website (gốc site, admin nằm ở /admin/).
+const SITE_HOME = '../';
+const NEW_TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new';
 
 export function LoginPage() {
   const { owner, repo } = store.config;
@@ -12,7 +15,7 @@ export function LoginPage() {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!token.trim()) return;
+    if (!token.trim() || busy) return;
     setBusy(true);
     setError('');
     try {
@@ -26,55 +29,55 @@ export function LoginPage() {
     }
   };
 
-  const newTokenUrl = 'https://github.com/settings/personal-access-tokens/new';
-
+  // Thiết kế không có nút đăng nhập: nhấn Enter trong ô token để gửi (nút submit ẩn bên dưới).
   return html`<main class="login">
-    <form class="login-card" onSubmit=${submit}>
-      <div class="brand">
-        <span class="logo"><img src="assets/monogram.svg" alt="" class="logo-mono" /><img src="assets/wordmark.svg" alt="TM Studio" class="logo-word" /></span>
-        <span class="brand-host">${owner}.github.io</span>
-      </div>
-      <div>
+    <form class="login-card" onSubmit=${submit} aria-busy=${busy}>
+      <span class="logo login-logo">
+        <img src="assets/monogram.svg" alt="" class="logo-mono" />
+        <img src="assets/wordmark.svg" alt="TM Studio" class="logo-word" />
+      </span>
+
+      <div class="login-heading">
         <h1>Đăng nhập CMS</h1>
-        <p class="card-desc">Dùng GitHub token có quyền ghi vào repo <strong>${owner}/${repo}</strong>. Mỗi lần Save = 1 commit.</p>
+        <p>Dùng GitHub token có quyền ghi vào repo ${owner}/${repo}.</p>
       </div>
 
-      <div class="field">
-        <label class="field-label" for="token">GitHub token</label>
-        <div class=${`input ${error ? 'is-error' : ''}`}>
-          <span class="input-icon">${Icon.github(18)}</span>
-          <input
-            id="token"
-            type="password"
-            autocomplete="current-password"
-            placeholder="github_pat_…"
-            value=${token}
-            onInput=${(e) => setToken(e.target.value)}
-            autofocus
-          />
+      <div class="login-fields">
+        <div class="login-field">
+          <label class="field-label" for="token">GitHub token</label>
+          <div class=${`input input-lg ${error ? 'is-error' : ''}`}>
+            <span class="input-icon">${Icon.github(20)}</span>
+            <input
+              id="token"
+              type="password"
+              autocomplete="current-password"
+              placeholder="github_pat_..."
+              value=${token}
+              onInput=${(e) => setToken(e.target.value)}
+              disabled=${busy}
+              aria-invalid=${!!error}
+              aria-describedby=${error ? 'token-msg' : busy ? 'token-busy' : undefined}
+              autofocus
+            />
+          </div>
+          ${error && html`<p id="token-msg" class="field-hint is-error" role="alert">${error}</p>`}
+          ${busy && html`<p id="token-busy" class="field-hint" role="status">Đang kiểm tra token…</p>`}
         </div>
-        ${error && html`<p class="field-hint is-error" role="alert">${error}</p>`}
+
+        <label class="checkbox">
+          <input type="checkbox" checked=${remember} onChange=${(e) => setRemember(e.target.checked)} />
+          Ghi nhớ đăng nhập
+        </label>
       </div>
 
-      <label class="checkbox">
-        <input type="checkbox" checked=${remember} onChange=${(e) => setRemember(e.target.checked)} />
-        Ghi nhớ trên máy này
-      </label>
+      <button type="submit" class="sr-only" tabindex="-1">Đăng nhập</button>
 
-      <${Button} size="lg" type="submit" class="btn-block" disabled=${busy || !token.trim()}>
-        ${busy ? 'Đang kiểm tra…' : 'Đăng nhập bằng GitHub'}
-      <//>
+      <hr class="login-divider" />
 
-      <details class="help">
-        <summary>Tạo token thế nào?</summary>
-        <ol>
-          <li>Mở <a href=${newTokenUrl} target="_blank" rel="noopener">GitHub → Fine-grained tokens → Generate new token</a>.</li>
-          <li><b>Repository access</b>: Only select repositories → <code>${repo}</code>.</li>
-          <li><b>Permissions → Repository → Contents</b>: Read and write.</li>
-          <li>Generate, copy token và dán vào ô trên.</li>
-        </ol>
-        <p>Token chỉ lưu trong trình duyệt này và chỉ gửi tới api.github.com.</p>
-      </details>
+      <div class="login-actions">
+        <a class="btn btn-sm btn-ghost" href=${SITE_HOME}>← Về website</a>
+        <a class="login-link" href=${NEW_TOKEN_URL} target="_blank" rel="noopener">Generate new token</a>
+      </div>
     </form>
   </main>`;
 }
