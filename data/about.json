@@ -148,8 +148,8 @@
         "short": "",
         "issuer": "colorME Sài Gòn",
         "period": "Issued 09/2022",
-        "details": "• Credential ID 101535",
-        "credential": "",
+        "details": "",
+        "credential": "https://colorme.vn/digitalcertificate/101525",
         "tags": [
           "Interaction Design",
           "Figma",
