@@ -57,7 +57,7 @@ const Experience = (d, projects) => html`<section class="section wrap" id="exper
         place: it.company,
         title: it.role,
         body: it.description,
-        extra: ProjectLink(findProject(projects, it.project)),
+        extra: (it.projects || [it.project]).map((s) => ProjectLink(findProject(projects, s))),
         tags: it.skills,
       }),
     )}
