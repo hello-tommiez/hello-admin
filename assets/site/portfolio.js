@@ -82,7 +82,6 @@ mount({
       <section class="stack-12">
         <h1 class="h1">${d.intro?.title}</h1>
         ${d.intro?.description && html`<p class="body-xl c-supporting measure">${d.intro.description}</p>`}
-        ${d.intro?.note && html`<p class="body-sm c-hint measure">${d.intro.note}</p>`}
       </section>
       ${ProjectSection(d.featured, projects)}
       ${d.banner?.show !== false && Banner(d.banner)}
