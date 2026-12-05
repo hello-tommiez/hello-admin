@@ -85,7 +85,7 @@ mount({
         ${d.intro?.note && html`<p class="body-sm c-hint measure">${d.intro.note}</p>`}
       </section>
       ${ProjectSection(d.featured, projects)}
-      ${Banner(d.banner)}
+      ${d.banner?.show !== false && Banner(d.banner)}
       ${ProjectSection(d.more, projects)}
     </div>`,
   }),
