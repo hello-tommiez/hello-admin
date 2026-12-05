@@ -22,7 +22,8 @@ admin/                ← copy nguyên thư mục này vào gốc repo GitHub Pa
     preview.js        ← preview nháp (Desktop / Mobile)
     pages/            ← About, Projects, Portfolio, Site settings, Login
     vendor/           ← Preact + htm (13KB, đã vendor sẵn, không dùng CDN)
-content/              ← dữ liệu website mà CMS đọc và ghi
+data/                 ← dữ liệu CMS ghi (CHỈ có trên GitHub, do CMS tạo khi Save — không để trong folder code)
+content/              ← dữ liệu mặc định đi kèm code (chỉ dùng khi data/ chưa có file)
   site.json           ← email, LinkedIn, CV, menu, footer, SEO
   about.json          ← hero, experiences, skills, education, contact
   portfolio.json      ← intro, featured, banner TM System, more projects
@@ -88,6 +89,13 @@ node .claude/serve.mjs
 ```
 
 Website: http://localhost:8788/ · CMS: http://localhost:8788/admin/?demo — **chế độ demo** đọc `content/*.json` local, không cần token, và Save không ghi gì lên GitHub.
+
+## Upload code thủ công mà không mất dữ liệu CMS
+
+- CMS ghi vào `data/*.json` trên GitHub. Folder code local **không có** thư mục `data/`, nên upload code (kể cả upload lại `content/`) không đè lên dữ liệu đã nhập.
+- Website và CMS đọc `data/` trước, chỉ khi chưa có mới dùng `content/`.
+- Lần đầu sau khi cập nhật, CMS hiện thông báo "Đang đọc dữ liệu từ content/…": kiểm tra lại rồi bấm **Save** một lần để tạo `data/`.
+- Không tạo/upload thư mục `data/` từ máy local.
 
 ## Ghi chú
 
