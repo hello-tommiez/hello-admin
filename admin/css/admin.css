@@ -1924,9 +1924,18 @@ textarea::placeholder {
   margin: 12px 0;
 }
 .pv-banner .pv-img {
-  aspect-ratio: 1200 / 512;
+  aspect-ratio: 1200 / 496;
   border-radius: 8px;
   background-color: var(--brand);
+}
+/* Banner giống website: ảnh hiện đúng tỉ lệ gốc, không cắt (Laptop 1200 × 496 · Mobile 350 × 592) */
+.pv .pv-banner img.pv-img {
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.pv[data-device='mobile'] .pv-banner .pv-img-empty {
+  aspect-ratio: 350 / 592;
 }
 .pv-site {
   display: flex;
