@@ -1,0 +1,499 @@
+{
+  "items": [
+    {
+      "slug": "kamito-zma",
+      "color": "red",
+      "eyebrow": "",
+      "name": "Kamito - Zalo Mini App",
+      "summary": "A sportswear store inside Zalo for Kamito: browse, add to cart and check out without leaving the chat app.",
+      "company": "",
+      "role": "",
+      "timeline": "",
+      "tools": "",
+      "heroDesktop": "",
+      "heroMobile": "",
+      "cover": "assets/uploads/projects/kamito-cover.jpg",
+      "category": "E-COMMERCE · ZMA · MIDOMAX",
+      "link": "",
+      "howItWorks": {
+        "title": "",
+        "steps": []
+      },
+      "brief": {
+        "text": "",
+        "audience": [],
+        "challengeStat": "",
+        "challengeText": "",
+        "challengeSteps": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "research": {
+        "enabled": false,
+        "badge": "Research",
+        "title": "",
+        "methods": [],
+        "stats": [],
+        "rows": []
+      },
+      "demo": {
+        "sections": [],
+        "outcome": {
+          "badge": "Outcome",
+          "title": "",
+          "description": "",
+          "image": ""
+        }
+      }
+    },
+    {
+      "slug": "kamito-nfc",
+      "color": "red",
+      "eyebrow": "",
+      "name": "Kamito - NFC Warranty",
+      "summary": "Tap the NFC tag or scan the QR on a Kamito product to check it's genuine and activate its e-warranty, with an admin site behind it.",
+      "company": "",
+      "role": "",
+      "timeline": "",
+      "tools": "",
+      "heroDesktop": "",
+      "heroMobile": "",
+      "cover": "assets/uploads/projects/kamito-cover.jpg",
+      "category": "WARRANTY · NFC & ADMIN · MIDOMAX",
+      "link": "",
+      "howItWorks": {
+        "title": "",
+        "steps": []
+      },
+      "brief": {
+        "text": "",
+        "audience": [],
+        "challengeStat": "",
+        "challengeText": "",
+        "challengeSteps": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "research": {
+        "enabled": false,
+        "badge": "Research",
+        "title": "",
+        "methods": [],
+        "stats": [],
+        "rows": []
+      },
+      "demo": {
+        "sections": [],
+        "outcome": {
+          "badge": "Outcome",
+          "title": "",
+          "description": "",
+          "image": ""
+        }
+      }
+    },
+    {
+      "slug": "kamito-b2b",
+      "color": "red",
+      "eyebrow": "",
+      "name": "Kamito - B2B Quote App",
+      "summary": "A mobile web app for Kamito's sales team and dealers: check wholesale prices and stock, build a quote and send it in minutes.",
+      "company": "",
+      "role": "",
+      "timeline": "",
+      "tools": "",
+      "heroDesktop": "",
+      "heroMobile": "",
+      "cover": "assets/uploads/projects/kamito-cover.jpg",
+      "category": "B2B · MOBILE WEB APP · MIDOMAX",
+      "link": "",
+      "howItWorks": {
+        "title": "",
+        "steps": []
+      },
+      "brief": {
+        "text": "",
+        "audience": [],
+        "challengeStat": "",
+        "challengeText": "",
+        "challengeSteps": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "research": {
+        "enabled": false,
+        "badge": "Research",
+        "title": "",
+        "methods": [],
+        "stats": [],
+        "rows": []
+      },
+      "demo": {
+        "sections": [],
+        "outcome": {
+          "badge": "Outcome",
+          "title": "",
+          "description": "",
+          "image": ""
+        }
+      }
+    },
+    {
+      "slug": "qvid",
+      "color": "green",
+      "eyebrow": "AI · Video · 2025",
+      "name": "QVID - AI Video Generator",
+      "summary": "An AI platform for creating and editing videos, built on one idea: “No skill, no problem.”",
+      "company": "OceanLabs",
+      "role": "Product Designer",
+      "timeline": "Oct 2025 – Sep 2026",
+      "tools": "Figma, Antigravity, v0",
+      "heroDesktop": "",
+      "heroMobile": "",
+      "cover": "assets/uploads/projects/qvid-cover.jpg",
+      "category": "AI · VIDEO · OCEANLABS",
+      "link": "",
+      "howItWorks": {
+        "title": "One guided flow",
+        "steps": [
+          {
+            "name": "Idea",
+            "description": "Start from a prompt or a script"
+          },
+          {
+            "name": "Generate",
+            "description": "AI writes, voices and builds the video"
+          },
+          {
+            "name": "Refine",
+            "description": "Tweak text, media and audio on a timeline"
+          },
+          {
+            "name": "Export",
+            "description": "Ready for TikTok, Reels and Shorts"
+          }
+        ]
+      },
+      "brief": {
+        "text": "Let anyone turn an idea into a finished short video - script, voice, visuals and edits.",
+        "audience": [
+          "Creators",
+          "Marketers",
+          "Small businesses"
+        ],
+        "challengeStat": "3 min",
+        "challengeText": "The longest clip AI models could generate. Longer videos meant stitching generations, so I chained the prompts and added consistency checks at every step.",
+        "challengeSteps": [
+          "Clip 1",
+          "Clip 2",
+          "Clip 3"
+        ]
+      },
+      "research": {
+        "enabled": false,
+        "badge": "Research",
+        "title": "",
+        "methods": [],
+        "stats": [],
+        "rows": []
+      },
+      "demo": {
+        "sections": [
+          {
+            "badge": "Process",
+            "title": "From AI benchmarks to a shipped product.",
+            "tags": [
+              "Benchmarked video & voice AI",
+              "User analysis with BA",
+              "Design system",
+              "Landing page + web app",
+              "Prototyped in Antigravity & v0",
+              "Dev handoff & QA"
+            ],
+            "rows": [
+              {
+                "template": "2-1",
+                "device": "laptop",
+                "cells": [
+                  {
+                    "image": "",
+                    "caption": "Timeline editor"
+                  },
+                  {
+                    "image": "",
+                    "caption": "Mobile web"
+                  }
+                ]
+              },
+              {
+                "template": "3",
+                "device": "laptop",
+                "cells": [
+                  {
+                    "image": "",
+                    "caption": "Dashboard"
+                  },
+                  {
+                    "image": "",
+                    "caption": "My Voices"
+                  },
+                  {
+                    "image": "",
+                    "caption": "Asset Library"
+                  }
+                ]
+              },
+              {
+                "template": "2",
+                "device": "laptop",
+                "cells": [
+                  {
+                    "image": "",
+                    "caption": "Media panel"
+                  },
+                  {
+                    "image": "",
+                    "caption": "My Videos"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "badge": "Outcome",
+          "title": "Shipped to real users.",
+          "description": "From idea to an export-ready video for TikTok, Reels and Shorts. QVID is no longer active, but it changed how I work: AI in my process, building fast with the team.",
+          "image": ""
+        }
+      }
+    },
+    {
+      "slug": "paydaes",
+      "color": "purple",
+      "eyebrow": "",
+      "name": "Paydaes - HRMS+ Web App",
+      "summary": "An all-in-one HR platform for Malaysian businesses: payroll, leave, attendance and claims in one place.",
+      "company": "",
+      "role": "",
+      "timeline": "",
+      "tools": "",
+      "heroDesktop": "",
+      "heroMobile": "",
+      "cover": "assets/uploads/projects/paydaes-cover.jpg",
+      "category": "HR TECH · ERP · PAYDAES",
+      "link": "",
+      "howItWorks": {
+        "title": "",
+        "steps": []
+      },
+      "brief": {
+        "text": "",
+        "audience": [],
+        "challengeStat": "",
+        "challengeText": "",
+        "challengeSteps": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "research": {
+        "enabled": false,
+        "badge": "Research",
+        "title": "",
+        "methods": [],
+        "stats": [],
+        "rows": []
+      },
+      "demo": {
+        "sections": [],
+        "outcome": {
+          "badge": "Outcome",
+          "title": "",
+          "description": "",
+          "image": ""
+        }
+      }
+    },
+    {
+      "slug": "perfima",
+      "color": "purple",
+      "eyebrow": "Fintech · AI · 2023",
+      "name": "Perfima - AI Finance Companion",
+      "summary": "A finance app for people who never track. Say what you spent, and Permi, the AI companion, does the rest.",
+      "company": "TM Studio (personal project)",
+      "role": "Product Designer",
+      "timeline": "Nov 2023",
+      "tools": "Figma, TM's System, Claude",
+      "heroDesktop": "assets/uploads/projects/perfima/hero-mx7n9cmr.png",
+      "heroMobile": "assets/uploads/projects/perfima/hero-m-mx7n9gao.png",
+      "cover": "assets/uploads/projects/perfima/cover-mx7na40o.png",
+      "category": "FINTECH · AI",
+      "link": "",
+      "howItWorks": {
+        "title": "One sentence, logged",
+        "steps": [
+          {
+            "name": "Speak",
+            "description": "“Trà sữa 45k, Phúc Long”"
+          },
+          {
+            "name": "Read",
+            "description": "Permi finds amount, name, category"
+          },
+          {
+            "name": "Ask",
+            "description": "Only for what is missing"
+          },
+          {
+            "name": "Logged",
+            "description": "Right wallet, under 3 seconds"
+          }
+        ]
+      },
+      "brief": {
+        "text": "Make money management effortless for people who never track.",
+        "audience": [
+          "Gen Z",
+          "Millennials",
+          "Vietnam first"
+        ],
+        "challengeStat": "3 sec",
+        "challengeText": "Forms take 30 seconds, so people quit. Logging had to fit in one breath, without asking for bank access.",
+        "challengeSteps": [
+          "Browse",
+          "Cart",
+          "Order"
+        ]
+      },
+      "research": {
+        "enabled": true,
+        "badge": "Research",
+        "title": "Why money apps lose people by day 30.",
+        "methods": [
+          "Desk research",
+          "Market data",
+          "Competitor audit",
+          "3 proto-personas",
+          "How might we"
+        ],
+        "stats": [
+          {
+            "value": "4–5%",
+            "description": "still active on day 30",
+            "source": "AppsFlyer, Business of Apps"
+          },
+          {
+            "value": "14%",
+            "description": "finish onboarding in 30 days",
+            "source": "Business of Apps"
+          },
+          {
+            "value": "77%",
+            "description": "of VN Gen Z say saving is hard",
+            "source": "UOB ASEAN Sentiment 2025"
+          },
+          {
+            "value": "79%",
+            "description": "rank scams the top digital risk",
+            "source": "Vero & Kadence, 2026"
+          }
+        ],
+        "rows": []
+      },
+      "demo": {
+        "sections": [
+          {
+            "badge": "Design",
+            "title": "From research to 150+ screens.",
+            "tags": [
+              "Wireframes",
+              "150+ screens",
+              "AI companion · Permi",
+              "11 nudge types",
+              "Built on TM's System",
+              "EN · VN"
+            ],
+            "rows": [
+              {
+                "template": "2-1",
+                "device": "laptop",
+                "cells": [
+                  {
+                    "image": "",
+                    "caption": ""
+                  },
+                  {
+                    "image": "",
+                    "caption": ""
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outcome": {
+          "badge": "Outcome",
+          "title": "Ready for real users.",
+          "description": "150+ screens across five modules, built 100% on TM's System. Next: 5–8 interviews, a survey and usability tests on voice logging.",
+          "image": ""
+        }
+      }
+    },
+    {
+      "slug": "hrm",
+      "color": "orange",
+      "eyebrow": "",
+      "name": "HRM - HR & Project Management Web App",
+      "summary": "A suite of modules that helps users manage human resources.",
+      "company": "",
+      "role": "",
+      "timeline": "",
+      "tools": "",
+      "heroDesktop": "",
+      "heroMobile": "",
+      "cover": "assets/uploads/projects/hrm-cover.jpg",
+      "category": "HRTECH · DESIGNVELOPER",
+      "link": "",
+      "howItWorks": {
+        "title": "",
+        "steps": []
+      },
+      "brief": {
+        "text": "",
+        "audience": [],
+        "challengeStat": "",
+        "challengeText": "",
+        "challengeSteps": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "research": {
+        "enabled": false,
+        "badge": "Research",
+        "title": "",
+        "methods": [],
+        "stats": [],
+        "rows": []
+      },
+      "demo": {
+        "sections": [],
+        "outcome": {
+          "badge": "Outcome",
+          "title": "",
+          "description": "",
+          "image": ""
+        }
+      }
+    }
+  ]
+}
