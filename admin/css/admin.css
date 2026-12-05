@@ -1501,10 +1501,6 @@ textarea::placeholder {
   color: #5e5e5e;
   font-size: 8px;
 }
-.pv-tiny {
-  color: #5e5e5e;
-  font-size: 6px;
-}
 .pv-line {
   font-size: 7px;
   color: #464646;
@@ -2164,92 +2160,4 @@ textarea::placeholder {
 }
 .pf-picker .select option {
   color: var(--text-default);
-}
-.pf-project {
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding: 4px;
-  background: var(--bg-section);
-  border: 1px solid var(--border-divider);
-  border-radius: var(--radius-card);
-}
-.pf-project.is-drag {
-  opacity: 0.5;
-}
-.pf-project-grip {
-  display: inline-flex;
-  align-self: stretch;
-  align-items: center;
-  color: var(--text-hint);
-  cursor: grab;
-}
-.pf-project-thumb {
-  width: 128px;
-  height: 72px;
-  flex-shrink: 0;
-  object-fit: cover;
-  border-radius: var(--radius-control);
-  background: var(--bg-neutral);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-hint);
-}
-.pf-project-text {
-  flex: 1;
-  min-width: 0;
-  padding: 0 28px 0 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  font-weight: 600;
-  line-height: 1.5;
-}
-.pf-project-text small,
-.pf-project-text strong {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.pf-project-text small {
-  font-size: 10px;
-  color: var(--text-hint);
-  text-transform: uppercase;
-}
-.pf-project-text strong {
-  font-size: 14px;
-  color: var(--text-default);
-}
-.pf-project-remove {
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  width: 24px;
-  height: 24px;
-  border: 0;
-  border-radius: var(--radius-indicator);
-  background: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-default);
-  cursor: pointer;
-}
-.pf-project-remove:hover {
-  background: var(--bg-neutral);
-  color: var(--text-danger);
-}
-.pf-more {
-  height: 32px;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: none;
-  color: var(--text-interactive);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.pf-more:hover {
-  background: var(--brand-soft);
 }
