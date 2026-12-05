@@ -9,8 +9,8 @@ const useId = () => useRef(`f${++uid}`).current;
 export const Button = ({ variant = 'primary', size = 'md', class: cls = '', children, ...p }) =>
   html`<button type="button" class=${`btn btn-${variant} btn-${size} ${cls}`} ...${p}>${children}</button>`;
 
-export const AddLink = ({ onClick, children }) =>
-  html`<button type="button" class="add-link" onClick=${onClick}>+ ${children}</button>`;
+export const AddLink = ({ onClick, children, block }) =>
+  html`<button type="button" class=${block ? 'add-block' : 'add-link'} onClick=${onClick}>+ ${children}</button>`;
 
 export const Divider = ({ label }) =>
   html`<div class="divider" role="presentation">
@@ -292,7 +292,7 @@ const slugify = (s) =>
 export { slugify };
 
 /**
- * kind: 'tile' (ô 104px) | 'dropzone' (khung lớn)
+ * kind: 'tile' (ô 104px) | 'portrait' (144 × 180) | 'dropzone' (khung lớn)
  * folder: thư mục con trong uploadsDir; name: tên file gợi ý (không đuôi)
  */
 export function Upload({ label, value, onChange, folder = 'misc', name, kind = 'tile', maxKB, hint }) {
@@ -361,13 +361,13 @@ export function Upload({ label, value, onChange, folder = 'misc', name, kind = '
       <span class="upload-hint">${hint || `Export @2x${maxKB ? ` · ≤ ${maxKB}KB` : ''}`}</span>
     </button>`;
   } else {
-    body = html`<button type="button" class=${`upload-zone tile ${drag ? 'is-drag' : ''} ${error ? 'is-error' : ''}`} ...${zoneProps}>
+    body = html`<button type="button" class=${`upload-zone ${kind} ${drag ? 'is-drag' : ''} ${error ? 'is-error' : ''}`} ...${zoneProps}>
       ${Icon.plus(22)}
       <span>Upload</span>
     </button>`;
   }
 
-  return html`<${Field} label=${label} error=${error} hint=${!error && kind === 'tile' ? hint : ''} id=${id}>
+  return html`<${Field} label=${label} error=${error} hint=${!error && kind !== 'dropzone' ? hint : ''} id=${id}>
     ${file}${body}
   <//>`;
 }
@@ -434,5 +434,47 @@ export function MoreMenu({ items }) {
         </button>`,
       )}
     </div>`}
+  </div>`;
+}
+
+// ---------- Danh sách project chọn từ mục Project (kéo để sắp xếp, × để bỏ) ----------
+export function ProjectPicker({ label, list }) {
+  const [adding, setAdding] = useState(false);
+  const [from, setFrom] = useState(null);
+  const options = store.projects.filter((p) => !list.includes(p.slug)).map((p) => ({ value: p.slug, label: p.name }));
+  return html`<div class="field">
+    <span class="field-label">${label}</span>
+    ${list.length > 0 &&
+    html`<div class="picked-list">
+      ${list.map((slug, i) => {
+        const p = store.project(slug);
+        return html`<div
+          class=${`picked ${from === i ? 'is-drag' : ''}`}
+          draggable="true"
+          onDragStart=${(e) => (setFrom(i), (e.dataTransfer.effectAllowed = 'move'))}
+          onDragOver=${(e) => from !== null && e.preventDefault()}
+          onDrop=${(e) => (e.preventDefault(), from !== null && move(list, from, i), setFrom(null))}
+          onDragEnd=${() => setFrom(null)}
+        >
+          <span class="acc-grip" title="Kéo để đổi thứ tự">${Icon.grip()}</span>
+          ${p?.cover ? html`<img src=${store.imgUrl(p.cover)} alt="" />` : html`<div class="picked-empty">${Icon.image()}</div>`}
+          <div class="picked-text">
+            <small>${p?.category}</small>
+            <strong>${p ? p.name : `${slug} (đã xoá)`}</strong>
+          </div>
+          <button type="button" class="icon-btn" aria-label="Bỏ project" onClick=${() => (list.splice(i, 1), store.touch())}>
+            ${Icon.close(16)}
+          </button>
+        </div>`;
+      })}
+    </div>`}
+    ${adding
+      ? html`<${Select}
+          value=""
+          placeholder="Chọn project đã tạo ở mục Project..."
+          options=${options}
+          onChange=${(v) => (v && (list.push(v), store.touch()), setAdding(false))}
+        />`
+      : options.length > 0 && html`<${AddLink} onClick=${() => setAdding(true)}>Thêm project<//>`}
   </div>`;
 }

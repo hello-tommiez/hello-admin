@@ -60,27 +60,25 @@ export const HeroPreview = ({ hero }) => html`<div class="pv-section pv-hero">
   <${Img} src=${hero.portrait} class="pv-portrait" label="Ảnh chân dung" />
 </div>`;
 
-const projectName = (slug) => store.project(slug)?.name;
-
 export const ExperiencesPreview = ({ data }) => html`<div class="pv-section">
   <h2 class="pv-h2">${data.title}</h2>
   <p class="pv-muted">${data.subtitle}</p>
-  ${data.items.map((it) => {
-    const p = store.project(it.project);
-    return html`<div class="pv-timeline">
+  ${data.items.map(
+    (it) => html`<div class="pv-timeline">
       <div class="pv-tl-meta"><small>${it.period}</small><strong>${it.company}</strong></div>
       <div class="pv-tl-body">
         <strong>${it.role}</strong>
         <${Lines} text=${it.description} />
-        ${p &&
-        html`<div class="pv-mini-project">
-          <${Img} src=${p.cover} class="pv-thumb" />
-          <span><small>${p.category}</small>${p.name}</span>
-        </div>`}
+        ${(it.projects || []).map((s) => store.project(s)).filter(Boolean).map(
+          (p) => html`<div class="pv-mini-project">
+            <${Img} src=${p.cover} class="pv-thumb" />
+            <span><small>${p.category}</small>${p.name}</span>
+          </div>`,
+        )}
         <${Chips} items=${it.skills} />
       </div>
-    </div>`;
-  })}
+    </div>`,
+  )}
 </div>`;
 
 export const SkillsPreview = ({ data }) => html`<div class="pv-section">

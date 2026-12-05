@@ -5,7 +5,7 @@ import { Button, Tabs } from './ui.js';
 import { LoginPage } from './pages/login.js';
 import { AboutPage, ABOUT_TABS } from './pages/about.js';
 import { ProjectList, ProjectEditor, PROJECT_TABS } from './pages/projects.js';
-import { PortfolioPage, SitePage, MediaPage, PORTFOLIO_TABS, SITE_TABS } from './pages/portfolio-site.js';
+import { PortfolioPage, SitePage, PORTFOLIO_TABS, SITE_TABS } from './pages/portfolio-site.js';
 
 // ---------- Router (hash) ----------
 const parseHash = () => location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -20,10 +20,11 @@ function useRoute() {
 }
 
 const NAV = [
-  { id: 'about', label: 'About', sub: 'Giới thiệu', href: '#/about/hero' },
+  { id: 'about', label: 'About', sub: 'Introduce', href: '#/about/hero' },
   { id: 'portfolio', label: 'Portfolio', sub: 'Gallery showcase', href: '#/portfolio/featured' },
+  null, // vạch ngăn
   { id: 'projects', label: 'Project', sub: 'Case studies', href: '#/projects' },
-  { id: 'media', label: 'Media', sub: 'Graphic show case', href: '#/media' },
+  { id: 'blocks', label: 'Blocks', sub: 'Research blocks', href: '#/blocks' },
   { id: 'site', label: 'Site settings', sub: 'Liên hệ, CV, menu', href: '#/site/general' },
 ];
 
@@ -31,114 +32,76 @@ const Logo = () =>
   html`<span class="logo"><img src="assets/monogram.svg" alt="" class="logo-mono" /><img src="assets/wordmark.svg" alt="TM Studio" class="logo-word" /></span>`;
 
 function Sidebar({ section }) {
-  const host = store.config.siteUrl.replace(/^https?:\/\//, '');
   return html`<aside class="sidebar">
-    <a class="brand" href="#/about/hero"><${Logo} /><span class="brand-host">${host}</span></a>
+    <a class="brand" href="#/about/hero"><${Logo} /><span class="brand-host">CMS · Tommiez's Portfolio</span></a>
     <nav class="menu">
-      ${NAV.map(
-        (n) => html`<a class=${`nav-item ${section === n.id ? 'is-active' : ''}`} href=${n.href} aria-current=${section === n.id ? 'page' : undefined}>
-          <span class="nav-text"><span>${n.label}</span><small>${n.sub}</small></span>
-          ${n.id === 'projects' && html`<span class="badge">${store.projects.length}</span>`}
-          ${store.isDirty(n.id === 'site' ? 'site' : n.id) && html`<span class="dirty-dot" title="Có thay đổi chưa lưu"></span>`}
-        </a>`,
+      ${NAV.map((n) =>
+        !n
+          ? html`<hr class="nav-sep" />`
+          : html`<a class=${`nav-item ${section === n.id ? 'is-active' : ''}`} href=${n.href} aria-current=${section === n.id ? 'page' : undefined}>
+              <span class="nav-text"><span>${n.label}</span><small>${n.sub}</small></span>
+              ${n.id === 'projects' && html`<span class="badge">${store.projects.length}</span>`}
+              ${store.content[n.id] && store.isDirty(n.id) && html`<span class="dirty-dot" title="Có thay đổi chưa lưu"></span>`}
+            </a>`,
       )}
     </nav>
     <div class="sidebar-footer">
       <div class="user">
         ${store.user?.avatar_url && html`<img src=${store.user.avatar_url} alt="" />`}
         <div>
-          <strong>Đăng nhập bằng GitHub</strong>
+          <strong>GitHub</strong>
           <span>@${store.user?.login}</span>
         </div>
         <button type="button" class="link-btn" onClick=${() => store.logout()}>Đăng xuất</button>
       </div>
-      <p>Mỗi lần Save = 1 commit → site build lại ~1–2 phút</p>
+      <p>Đợi 1–2 phút mỗi lần nhấn “Lưu thay đổi”</p>
     </div>
   </aside>`;
 }
 
-function Topbar({ crumbs, title }) {
+function Topbar({ title }) {
   const dirty = store.isDirty();
   return html`<header class="topbar">
-    <div class="topbar-title">
-      <nav aria-label="Breadcrumb">
-        <ol class="breadcrumb">
-          ${crumbs.map(
-            (c, i) => html`<li>
-              ${i > 0 && html`<span aria-hidden="true" class="sep">/</span>`}
-              ${i === crumbs.length - 1
-                ? html`<span aria-current="page" class="current">${c.label}</span>`
-                : c.href
-                ? html`<a href=${c.href}>${c.label}</a>`
-                : html`<span>${c.label}</span>`}
-            </li>`,
-          )}
-        </ol>
-      </nav>
-      <h1>${title}</h1>
-    </div>
+    <h1>${title}</h1>
     ${dirty && html`<span class="unsaved">Chưa lưu</span>`}
     <a class="btn btn-outline btn-md" href=${store.config.siteUrl} target="_blank" rel="noopener">Xem website</a>
-    <${Button} onClick=${() => store.save()} disabled=${!dirty || store.saving}>${store.saving ? 'Đang lưu…' : 'Save'}<//>
+    <${Button} onClick=${() => store.save()} disabled=${!dirty || store.saving}>${store.saving ? 'Đang lưu…' : 'Lưu thay đổi'}<//>
   </header>`;
 }
 
-const tabsFor = (list, base) => list.map((t) => ({ ...t, href: `${base}/${t.id}` }));
+const tabsFor = (list, base, active) => html`<${Tabs} items=${list.map((t) => ({ ...t, href: `${base}/${t.id}` }))} active=${active} />`;
 
 function resolve(route) {
   const [section = 'about', a, b] = route;
   const pick = (list, id) => (list.find((t) => t.id === id && !t.disabled) || list[0]).id;
   switch (section) {
     case 'projects': {
-      if (!a) return { section, title: 'Projects', crumbs: [{ label: 'CMS' }, { label: 'Projects' }], body: html`<${ProjectList} />` };
+      if (!a) return { section, title: 'Projects', body: html`<${ProjectList} />` };
       const p = store.project(a);
       if (!p)
-        return {
-          section,
-          title: 'Không tìm thấy project',
-          crumbs: [{ label: 'CMS' }, { label: 'Projects', href: '#/projects' }, { label: a }],
-          body: html`<p class="empty">Project “${a}” không tồn tại. <a href="#/projects">Về danh sách</a></p>`,
-        };
+        return { section, title: 'Không tìm thấy project', body: html`<p class="empty">Project “${a}” không tồn tại. <a href="#/projects">Về danh sách</a></p>` };
       const tab = pick(PROJECT_TABS, b);
       return {
         section,
         title: p.name || 'Project mới',
-        crumbs: [{ label: 'CMS' }, { label: 'Projects', href: '#/projects' }, { label: (p.name || p.slug).split(' - ')[0] }],
-        tabs: html`<${Tabs} items=${tabsFor(PROJECT_TABS, `#/projects/${p.slug}`)} active=${tab} />`,
+        tabs: tabsFor(PROJECT_TABS, `#/projects/${p.slug}`, tab),
         body: html`<${ProjectEditor} p=${p} tab=${tab} key=${p.slug + tab} />`,
       };
     }
     case 'portfolio': {
       const tab = pick(PORTFOLIO_TABS, a);
-      return {
-        section,
-        title: 'Portfolio',
-        crumbs: [{ label: 'CMS' }, { label: 'Portfolio' }, { label: PORTFOLIO_TABS.find((t) => t.id === tab).label }],
-        tabs: html`<${Tabs} items=${tabsFor(PORTFOLIO_TABS, '#/portfolio')} active=${tab} />`,
-        body: html`<${PortfolioPage} />`,
-      };
+      return { section, title: 'Portfolio', tabs: tabsFor(PORTFOLIO_TABS, '#/portfolio', tab), body: html`<${PortfolioPage} />` };
     }
-    case 'media':
-      return { section, title: 'Media', crumbs: [{ label: 'CMS' }, { label: 'Media' }], body: html`<${MediaPage} />` };
+    case 'blocks':
+      // Thiết kế trang Blocks chưa chốt: chỉ giữ chỗ cho mục menu.
+      return { section, title: 'Research blocks', body: html`<p class="empty">Trang Research blocks sẽ làm khi có thiết kế.</p>` };
     case 'site': {
       const tab = pick(SITE_TABS, a);
-      return {
-        section,
-        title: 'Site settings',
-        crumbs: [{ label: 'CMS' }, { label: 'Site settings' }, { label: SITE_TABS.find((t) => t.id === tab).label }],
-        tabs: html`<${Tabs} items=${tabsFor(SITE_TABS, '#/site')} active=${tab} />`,
-        body: html`<${SitePage} tab=${tab} key=${tab} />`,
-      };
+      return { section, title: 'Site settings', tabs: tabsFor(SITE_TABS, '#/site', tab), body: html`<${SitePage} tab=${tab} key=${tab} />` };
     }
     default: {
       const tab = pick(ABOUT_TABS, a);
-      return {
-        section: 'about',
-        title: 'About',
-        crumbs: [{ label: 'CMS' }, { label: 'About' }, { label: ABOUT_TABS.find((t) => t.id === tab).label }],
-        tabs: html`<${Tabs} items=${tabsFor(ABOUT_TABS, '#/about')} active=${tab} />`,
-        body: html`<${AboutPage} tab=${tab} key=${tab} />`,
-      };
+      return { section: 'about', title: 'About', tabs: tabsFor(ABOUT_TABS, '#/about', tab), body: html`<${AboutPage} tab=${tab} key=${tab} />` };
     }
   }
 }
@@ -193,7 +156,7 @@ function App() {
   return html`<div class="shell">
     <${Sidebar} section=${view.section} />
     <div class="main">
-      <${Topbar} crumbs=${view.crumbs} title=${view.title} />
+      <${Topbar} title=${view.title} />
       ${view.tabs}
       ${store.missing?.length > 0 &&
       html`<div class="notice">

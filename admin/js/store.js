@@ -196,7 +196,8 @@ export const store = {
     this.missing = [];
     this.legacy = [];
     FILES.forEach((k, i) => {
-      const { data, from } = results[i];
+      const { from } = results[i];
+      const data = migrate(k, results[i].data);
       if (from === 'data') {
         this.content[k] = data;
         this.original[k] = JSON.stringify(data);
@@ -287,6 +288,16 @@ export const store = {
 };
 
 /** Binding cho input: obj[key] <-> value */
+/** Nâng cấp dữ liệu cũ: experiences.project (1 slug) → projects (mảng slug). */
+function migrate(k, d) {
+  if (k === 'about')
+    d?.experiences?.items?.forEach((it) => {
+      if (!Array.isArray(it.projects)) it.projects = it.project ? [it.project] : [];
+      delete it.project;
+    });
+  return d;
+}
+
 export const bind = (obj, key) => ({
   value: obj[key] ?? '',
   onChange: (v) => {
