@@ -234,10 +234,11 @@ export const PortfolioPreview = ({ data }) => html`<div class="pv-section">
   <p class="pv-muted">${data.featured.description}</p>
   <div class="pv-grid-3">${data.featured.projects.map((s) => html`<${ProjectCardMini} p=${store.project(s)} />`)}</div>
 
-  <div class="pv-banner">
+  ${data.banner.show !== false &&
+  html`<div class="pv-banner">
     <${Img} src=${data.banner.imageDesktop} class="pv-only-desktop" label="TM System banner · Laptop" />
     <${Img} src=${data.banner.imageMobile || data.banner.imageDesktop} class="pv-only-mobile" label="TM System banner · Mobile" />
-  </div>
+  </div>`}
 
   <strong class="pv-strong pv-gap">${data.more.title}</strong>
   <p class="pv-muted">${data.more.description}</p>
