@@ -5,7 +5,7 @@
     "name": "Tam Nguyen Hong",
     "title": "Product Designer (UI/UX) | Design Systems",
     "intro": "Product designer, 5 years. Built design systems and led a 5-person team across a 124-module HRMS; now sole designer on QVID, an AI video product. I design from logic: challenge flows that cost users effort, back it with numbers, and keep systems consistent at scale.",
-    "portrait": "assets/uploads/about/portrait.jpg",
+    "portrait": "assets/uploads/about/portrait-mxakr91l.jpg",
     "primary": {
       "label": "Download CV",
       "href": "https://drive.google.com/file/d/1eGDQ2d-rOMRSDDbNGnFFDOh0oFwHhLI8/view?usp=drive_link"
@@ -24,7 +24,6 @@
         "company": "OceanLabs JSC",
         "period": "10/2025 – Now",
         "description": "QVID: AI video platform for non-editors (30+ modules).\n• Sole designer for QVID, an AI video tool for non-editors, working with 1 BA and 3 devs.\n• Co-designed clip stitching to pass the 4–10s limit, then fixed character drift with per-character prompts.\n• Simplified inputs for non-editors: story plus style, or a UGC ad from 3 inputs (character, product, script).",
-        "project": "qvid",
         "skills": [
           "Product Design",
           "Problem Framing",
@@ -32,6 +31,9 @@
           "Prototyping",
           "ProtoPie",
           "Claude Skills"
+        ],
+        "projects": [
+          "qvid"
         ]
       },
       {
@@ -39,7 +41,6 @@
         "company": "Paydaes HRMS",
         "period": "06/2024 – 10/2025",
         "description": "HRMS and payroll platform for a Malaysian corporate group (124 modules).\n• Led up to 5 designers: set design rules, onboarded them to the design system, and reviewed every module before client handoff.\n• Built the design system at kickoff, so one change syncs across 124 modules instead of editing screens one by one.\n• Persuaded client to replace Payslip drag-and-drop with multi-select and bulk swap, cutting steps 40% and requests 5 to 1.",
-        "project": "paydaes",
         "skills": [
           "Design Systems",
           "Design Leadership",
@@ -49,6 +50,9 @@
           "Design Tokens",
           "Team Leadership",
           "Enterprise Software"
+        ],
+        "projects": [
+          "paydaes"
         ]
       },
       {
@@ -56,13 +60,15 @@
         "company": "Designveloper",
         "period": "11/2023 – 06/2024",
         "description": "Internal HRM web app for HR, PMs and POs; joined mid-build.\n• Owned design for an assessment platform: candidates take tests, HR reviews results on a dashboard.\n• Designed the Final Coding Task screen based on a survey of devs' workspace habits: requirement left, code and test right.\n• Rebuilt the design system (40+ components) to replace inconsistent legacy styles.",
-        "project": "hrm",
         "skills": [
           "Design Systems",
           "Dashboards",
           "Data-heavy UI",
           "User Research",
           "UI/UX Design"
+        ],
+        "projects": [
+          "hrm"
         ]
       },
       {
@@ -70,13 +76,13 @@
         "company": "AMIT GROUP JSC",
         "period": "01/2021 – 06/2023",
         "description": "Outsourcing agency: web, mobile, SaaS, ERP for E-commerce, Healthcare, Education.\n• Designed BuyMed's payment flow with trust-building wording and clear step and success/failure feedback.\n• Mentored design interns on real client tasks, reviewing their work before handoff.",
-        "project": "",
         "skills": [
           "Interaction Design",
           "Mentoring",
           "UX Writing",
           "UI/UX Design"
-        ]
+        ],
+        "projects": []
       }
     ]
   },
