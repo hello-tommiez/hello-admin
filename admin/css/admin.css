@@ -1026,18 +1026,21 @@ textarea::placeholder {
 }
 .picked {
   display: flex;
-  align-items: stretch;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
   border: 1px solid var(--border-divider);
   border-radius: var(--radius-control);
   overflow: hidden;
   box-shadow: var(--shadow-control);
-  min-height: 80px;
 }
 .picked img,
 .picked-empty {
-  width: 134px;
+  width: 112px;
+  height: 64px;
   flex-shrink: 0;
   object-fit: cover;
+  border-radius: 6px;
   background: var(--bg-neutral);
   display: flex;
   align-items: center;
@@ -1047,9 +1050,10 @@ textarea::placeholder {
 .picked-text {
   flex: 1;
   min-width: 0;
-  padding: 10px 12px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  gap: 2px;
 }
 .picked-text small {
   font-size: 10px;
@@ -1071,14 +1075,16 @@ textarea::placeholder {
 }
 .picked .acc-grip {
   align-self: center;
+  padding: 0;
+  margin-right: -4px;
   cursor: grab;
 }
 .picked.is-drag {
   opacity: 0.5;
 }
 .picked > .icon-btn {
-  align-self: flex-start;
-  margin: 4px;
+  align-self: center;
+  flex-shrink: 0;
 }
 .picked .more {
   padding: 6px 4px;
