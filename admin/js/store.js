@@ -3,6 +3,8 @@ import { GitHub, DemoGitHub } from './github.js';
 import { seed } from './seed.js';
 
 const TOKEN_KEY = 'tm-cms-token';
+const EXPIRES_KEY = 'tm-cms-token-expires';
+const REMEMBER_MS = 30 * 24 * 60 * 60 * 1000; // "Ghi nhớ đăng nhập" = 30 ngày
 const FILES = ['site', 'about', 'portfolio', 'projects'];
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
@@ -45,12 +47,47 @@ export const store = {
   },
 
   // ---------- Auth ----------
+  // Token "ghi nhớ" trong localStorage chỉ còn hiệu lực tới thời điểm EXPIRES_KEY.
+  rememberExpired() {
+    try {
+      if (!localStorage.getItem(TOKEN_KEY)) return false;
+      const exp = Number(localStorage.getItem(EXPIRES_KEY));
+      return !exp || Date.now() >= exp;
+    } catch {
+      return false;
+    }
+  },
+
+  clearToken() {
+    try {
+      sessionStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(EXPIRES_KEY);
+    } catch {}
+  },
+
   savedToken() {
     try {
+      if (this.rememberExpired()) {
+        this.clearToken();
+        return null;
+      }
       return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
     } catch {
       return null;
     }
+  },
+
+  // Kiểm tra định kỳ: hết 30 ngày thì tự đăng xuất kể cả khi tab vẫn mở.
+  watchExpiry() {
+    clearInterval(this._expiryTimer);
+    this._expiryTimer = setInterval(() => {
+      if (this.status !== 'login' && this.rememberExpired()) {
+        this.clearToken();
+        this.logout(true);
+        this.notify('Phiên ghi nhớ 30 ngày đã hết hạn. Vui lòng đăng nhập lại.', 'info', 6000);
+      }
+    }, 60 * 1000);
   },
 
   async login(token, remember) {
@@ -78,20 +115,27 @@ export const store = {
     }
     try {
       sessionStorage.setItem(TOKEN_KEY, token.trim());
-      if (remember) localStorage.setItem(TOKEN_KEY, token.trim());
-      else localStorage.removeItem(TOKEN_KEY);
+      if (remember) {
+        // Giữ hạn cũ khi tự đăng nhập lại lúc mở trang; chỉ đặt hạn mới khi người dùng tick lại.
+        const exp = Number(localStorage.getItem(EXPIRES_KEY));
+        const keep = localStorage.getItem(TOKEN_KEY) === token.trim() && exp > Date.now();
+        localStorage.setItem(TOKEN_KEY, token.trim());
+        if (!keep) localStorage.setItem(EXPIRES_KEY, String(Date.now() + REMEMBER_MS));
+      } else {
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(EXPIRES_KEY);
+      }
     } catch {}
+    this.watchExpiry();
     this.gh = gh;
     this.user = user;
     await this.load();
   },
 
-  logout() {
-    if (this.isDirty() && !confirm('Có thay đổi chưa lưu. Vẫn đăng xuất?')) return;
-    try {
-      sessionStorage.removeItem(TOKEN_KEY);
-      localStorage.removeItem(TOKEN_KEY);
-    } catch {}
+  logout(force = false) {
+    if (!force && this.isDirty() && !confirm('Có thay đổi chưa lưu. Vẫn đăng xuất?')) return;
+    clearInterval(this._expiryTimer);
+    this.clearToken();
     this.gh = null;
     this.user = null;
     this.content = {};
@@ -119,10 +163,7 @@ export const store = {
       this.emit();
       await this.login(token, !!localStorage.getItem(TOKEN_KEY));
     } catch (e) {
-      try {
-        sessionStorage.removeItem(TOKEN_KEY);
-        localStorage.removeItem(TOKEN_KEY);
-      } catch {}
+      this.clearToken();
       this.status = 'login';
       this.notify(e.message, 'error');
     }
