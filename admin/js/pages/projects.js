@@ -242,7 +242,7 @@ function General({ p }) {
           const pf = store.content.portfolio;
           pf.featured.projects = pf.featured.projects.filter((s) => s !== p.slug);
           pf.more.projects = pf.more.projects.filter((s) => s !== p.slug);
-          store.content.about.experiences.items.forEach((e) => e.project === p.slug && (e.project = ''));
+          store.content.about.experiences.items.forEach((e) => (e.projects = e.projects.filter((s) => s !== p.slug)));
           store.touch();
           location.hash = '#/projects';
         }}
