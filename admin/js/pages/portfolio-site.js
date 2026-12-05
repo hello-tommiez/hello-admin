@@ -1,7 +1,7 @@
 import { html, useState } from '../vendor/standalone.module.js';
 import { store, bind } from '../store.js';
 import { Icon } from '../icons.js';
-import { Card, Input, TextArea, Upload, Divider, Row, Select, Switch, move } from '../ui.js';
+import { Button, Card, Input, TextArea, Upload, Divider, Row, Select, Switch, move } from '../ui.js';
 import { PreviewCard, PortfolioPreview, SitePreview, SeoPreview } from '../preview.js';
 
 export const PORTFOLIO_TABS = [
@@ -15,7 +15,8 @@ export const SITE_TABS = [
 
 /**
  * Card project (theo Figma CMS · Portfolio): Select “Thêm project” luôn ở trên,
- * thẻ đã chọn bên dưới (kéo ⋮⋮ để đổi thứ tự, × để bỏ), quá `limit` thẻ thì gọn lại + “Xem thêm”.
+ * thẻ đã chọn bên dưới — cùng kiểu thẻ với About · Experiences (kéo ⋮⋮ để đổi thứ tự, × để bỏ),
+ * quá `limit` thẻ thì gọn lại + nút ghost “Xem thêm”.
  */
 function ProjectPicker({ label, list, limit = 3 }) {
   const [from, setFrom] = useState(null);
@@ -30,33 +31,34 @@ function ProjectPicker({ label, list, limit = 3 }) {
       options=${options}
       onChange=${(v) => v && (list.push(v), store.touch())}
     />
-    ${shown.map((slug, i) => {
-      const p = store.project(slug);
-      return html`<div
-        class=${`pf-project ${from === i ? 'is-drag' : ''}`}
-        draggable="true"
-        onDragStart=${(e) => (setFrom(i), (e.dataTransfer.effectAllowed = 'move'))}
-        onDragOver=${(e) => from !== null && e.preventDefault()}
-        onDrop=${(e) => (e.preventDefault(), from !== null && move(list, from, i), setFrom(null))}
-        onDragEnd=${() => setFrom(null)}
-      >
-        <span class="pf-project-grip" title="Kéo để đổi thứ tự">${Icon.grip(24)}</span>
-        ${p?.cover
-          ? html`<img class="pf-project-thumb" src=${store.imgUrl(p.cover)} alt="" />`
-          : html`<div class="pf-project-thumb is-empty">${Icon.image()}</div>`}
-        <div class="pf-project-text">
-          <small>${p?.category}</small>
-          <strong>${p ? p.name : `${slug} (đã xoá)`}</strong>
-        </div>
-        <button type="button" class="pf-project-remove" aria-label=${`Bỏ ${p?.name || slug}`} onClick=${() => (list.splice(i, 1), store.touch())}>
-          ${Icon.close(12)}
-        </button>
-      </div>`;
-    })}
+    ${shown.length > 0 &&
+    html`<div class="picked-list">
+      ${shown.map((slug, i) => {
+        const p = store.project(slug);
+        return html`<div
+          class=${`picked ${from === i ? 'is-drag' : ''}`}
+          draggable="true"
+          onDragStart=${(e) => (setFrom(i), (e.dataTransfer.effectAllowed = 'move'))}
+          onDragOver=${(e) => from !== null && e.preventDefault()}
+          onDrop=${(e) => (e.preventDefault(), from !== null && move(list, from, i), setFrom(null))}
+          onDragEnd=${() => setFrom(null)}
+        >
+          <span class="acc-grip" title="Kéo để đổi thứ tự">${Icon.grip()}</span>
+          ${p?.cover ? html`<img src=${store.imgUrl(p.cover)} alt="" />` : html`<div class="picked-empty">${Icon.image()}</div>`}
+          <div class="picked-text">
+            <small>${p?.category}</small>
+            <strong>${p ? p.name : `${slug} (đã xoá)`}</strong>
+          </div>
+          <button type="button" class="icon-btn" aria-label=${`Bỏ ${p?.name || slug}`} onClick=${() => (list.splice(i, 1), store.touch())}>
+            ${Icon.close(16)}
+          </button>
+        </div>`;
+      })}
+    </div>`}
     ${list.length > limit &&
-    html`<button type="button" class="pf-more" onClick=${() => setExpanded(!expanded)}>
-      ${expanded ? 'Thu gọn' : `Xem thêm`}
-    </button>`}
+    html`<${Button} variant="ghost" size="sm" class="btn-block" onClick=${() => setExpanded(!expanded)}>
+      ${expanded ? 'Thu gọn' : 'Xem thêm'}
+    <//>`}
   </div>`;
 }
 
