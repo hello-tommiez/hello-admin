@@ -1,7 +1,7 @@
-import { html } from '../vendor/standalone.module.js';
+import { html, useState } from '../vendor/standalone.module.js';
 import { store, bind } from '../store.js';
 import { Icon } from '../icons.js';
-import { Card, Input, TextArea, Upload, Divider, Row, Select, MoreMenu, move } from '../ui.js';
+import { Card, Input, TextArea, Upload, Divider, Row, Select, Switch, move } from '../ui.js';
 import { PreviewCard, PortfolioPreview, SitePreview, SeoPreview } from '../preview.js';
 
 export const PORTFOLIO_TABS = [
@@ -13,52 +13,62 @@ export const SITE_TABS = [
   { id: 'seo', label: 'SEO & chia sẻ' },
 ];
 
-/** Danh sách thẻ project được chọn từ mục Project. */
-function ProjectPicker({ label, list }) {
+/**
+ * Card project (theo Figma CMS · Portfolio): Select “Thêm project” luôn ở trên,
+ * thẻ đã chọn bên dưới (kéo ⋮⋮ để đổi thứ tự, × để bỏ), quá `limit` thẻ thì gọn lại + “Xem thêm”.
+ */
+function ProjectPicker({ label, list, limit = 3 }) {
+  const [from, setFrom] = useState(null);
+  const [expanded, setExpanded] = useState(false);
   const options = store.projects.filter((p) => !list.includes(p.slug)).map((p) => ({ value: p.slug, label: p.name }));
-  return html`<div class="field">
-    <span class="field-label">${label} (${list.length})</span>
-    <div class="picked-list">
-      ${list.map((slug, i) => {
-        const p = store.project(slug);
-        if (!p) return null;
-        return html`<div class="picked">
-          ${p.cover ? html`<img src=${store.imgUrl(p.cover)} alt="" />` : html`<div class="picked-empty">${Icon.image()}</div>`}
-          <div class="picked-text">
-            <small>${p.category}</small>
-            <strong>${p.name}</strong>
-            <span>${p.summary}</span>
-          </div>
-          <${MoreMenu}
-            items=${[
-              { label: 'Lên trên', disabled: i === 0, onClick: () => move(list, i, i - 1) },
-              { label: 'Xuống dưới', disabled: i === list.length - 1, onClick: () => move(list, i, i + 1) },
-              { label: 'Mở project', onClick: () => (location.hash = `#/projects/${slug}/general`) },
-              { label: 'Bỏ khỏi danh sách', danger: true, onClick: () => (list.splice(i, 1), store.touch()) },
-            ]}
-          />
-        </div>`;
-      })}
-    </div>
-    ${options.length > 0 &&
-    html`<${Select}
+  const shown = expanded ? list : list.slice(0, limit);
+  return html`<div class="field pf-picker">
+    <span class="field-label">${label}</span>
+    <${Select}
       value=""
-      placeholder="+ Thêm project đã tạo ở mục Project..."
+      placeholder=${options.length ? 'Thêm project' : 'Đã chọn hết project'}
       options=${options}
       onChange=${(v) => v && (list.push(v), store.touch())}
-    />`}
+    />
+    ${shown.map((slug, i) => {
+      const p = store.project(slug);
+      return html`<div
+        class=${`pf-project ${from === i ? 'is-drag' : ''}`}
+        draggable="true"
+        onDragStart=${(e) => (setFrom(i), (e.dataTransfer.effectAllowed = 'move'))}
+        onDragOver=${(e) => from !== null && e.preventDefault()}
+        onDrop=${(e) => (e.preventDefault(), from !== null && move(list, from, i), setFrom(null))}
+        onDragEnd=${() => setFrom(null)}
+      >
+        <span class="pf-project-grip" title="Kéo để đổi thứ tự">${Icon.grip(24)}</span>
+        ${p?.cover
+          ? html`<img class="pf-project-thumb" src=${store.imgUrl(p.cover)} alt="" />`
+          : html`<div class="pf-project-thumb is-empty">${Icon.image()}</div>`}
+        <div class="pf-project-text">
+          <small>${p?.category}</small>
+          <strong>${p ? p.name : `${slug} (đã xoá)`}</strong>
+        </div>
+        <button type="button" class="pf-project-remove" aria-label=${`Bỏ ${p?.name || slug}`} onClick=${() => (list.splice(i, 1), store.touch())}>
+          ${Icon.close(12)}
+        </button>
+      </div>`;
+    })}
+    ${list.length > limit &&
+    html`<button type="button" class="pf-more" onClick=${() => setExpanded(!expanded)}>
+      ${expanded ? 'Thu gọn' : `Xem thêm`}
+    </button>`}
   </div>`;
 }
 
 export function PortfolioPage() {
   const d = store.content.portfolio;
-  const host = store.config.siteUrl.replace(/^https?:\/\//, '') + '/';
-  return html`<div class="split">
-    <${Card} title="Feature Project" description="Intro, Featured projects, TM System banner và More projects.">
+  // Figma: tiền tố rút gọn “...github.io/” (link tính từ gốc website)
+  const host = `...${new URL(store.config.siteUrl).hostname.split('.').slice(-2).join('.')}/`;
+  return html`<div class="split pf-split">
+    <${Card} class="pf-form" title="Feature Project">
       <${Divider} label="Intro" />
       <${Input} label="Tiêu đề" ...${bind(d.intro, 'title')} />
       <${TextArea} label="Giới thiệu" ...${bind(d.intro, 'description')} />
-      <${Input} label="Ghi chú nhỏ" ...${bind(d.intro, 'note')} />
 
       <${Divider} label="Featured projects" />
       <${Input} label="Tiêu đề" ...${bind(d.featured, 'title')} />
@@ -66,16 +76,21 @@ export function PortfolioPage() {
       <${ProjectPicker} label="Card project" list=${d.featured.projects} />
 
       <${Divider} label="TM System banner" />
-      <${Upload} kind="dropzone" label="Ảnh · Laptop 1200 × 512" folder="portfolio" name="tms-banner" maxKB=${500} ...${bind(d.banner, 'imageDesktop')} />
-      <${Upload} kind="dropzone" label="Ảnh · Mobile 350 × 512" folder="portfolio" name="tms-banner-m" maxKB=${500} ...${bind(d.banner, 'imageMobile')} />
-      <${Input} label="Link" prefix=${host} hint="Dẫn tới Playground của TM’s System." ...${bind(d.banner, 'link')} />
+      <div class="pf-link">
+        <${Input} label="Link" prefix=${host} placeholder="playground" ...${bind(d.banner, 'link')} />
+        <${Switch} label="Hiện banner" checked=${d.banner.show !== false} onChange=${(v) => ((d.banner.show = v), store.touch())} />
+      </div>
+      <div class="pf-images">
+        <${Upload} kind="banner" title="Click to upload" label="Ảnh · Laptop" hint="1200 × 496" folder="portfolio" name="tms-banner" maxKB=${500} ...${bind(d.banner, 'imageDesktop')} />
+        <${Upload} kind="banner" label="Ảnh · Mobile" hint="350 × 592" folder="portfolio" name="tms-banner-m" maxKB=${500} ...${bind(d.banner, 'imageMobile')} />
+      </div>
 
       <${Divider} label="More projects" />
       <${Input} label="Tiêu đề" ...${bind(d.more, 'title')} />
       <${Input} label="Mô tả" ...${bind(d.more, 'description')} />
       <${ProjectPicker} label="Card project" list=${d.more.projects} />
     <//>
-    <${PreviewCard} path="portfolio/"><${PortfolioPreview} data=${d} /><//>
+    <${PreviewCard} eyebrow=""><${PortfolioPreview} data=${d} /><//>
   </div>`;
 }
 
