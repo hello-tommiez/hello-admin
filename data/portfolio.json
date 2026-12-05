@@ -14,7 +14,8 @@
   "banner": {
     "imageDesktop": "assets/uploads/portfolio/tms-banner-mxann14q.jpg",
     "imageMobile": "assets/uploads/portfolio/tms-banner-m-mxann46d.jpg",
-    "link": ""
+    "link": "",
+    "show": false
   },
   "more": {
     "title": "More projects",
