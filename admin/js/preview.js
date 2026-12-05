@@ -228,7 +228,6 @@ export const ProjectCardMini = ({ p }) =>
 export const PortfolioPreview = ({ data }) => html`<div class="pv-section">
   <h2 class="pv-h2">${data.intro.title}</h2>
   <p class="pv-body">${data.intro.description}</p>
-  <p class="pv-tiny">${data.intro.note}</p>
 
   <strong class="pv-strong pv-gap">${data.featured.title}</strong>
   <p class="pv-muted">${data.featured.description}</p>
