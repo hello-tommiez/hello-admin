@@ -1,4 +1,4 @@
-// Lõi dùng chung cho website public: đọc content/*.json (do CMS /admin ghi), dựng header/footer.
+// Lõi dùng chung cho website public: đọc data/*.json (do CMS /admin ghi; fallback content/*.json), dựng header/footer.
 // Không framework, không bước build — chạy thẳng trên GitHub Pages.
 
 /** Gốc website, suy ra từ vị trí file này: /assets/site/site.js → / */
@@ -46,11 +46,14 @@ export const PAGES = { about: ROOT.href, portfolio: new URL('portfolio/', ROOT).
 export const projectUrl = (slug) => new URL(`portfolio/${encodeURIComponent(slug)}/`, ROOT).href;
 
 // ---------- Dữ liệu ----------
-const getJSON = (name) =>
-  fetch(new URL(`content/${name}.json`, ROOT), { cache: 'no-cache' }).then((r) => {
-    if (!r.ok) throw new Error(`Không tải được content/${name}.json (${r.status})`);
-    return r.json();
-  });
+// Ưu tiên data/ (CMS ghi, không nằm trong folder code) → fallback content/ (mặc định đi kèm code).
+const fetchJSON = (path) =>
+  fetch(new URL(path, ROOT), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const getJSON = async (name) => {
+  const data = (await fetchJSON(`data/${name}.json`)) || (await fetchJSON(`content/${name}.json`));
+  if (!data) throw new Error(`Không tải được data/${name}.json hoặc content/${name}.json`);
+  return data;
+};
 
 /** Tải các file content cần cho trang. Trả về { site, about, portfolio, projects } (tuỳ yêu cầu). */
 export async function loadContent(names) {
