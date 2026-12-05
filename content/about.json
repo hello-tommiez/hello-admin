@@ -24,7 +24,9 @@
         "company": "OceanLabs JSC",
         "period": "10/2025 – Now",
         "description": "QVID: AI video platform for non-editors (30+ modules).\n• Sole designer for QVID, an AI video tool for non-editors, working with 1 BA and 3 devs.\n• Co-designed clip stitching to pass the 4–10s limit, then fixed character drift with per-character prompts.\n• Simplified inputs for non-editors: story plus style, or a UGC ad from 3 inputs (character, product, script).",
-        "project": "qvid",
+        "projects": [
+          "qvid"
+        ],
         "skills": [
           "Product Design",
           "Problem Framing",
@@ -39,7 +41,9 @@
         "company": "Paydaes HRMS",
         "period": "06/2024 – 10/2025",
         "description": "HRMS and payroll platform for a Malaysian corporate group (124 modules).\n• Led up to 5 designers: set design rules, onboarded them to the design system, and reviewed every module before client handoff.\n• Built the design system at kickoff, so one change syncs across 124 modules instead of editing screens one by one.\n• Persuaded client to replace Payslip drag-and-drop with multi-select and bulk swap, cutting steps 40% and requests 5 to 1.",
-        "project": "paydaes",
+        "projects": [
+          "paydaes"
+        ],
         "skills": [
           "Design Systems",
           "Design Leadership",
@@ -56,7 +60,9 @@
         "company": "Designveloper",
         "period": "11/2023 – 06/2024",
         "description": "Internal HRM web app for HR, PMs and POs; joined mid-build.\n• Owned design for an assessment platform: candidates take tests, HR reviews results on a dashboard.\n• Designed the Final Coding Task screen based on a survey of devs' workspace habits: requirement left, code and test right.\n• Rebuilt the design system (40+ components) to replace inconsistent legacy styles.",
-        "project": "hrm",
+        "projects": [
+          "hrm"
+        ],
         "skills": [
           "Design Systems",
           "Dashboards",
@@ -70,7 +76,7 @@
         "company": "AMIT GROUP JSC",
         "period": "01/2021 – 06/2023",
         "description": "Outsourcing agency: web, mobile, SaaS, ERP for E-commerce, Healthcare, Education.\n• Designed BuyMed's payment flow with trust-building wording and clear step and success/failure feedback.\n• Mentored design interns on real client tasks, reviewing their work before handoff.",
-        "project": "",
+        "projects": [],
         "skills": [
           "Interaction Design",
           "Mentoring",
