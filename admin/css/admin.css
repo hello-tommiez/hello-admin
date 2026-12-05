@@ -2078,3 +2078,178 @@ textarea::placeholder {
   white-space: nowrap;
   border: 0;
 }
+
+/* ============ Portfolio · Feature Project (Figma CMS · Portfolio) ============ */
+.pf-split {
+  grid-template-columns: 460px minmax(0, 632px);
+}
+.pf-form > .card-fields {
+  gap: 20px;
+}
+.pf-form .field {
+  gap: 4px;
+}
+.pf-form .field-hint {
+  margin-top: 0;
+}
+.pf-form .input,
+.pf-form .textarea,
+.pf-form .select select {
+  font-size: 14px;
+}
+.pf-form .divider {
+  /* Figma: Divider 1px, nhãn nằm đè giữa vạch */
+  height: 1px;
+  margin: 0;
+}
+.pf-form .divider:first-child {
+  margin-top: 8px;
+}
+.pf-form .divider-label {
+  line-height: 1.5;
+}
+/* Link + switch “Hiện banner” trên cùng một hàng */
+.pf-link {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+.pf-link > .field {
+  flex: 1;
+}
+.pf-link > .switch {
+  height: 40px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+/* Ảnh Laptop (giãn) + Mobile (80px) */
+.pf-images {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px;
+  gap: 24px;
+  align-items: start;
+}
+.pf-images .field-label {
+  white-space: nowrap;
+}
+.upload-zone.banner,
+.pf-images .upload-preview {
+  width: 100%;
+  height: 132px;
+}
+.upload-zone.banner {
+  padding: 24px 8px;
+  gap: 8px;
+}
+.upload-zone.banner strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-default);
+}
+.pf-images .upload-preview {
+  border: 0;
+}
+.pf-images .upload-preview .upload-actions {
+  flex-wrap: wrap;
+}
+/* Card project: nhãn → select 4px, select → thẻ / thẻ → thẻ 8px */
+.pf-form .pf-picker {
+  gap: 8px;
+}
+.pf-picker .field-label {
+  margin-bottom: -4px;
+}
+.pf-picker .select select {
+  color: var(--text-placeholder);
+}
+.pf-picker .select option {
+  color: var(--text-default);
+}
+.pf-project {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  background: var(--bg-section);
+  border: 1px solid var(--border-divider);
+  border-radius: var(--radius-card);
+}
+.pf-project.is-drag {
+  opacity: 0.5;
+}
+.pf-project-grip {
+  display: inline-flex;
+  align-self: stretch;
+  align-items: center;
+  color: var(--text-hint);
+  cursor: grab;
+}
+.pf-project-thumb {
+  width: 128px;
+  height: 72px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--radius-control);
+  background: var(--bg-neutral);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-hint);
+}
+.pf-project-text {
+  flex: 1;
+  min-width: 0;
+  padding: 0 28px 0 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.pf-project-text small,
+.pf-project-text strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pf-project-text small {
+  font-size: 10px;
+  color: var(--text-hint);
+  text-transform: uppercase;
+}
+.pf-project-text strong {
+  font-size: 14px;
+  color: var(--text-default);
+}
+.pf-project-remove {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: var(--radius-indicator);
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-default);
+  cursor: pointer;
+}
+.pf-project-remove:hover {
+  background: var(--bg-neutral);
+  color: var(--text-danger);
+}
+.pf-more {
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text-interactive);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pf-more:hover {
+  background: var(--brand-soft);
+}
