@@ -11,9 +11,10 @@
     "copyright": "© 2026 tm studio. All rights reserved."
   },
   "seo": {
-    "title": "Tam Nguyen Hong · Product Designer",
-    "description": "Portfolio and resume of Tam Nguyen Hong (TM Studio) — product design, design systems and AI-assisted UI.",
-    "ogImage": "",
-    "favicon": ""
+    "title": "Tommiez's Portfolio - Product Designer",
+    "description": "Portfolio and resume of Tam Nguyen Hong, product design, design systems and AI-assisted UI.",
+    "ogImage": "assets/uploads/site/og-image-mxbm7tb7.png",
+    "favicon": "assets/uploads/site/favicon-mxbm9clj.png",
+    "appIcon": "assets/uploads/site/app-icon-mxbm9eks.png"
   }
 }
