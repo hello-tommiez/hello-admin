@@ -2170,3 +2170,7 @@ textarea::placeholder {
 .pf-picker .select option {
   color: var(--text-default);
 }
+.picked-text span.picked-warn {
+  font-size: 12px;
+  color: #c2410c;
+}
