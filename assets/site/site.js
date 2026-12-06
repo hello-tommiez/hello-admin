@@ -122,7 +122,7 @@ function Header(g, current) {
     <img class="logo-mono" src="${asset('monogram.svg')}" alt="" />
     <img class="logo-word" src="${asset('wordmark.svg')}" alt="" />
   </a>`;
-  const cv = g.cv && g.headerButton ? Button({ label: g.headerButton, url: g.cv, size: 'md' }) : '';
+  const cv = g.cvUrl && g.headerButton ? Button({ label: g.headerButton, url: g.cvUrl, size: 'md' }) : '';
   return html`<header class="site-header wrap">
       ${logo}
       <nav class="site-nav" aria-label="Main">
@@ -138,7 +138,7 @@ function Header(g, current) {
     </header>
     <nav class="mobile-menu" id="mobile-menu" aria-label="Menu">
       ${items.map((i) => html`<a class="m-link" href="${i.url}" ${i.active ? raw('aria-current="page"') : ''}>${i.name}</a>`)}
-      ${g.cv && g.headerButton ? Button({ label: g.headerButton, url: g.cv }) : ''}
+      ${g.cvUrl && g.headerButton ? Button({ label: g.headerButton, url: g.cvUrl }) : ''}
     </nav>`;
 }
 
@@ -168,8 +168,12 @@ function wireMenu() {
   matchMedia('(min-width: 768px)').addEventListener('change', (e) => e.matches && set(false));
 }
 
-function setMeta(seo = {}, title) {
-  document.title = title || seo.title || document.title;
+/** Tên website (Site settings · SEO · Tên website) — đuôi chung của mọi tiêu đề tab. CMS dùng cùng quy tắc. */
+export const siteName = (seo = {}) => seo.siteName?.trim() || "Tommiez's Portfolio";
+
+/** Tiêu đề tab mọi trang: "[Tên trang] · Tên website". */
+function setMeta(seo = {}, page, isHome) {
+  document.title = `${page} · ${siteName(seo)}`;
   const set = (sel, attr, val) => {
     if (!val) return;
     let m = document.head.querySelector(sel);
@@ -182,11 +186,21 @@ function setMeta(seo = {}, title) {
     m.setAttribute(attr, val);
   };
   set('meta[name="description"]', 'content', seo.description);
-  set('meta[property="og:title"]', 'content', document.title);
+  // Thẻ chia sẻ trang chủ dùng SEO title (khớp ô xem trước trong CMS); trang con dùng tiêu đề tab.
+  set('meta[property="og:title"]', 'content', isHome ? seo.title || document.title : document.title);
   set('meta[property="og:description"]', 'content', seo.description);
   if (seo.ogImage) set('meta[property="og:image"]', 'content', media(seo.ogImage));
   const icon = document.head.querySelector('link[rel="icon"]');
   if (icon) icon.href = seo.favicon ? media(seo.favicon) : asset('monogram.svg');
+  if (seo.appIcon) {
+    let touch = document.head.querySelector('link[rel="apple-touch-icon"]');
+    if (!touch) {
+      touch = document.createElement('link');
+      touch.rel = 'apple-touch-icon';
+      document.head.appendChild(touch);
+    }
+    touch.href = media(seo.appIcon);
+  }
 }
 
 /**
@@ -198,13 +212,15 @@ export async function mount({ page, needs, main }) {
   render(app, html`<div class="page-state" role="status"><div class="spinner"></div></div>`);
   let data;
   try {
-    data = await loadContent(['site', ...needs.filter((n) => n !== 'site')]);
+    // About luôn được tải: link nút header (Download CV) = About · Hero · nút chính
+    data = await loadContent(['site', 'about', ...needs.filter((n) => n !== 'site' && n !== 'about')]);
   } catch (err) {
     console.error(err);
     render(app, html`<div class="page-state"><p>Couldn’t load this page. Please try again later.</p></div>`);
     return;
   }
-  const g = data.site.general || {};
+  const g = { ...(data.site.general || {}) };
+  g.cvUrl = g.cv || data.about?.hero?.primary?.href || '';
   const result = main(data);
   render(
     app,
@@ -212,7 +228,7 @@ export async function mount({ page, needs, main }) {
       <main id="main" ${result.theme ? raw(`data-theme="${esc(result.theme)}"`) : ''}>${result.body}</main>
       ${Footer(g)}`,
   );
-  setMeta(data.site.seo, result.title);
+  setMeta(data.site.seo, result.title, page === 'about'); // result.title = tên trang (không kèm brand)
   wireMenu();
   result.after?.();
 }

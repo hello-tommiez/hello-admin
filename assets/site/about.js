@@ -105,6 +105,7 @@ mount({
   page: 'about',
   needs: ['about', 'projects'],
   main: ({ about: a, projects }) => ({
+    title: 'About',
     body: html`${Hero(a.hero || {})}
       ${a.experiences?.items?.length ? Experience(a.experiences, projects) : ''}
       ${a.skills?.groups?.length ? Skills(a.skills) : ''}

@@ -76,8 +76,8 @@ function Banner(b = {}) {
 mount({
   page: 'portfolio',
   needs: ['portfolio', 'projects'],
-  main: ({ portfolio: d, projects, site }) => ({
-    title: `${d.intro?.title || 'Portfolio'} · ${(site.seo?.title || '').split('·')[0].trim() || 'TM Studio'}`,
+  main: ({ portfolio: d, projects }) => ({
+    title: d.intro?.title || 'Portfolio',
     body: html`<div class="pf wrap">
       <section class="stack-12">
         <h1 class="h1">${d.intro?.title}</h1>

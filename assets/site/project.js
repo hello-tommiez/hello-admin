@@ -182,12 +182,12 @@ const NotFound = () => html`<div class="page-state wrap">
 mount({
   page: 'portfolio',
   needs: ['projects', 'portfolio'],
-  main: ({ projects, portfolio, site }) => {
+  main: ({ projects, portfolio }) => {
     const p = findProject(projects, currentSlug());
-    if (!p) return { body: NotFound(), title: `Not found · ${site.seo?.title || ''}` };
+    if (!p) return { body: NotFound(), title: 'Not found' };
     return {
       theme: p.color || 'yellow',
-      title: `${p.name} · ${(site.seo?.title || '').split('·')[0].trim() || 'TM Studio'}`,
+      title: p.name,
       body: html`<article class="case wrap">
           ${Hero(p)}
           ${HowItWorks(p.howItWorks || {})}
