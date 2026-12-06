@@ -111,27 +111,29 @@ export function PortfolioPage() {
 export function SitePage({ tab }) {
   const s = store.content.site;
   if (tab === 'seo') {
+    // Figma CMS · Site · SEO & chia sẻ: ảnh chia sẻ full cột (1200:630), Favicon + Icon App vuông 1:1 cạnh nhau
     const seo = s.seo;
-    return html`<div class="split">
-      <${Card} title="SEO & chia sẻ" description="Hiện khi gửi link qua Zalo, LinkedIn, Messenger và trên Google.">
+    return html`<div class="split site-split">
+      <${Card} class="site-form" title="SEO & chia sẻ">
         <${Input} label="Tiêu đề trang" ...${bind(seo, 'title')} />
         <${TextArea} label="Mô tả" ...${bind(seo, 'description')} />
-        <${Upload} label="Ảnh chia sẻ · 1200 × 630" folder="site" name="og-image" ...${bind(seo, 'ogImage')} />
-        <${Upload} label="Favicon · 512 × 512" folder="site" name="favicon" ...${bind(seo, 'favicon')} />
+        <${Upload} kind="ratio" ratio="1200 / 630" title="Click to upload" label="Ảnh chia sẻ" hint="1200 × 630 · ≤ 500KB" folder="site" name="og-image" maxKB=${500} ...${bind(seo, 'ogImage')} />
+        <div class="site-icons">
+          <${Upload} kind="ratio" ratio="1 / 1" title="Click to upload" label="Favicon" hint="512 × 512 · ≤ 500KB" folder="site" name="favicon" maxKB=${500} ...${bind(seo, 'favicon')} />
+          <${Upload} kind="ratio" ratio="1 / 1" title="Click to upload" label="Icon App" hint="512 × 512 · ≤ 500KB" folder="site" name="app-icon" maxKB=${500} ...${bind(seo, 'appIcon')} />
+        </div>
       <//>
-      <${PreviewCard} eyebrow="Xem trước khi chia sẻ link" devices=${false}>
+      <${PreviewCard} eyebrow="" devices=${false}>
         <${SeoPreview} seo=${seo} />
       <//>
     </div>`;
   }
+  // Figma CMS · Site · Chung: Navigation (menu + nút header) và Footer (copyright, email, LinkedIn).
+  // Link của nút header lấy từ About · Hero · nút chính (không nhập lại ở đây).
   const g = s.general;
-  return html`<div class="split">
-    <${Card} title="Chung" description="Dùng chung cho mọi trang: header, footer, About, Contact.">
-      <${Divider} label="Liên hệ & CV" />
-      <${Input} label="Email" type="email" ...${bind(g, 'email')} />
-      <${Input} label="LinkedIn" prefix="https://" stripPrefix ...${bind(g, 'linkedin')} />
-      <${Input} label="Link CV" prefix="https://" stripPrefix ...${bind(g, 'cv')} />
-      <${Divider} label="Menu" />
+  return html`<div class="split site-split">
+    <${Card} class="site-form" title="Chung">
+      <${Divider} label="Navigation" />
       <${Row}>
         <${Input} label="Trang 1" ...${bind(g.menu, 0)} />
         <${Input} label="Trang 2" ...${bind(g.menu, 1)} />
@@ -139,8 +141,10 @@ export function SitePage({ tab }) {
       <${Input} label="Nút trên header" ...${bind(g, 'headerButton')} />
       <${Divider} label="Footer" />
       <${Input} label="Copyright" ...${bind(g, 'copyright')} />
+      <${Input} label="Email" type="email" ...${bind(g, 'email')} />
+      <${Input} label="LinkedIn" prefix="https://" stripPrefix ...${bind(g, 'linkedin')} />
     <//>
-    <${PreviewCard} path=""><${SitePreview} g=${g} /><//>
+    <${PreviewCard} eyebrow=""><${SitePreview} g=${g} /><//>
   </div>`;
 }
 
