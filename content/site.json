@@ -2,7 +2,6 @@
   "general": {
     "email": "hello.tommiez@gmail.com",
     "linkedin": "https://linkedin.com/in/hogggtamm/",
-    "cv": "https://drive.google.com/file/d/1eGDQ2d-rOMRSDDbNGnFFDOh0oFwHhLI8/view?usp=drive_link",
     "menu": [
       "About",
       "Portfolio"
@@ -14,6 +13,7 @@
     "title": "Tam Nguyen Hong · Product Designer",
     "description": "Portfolio and resume of Tam Nguyen Hong (TM Studio) — product design, design systems and AI-assisted UI.",
     "ogImage": "",
-    "favicon": ""
+    "favicon": "",
+    "appIcon": ""
   }
 }
