@@ -1,5 +1,6 @@
 import { html, render, useEffect, useReducer, useState } from './vendor/standalone.module.js';
 import { store } from './store.js';
+import { DEFAULT_SITE_NAME } from './seed.js';
 import { Icon } from './icons.js';
 import { Button, Tabs } from './ui.js';
 import { LoginPage } from './pages/login.js';
@@ -31,9 +32,26 @@ const NAV = [
 const Logo = () =>
   html`<span class="logo"><img src="assets/monogram.svg" alt="" class="logo-mono" /><img src="assets/wordmark.svg" alt="TM Studio" class="logo-word" /></span>`;
 
+// Cùng quy tắc với website (assets/site/site.js · siteName): tab = "[Tên trang] · Tên website".
+const siteName = (seo = {}) => seo.siteName?.trim() || DEFAULT_SITE_NAME;
+
+/** Tab trình duyệt của CMS đi theo Site settings · SEO: tiêu đề "CMS · Tên website", favicon = favicon đã upload. */
+function syncHead() {
+  const seo = store.content.site?.seo || {};
+  document.title = `CMS · ${siteName(seo)}`;
+  const icon = document.head.querySelector('link[rel="icon"]');
+  const href = seo.favicon ? store.imgUrl(seo.favicon) : 'assets/monogram.svg';
+  if (icon && icon.getAttribute('href') !== href) {
+    icon.setAttribute('href', href);
+    // png/ico/svg tuỳ file upload — bỏ type để trình duyệt tự nhận
+    if (seo.favicon) icon.removeAttribute('type');
+    else icon.setAttribute('type', 'image/svg+xml');
+  }
+}
+
 function Sidebar({ section }) {
   return html`<aside class="sidebar">
-    <a class="brand" href="#/about/hero"><${Logo} /><span class="brand-host">CMS · Tommiez's Portfolio</span></a>
+    <a class="brand" href="#/about/hero"><${Logo} /><span class="brand-host">CMS · ${siteName(store.content.site?.seo)}</span></a>
     <nav class="menu">
       ${NAV.map((n) =>
         !n
@@ -143,6 +161,7 @@ function App() {
     };
   }, []);
   const route = useRoute();
+  useEffect(syncHead); // chạy sau mỗi render: cập nhật ngay khi sửa SEO title / favicon
 
   useEffect(() => {
     document.querySelector('.main')?.scrollTo(0, 0);

@@ -1,3 +1,6 @@
+/** Tên website — đuôi chung của mọi tiêu đề tab: "[Tên trang] · Tommiez's Portfolio". */
+export const DEFAULT_SITE_NAME = "Tommiez's Portfolio";
+
 // Dữ liệu mặc định (lấy từ thiết kế). Dùng khi repo chưa có file content/*.json
 // và làm khuôn cho các mục mới.
 
@@ -71,6 +74,7 @@ export const seed = {
       copyright: '© 2026 tm studio. All rights reserved.',
     },
     seo: {
+      siteName: DEFAULT_SITE_NAME,
       title: 'Tam Nguyen Hong · Product Designer',
       description:
         'Portfolio and resume of Tam Nguyen Hong (TM Studio) — product design, design systems and AI-assisted UI.',
