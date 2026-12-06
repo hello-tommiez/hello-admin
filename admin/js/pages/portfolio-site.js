@@ -18,18 +18,28 @@ export const SITE_TABS = [
  * thẻ đã chọn bên dưới — cùng kiểu thẻ với About · Experiences (kéo ⋮⋮ để đổi thứ tự, × để bỏ),
  * quá `limit` thẻ thì gọn lại + nút ghost “Xem thêm”.
  */
-function ProjectPicker({ label, list, limit = 3 }) {
+/**
+ * Quy tắc chung cho Featured & More projects:
+ *  - Project đã gán ở BẤT KỲ vùng nào thì không hiện trong danh sách chọn nữa (cho tới khi bỏ ×).
+ *  - Featured chỉ nhận project BẬT Research; More chỉ nhận project TẮT Research.
+ */
+const hasResearch = (p) => !!p?.research?.enabled;
+
+function ProjectPicker({ label, list, taken = [], research, limit = 3 }) {
   const [from, setFrom] = useState(null);
   const [expanded, setExpanded] = useState(false);
-  const options = store.projects.filter((p) => !list.includes(p.slug)).map((p) => ({ value: p.slug, label: p.name }));
+  const options = store.projects
+    .filter((p) => !list.includes(p.slug) && !taken.includes(p.slug) && hasResearch(p) === research)
+    .map((p) => ({ value: p.slug, label: p.name }));
+  const emptyText = research ? 'Không còn project bật Research' : 'Không còn project tắt Research';
   const shown = expanded ? list : list.slice(0, limit);
   return html`<div class="field pf-picker">
     <span class="field-label">${label}</span>
     <${Select}
       value=""
-      placeholder=${options.length ? 'Thêm project' : 'Đã chọn hết project'}
+      placeholder=${options.length ? 'Thêm project' : emptyText}
       options=${options}
-      onChange=${(v) => v && (list.push(v), store.touch())}
+      onChange=${(v) => v && !list.includes(v) && !taken.includes(v) && (list.push(v), store.touch())}
     />
     ${shown.length > 0 &&
     html`<div class="picked-list">
@@ -48,6 +58,8 @@ function ProjectPicker({ label, list, limit = 3 }) {
           <div class="picked-text">
             <small>${p?.category}</small>
             <strong>${p ? p.name : `${slug} (đã xoá)`}</strong>
+            ${p && hasResearch(p) !== research &&
+            html`<span class="picked-warn">${research ? 'Research đang tắt — nên bỏ khỏi Featured' : 'Research đang bật — nên chuyển sang Featured'}</span>`}
           </div>
           <button type="button" class="icon-btn" aria-label=${`Bỏ ${p?.name || slug}`} onClick=${() => (list.splice(i, 1), store.touch())}>
             ${Icon.close(16)}
@@ -75,7 +87,7 @@ export function PortfolioPage() {
       <${Divider} label="Featured projects" />
       <${Input} label="Tiêu đề" ...${bind(d.featured, 'title')} />
       <${Input} label="Mô tả" ...${bind(d.featured, 'description')} />
-      <${ProjectPicker} label="Card project" list=${d.featured.projects} />
+      <${ProjectPicker} label="Card project" list=${d.featured.projects} taken=${d.more.projects} research=${true} />
 
       <${Divider} label="TM System banner" />
       <div class="pf-link">
@@ -90,7 +102,7 @@ export function PortfolioPage() {
       <${Divider} label="More projects" />
       <${Input} label="Tiêu đề" ...${bind(d.more, 'title')} />
       <${Input} label="Mô tả" ...${bind(d.more, 'description')} />
-      <${ProjectPicker} label="Card project" list=${d.more.projects} />
+      <${ProjectPicker} label="Card project" list=${d.more.projects} taken=${d.featured.projects} research=${false} />
     <//>
     <${PreviewCard} eyebrow=""><${PortfolioPreview} data=${d} /><//>
   </div>`;
