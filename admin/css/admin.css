@@ -2174,3 +2174,227 @@ textarea::placeholder {
   font-size: 12px;
   color: #c2410c;
 }
+
+/* ============ Site · Chung / SEO & chia sẻ (Figma CMS · Site) ============ */
+/* Form: field cách nhau 20px, nhãn → control 4px, control → helper 4px */
+.site-form .card-fields {
+  gap: 20px;
+}
+.site-form .field {
+  gap: 4px;
+}
+.site-form .field-hint {
+  margin-top: 0;
+}
+.site-form .divider {
+  margin: 0;
+}
+.site-form .row {
+  gap: 12px;
+}
+.site-icons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.site-split .preview-card {
+  gap: 8px;
+}
+
+/* Upload theo tỷ lệ: khung dashed giãn theo cột, cao theo aspect-ratio (inline style) */
+.upload-zone.ratio,
+.upload-preview.ratio {
+  width: 100%;
+}
+.upload-zone.ratio {
+  padding: 24px;
+  gap: 8px;
+}
+.upload-zone.ratio strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-default);
+}
+.upload-preview.ratio {
+  border: 0;
+}
+
+/* Preview Chung: không dùng khung pv-stage, mỗi phần một hộp xám bo 12px */
+.site-split .segmented + .pv-stage {
+  margin-top: 12px;
+}
+.preview-card .pv-stage:has(.sp) {
+  background: none;
+  padding: 0;
+  overflow: visible;
+}
+.pv:has(.sp),
+.pv[data-device='mobile']:has(.sp) {
+  background: none;
+  max-width: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+  font-size: inherit;
+}
+.sp {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.sp .divider {
+  margin: 0;
+}
+.sp-box {
+  background: var(--bg-section);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+/* --u = 1px của bản thiết kế website (khung 1440 Desktop / 375 Mobile) */
+.sp-frame {
+  container-type: inline-size;
+  width: 100%;
+  margin: 0 auto;
+  background: #fff;
+  color: #2f2f2f;
+  --g: 120;
+}
+.pv[data-device='mobile'] .sp-box {
+  padding: 16px 0;
+}
+.pv[data-device='mobile'] .sp-frame {
+  width: 300px;
+  max-width: 100%;
+  --g: 20;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--border-divider);
+}
+.sp-header,
+.sp-footer {
+  --u: calc(100cqw / 1440);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: calc(var(--g) * var(--u));
+}
+.pv[data-device='mobile'] .sp-header,
+.pv[data-device='mobile'] .sp-footer {
+  --u: calc(100cqw / 375);
+}
+.sp-header {
+  padding-block: calc(16 * var(--u));
+  border-bottom: max(1px, var(--u)) solid #e6e6e6;
+}
+.sp-logo {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: calc(68 * var(--u));
+  height: calc(48 * var(--u));
+}
+.sp-logo img {
+  position: absolute;
+}
+.sp-logo-mono {
+  inset: 0 31.76% 0 0;
+  width: 68.24%;
+  height: 100%;
+}
+.sp-logo-word {
+  left: 41.18%;
+  top: 80%;
+  width: 58.82%;
+  height: 20%;
+}
+.sp-links {
+  display: flex;
+  gap: calc(8 * var(--u));
+}
+.sp-links span,
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  height: calc(40 * var(--u));
+  padding-inline: calc(16 * var(--u));
+  border-radius: calc(8 * var(--u));
+  font-size: calc(14 * var(--u));
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sp-links .is-active {
+  background: #e6e6e6;
+}
+.sp-btn {
+  background: #fdcb47;
+}
+.sp-menu {
+  display: none;
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  align-items: center;
+  justify-content: center;
+}
+.sp-menu svg {
+  width: 60%;
+  height: 60%;
+}
+.sp-footer {
+  padding-block: calc(32 * var(--u));
+  gap: calc(12 * var(--u));
+  background: #f8f8f8;
+  font-size: calc(12 * var(--u));
+}
+.sp-footer p {
+  color: #5e5e5e;
+}
+.sp-contact {
+  display: flex;
+  gap: calc(8 * var(--u));
+  font-weight: 600;
+}
+/* Mobile: giống website < 768px — ẩn menu + nút, hiện nút ☰; footer xếp dọc */
+.pv[data-device='mobile'] .sp-header {
+  padding-block: calc(12 * var(--u));
+}
+.pv[data-device='mobile'] .sp-logo {
+  width: calc(57 * var(--u));
+  height: calc(40 * var(--u));
+}
+.pv[data-device='mobile'] .sp-links,
+.pv[data-device='mobile'] .sp-btn {
+  display: none;
+}
+.pv[data-device='mobile'] .sp-menu {
+  display: inline-flex;
+}
+.pv[data-device='mobile'] .sp-footer {
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: calc(24 * var(--u));
+}
+
+/* Thẻ chia sẻ (SEO): ảnh 320:168 */
+.share-media {
+  aspect-ratio: 320 / 168;
+  overflow: hidden;
+}
+.share-media img,
+.share-media .share-empty {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  max-height: none;
+}
+.share-empty svg {
+  width: 36%;
+  height: auto;
+}
+.share-body small {
+  font-weight: 600;
+  color: var(--text-hint);
+}
+.share-body strong {
+  font-weight: 600;
+}
