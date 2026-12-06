@@ -293,9 +293,10 @@ export { slugify };
 
 /**
  * kind: 'tile' (ô 104px) | 'portrait' (144 × 180) | 'dropzone' (khung lớn)
+ *       | 'ratio' (rộng theo cột, cao theo tỷ lệ `ratio`, vd "1200 / 630", "1 / 1")
  * folder: thư mục con trong uploadsDir; name: tên file gợi ý (không đuôi)
  */
-export function Upload({ label, value, onChange, folder = 'misc', name, kind = 'tile', maxKB, hint, title }) {
+export function Upload({ label, value, onChange, folder = 'misc', name, kind = 'tile', maxKB, hint, title, ratio }) {
   const inputRef = useRef();
   const [error, setError] = useState('');
   const [drag, setDrag] = useState(false);
@@ -345,15 +346,22 @@ export function Upload({ label, value, onChange, folder = 'misc', name, kind = '
     }}
   />`;
 
+  const ratioStyle = kind === 'ratio' && ratio ? { aspectRatio: ratio } : null;
   let body;
   if (value) {
-    body = html`<div class=${`upload-preview ${kind}`}>
+    body = html`<div class=${`upload-preview ${kind}`} style=${ratioStyle}>
       <img src=${src} alt="" />
       <div class="upload-actions">
         <button type="button" onClick=${() => inputRef.current.click()}>Đổi ảnh</button>
         <button type="button" aria-label="Xoá ảnh" onClick=${() => onChange('')}>${Icon.close(14)}</button>
       </div>
     </div>`;
+  } else if (kind === 'ratio') {
+    // Khung dashed theo tỷ lệ ảnh thật (trang Site · SEO & chia sẻ)
+    body = html`<button type="button" class=${`upload-zone ratio ${drag ? 'is-drag' : ''} ${error ? 'is-error' : ''}`} style=${ratioStyle} aria-label=${`Upload ${label || 'ảnh'}`} ...${zoneProps}>
+      <span class="upload-icon">${Icon.cloud(24)}</span>
+      <strong>${title || 'Click to upload'}</strong>
+    </button>`;
   } else if (kind === 'banner') {
     // Khung dashed cao 132px, rộng theo cột (trang Portfolio · TM System banner)
     body = html`<button type="button" class=${`upload-zone banner ${drag ? 'is-drag' : ''} ${error ? 'is-error' : ''}`} aria-label=${title ? undefined : `Upload ${label || 'ảnh'}`} ...${zoneProps}>

@@ -1,7 +1,7 @@
 // Preview nháp: dựng lại các section của website từ dữ liệu đang sửa (chưa cần Save).
 import { html, useState } from './vendor/standalone.module.js';
 import { store } from './store.js';
-import { Segmented } from './ui.js';
+import { Segmented, Divider } from './ui.js';
 import { PROJECT_COLORS } from './seed.js';
 
 const Img = ({ src, class: cls = '', label }) =>
@@ -26,7 +26,7 @@ export function PreviewCard({ path, eyebrow, title = 'Preview', children, device
   return html`<section class="card preview-card">
     <header class="card-header">
       <div>
-        <p class="card-eyebrow">${url}</p>
+        ${url && html`<p class="card-eyebrow">${url}</p>`}
         <h2 class="card-title">${title}</h2>
       </div>
     </header>
@@ -245,31 +245,44 @@ export const PortfolioPreview = ({ data }) => html`<div class="pv-section">
 </div>`;
 
 // ---------- Site ----------
-export const SitePreview = ({ g }) => html`<div class="pv-site">
-  <div class="pv-nav">
-    <span class="pv-logo"><img src="assets/monogram.svg" alt="" /></span>
-    <span class="pv-nav-links">${g.menu.map((m, i) => html`<span class=${i === 1 ? 'is-active' : ''}>${m}</span>`)}</span>
-    <span class="pv-btn pv-btn-primary pv-btn-sm">${g.headerButton}</span>
-  </div>
-  <div class="pv-footer">
-    <span>${g.copyright}</span>
-    <span>${g.email && 'Email'} ${g.linkedin && 'LinkedIn'}</span>
-  </div>
-</div>`;
+// Figma CMS · Site · Chung: header + footer dựng theo tỷ lệ thật (khung 1440 ở Desktop, 375 ở Mobile),
+// mỗi phần một khung xám bo góc, ngăn bằng Divider.
+const SITE_ICON_MENU = html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>`;
 
+export function SitePreview({ g }) {
+  const links = (g.menu || []).filter(Boolean);
+  const header = html`<div class="sp-header">
+    <span class="sp-logo"><img class="sp-logo-mono" src="../assets/site/img/monogram.svg" alt="" /><img class="sp-logo-word" src="../assets/site/img/wordmark.svg" alt="" /></span>
+    <span class="sp-links">${links.map((m, i) => html`<span class=${i === 1 ? 'is-active' : ''}>${m}</span>`)}</span>
+    ${g.headerButton && html`<span class="sp-btn">${g.headerButton}</span>`}
+    <span class="sp-menu">${SITE_ICON_MENU}</span>
+  </div>`;
+  const footer = html`<div class="sp-footer">
+    <p>${g.copyright}</p>
+    <span class="sp-contact">${g.email && html`<span>Email</span>`}${g.linkedin && html`<span>LinkedIn</span>`}</span>
+  </div>`;
+  return html`<div class="sp">
+    <${Divider} label="Navigation" />
+    <div class="sp-box"><div class="sp-frame">${header}</div></div>
+    <${Divider} label="Footer" />
+    <div class="sp-box"><div class="sp-frame">${footer}</div></div>
+  </div>`;
+}
+
+const SHARE_EMPTY = html`<svg viewBox="0 0 96 76" aria-hidden="true">
+  <rect x="4" y="4" width="88" height="68" rx="6" fill="none" stroke="currentColor" stroke-width="8" />
+  <circle cx="30" cy="26" r="9" fill="currentColor" />
+  <path d="M14 62V52l14-12 10 8 22-22 22 20v16z" fill="currentColor" />
+</svg>`;
+
+// Figma: thẻ chia sẻ — ảnh 320:168, tên miền / tiêu đề / mô tả; trống thì hiện “-”
 export const SeoPreview = ({ seo }) => html`<div class="share-card">
-  ${seo.ogImage
-    ? html`<img src=${store.imgUrl(seo.ogImage)} alt="" />`
-    : html`<div class="share-empty">
-        <svg viewBox="0 0 24 24" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="3" y="4" width="18" height="16" rx="2" />
-          <circle cx="9" cy="10" r="2" />
-          <path d="M21 17l-5-5-9 8" />
-        </svg>
-      </div>`}
+  <div class="share-media">
+    ${seo.ogImage ? html`<img src=${store.imgUrl(seo.ogImage)} alt="" />` : html`<div class="share-empty">${SHARE_EMPTY}</div>`}
+  </div>
   <div class="share-body">
-    <small>${store.config.siteUrl.replace(/^https?:\/\//, '').toUpperCase()}</small>
-    <strong>${seo.title}</strong>
-    <p>${seo.description}</p>
+    <small>${new URL(store.config.siteUrl).hostname}</small>
+    <strong>${seo.title || '-'}</strong>
+    <p>${seo.description || '-'}</p>
   </div>
 </div>`;

@@ -66,7 +66,6 @@ export const seed = {
     general: {
       email: 'hello.tommiez@gmail.com',
       linkedin: 'https://linkedin.com/in/hogggtamm/',
-      cv: 'https://drive.google.com/file/d/1eGDQ2d-rOMRSDDbNGnFFDOh0oFwHhLI8/view?usp=drive_link',
       menu: ['About', 'Portfolio'],
       headerButton: 'Download CV',
       copyright: '© 2026 tm studio. All rights reserved.',
@@ -77,6 +76,7 @@ export const seed = {
         'Portfolio and resume of Tam Nguyen Hong (TM Studio) — product design, design systems and AI-assisted UI.',
       ogImage: '',
       favicon: '',
+      appIcon: '',
     },
   },
 

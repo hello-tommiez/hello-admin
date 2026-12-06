@@ -25,7 +25,7 @@ const NAV = [
   null, // vạch ngăn
   { id: 'projects', label: 'Project', sub: 'Case studies', href: '#/projects' },
   { id: 'blocks', label: 'Blocks', sub: 'Research blocks', href: '#/blocks' },
-  { id: 'site', label: 'Site settings', sub: 'Liên hệ, CV, menu', href: '#/site/general' },
+  { id: 'site', label: 'Site settings', sub: 'Contact, menu', href: '#/site/general' },
 ];
 
 const Logo = () =>
