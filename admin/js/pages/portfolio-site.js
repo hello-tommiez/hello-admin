@@ -1,4 +1,5 @@
 import { html, useState } from '../vendor/standalone.module.js';
+import { DEFAULT_SITE_NAME } from '../seed.js';
 import { store, bind } from '../store.js';
 import { Icon } from '../icons.js';
 import { Button, Card, Input, TextArea, Upload, Divider, Row, Select, Switch, move } from '../ui.js';
@@ -115,7 +116,8 @@ export function SitePage({ tab }) {
     const seo = s.seo;
     return html`<div class="split site-split">
       <${Card} class="site-form" title="SEO & chia sẻ">
-        <${Input} label="Tiêu đề trang" ...${bind(seo, 'title')} />
+        <${Input} label="Tên website" hint=${'Tiêu đề tab mọi trang: "[Tên trang] · Tên website" (vd "Portfolio · ' + (seo.siteName || DEFAULT_SITE_NAME) + '")'} placeholder=${DEFAULT_SITE_NAME} ...${bind(seo, 'siteName')} />
+        <${Input} label="Tiêu đề chia sẻ (SEO)" hint="Hiện trên Google, Facebook, LinkedIn khi chia sẻ link" ...${bind(seo, 'title')} />
         <${TextArea} label="Mô tả" ...${bind(seo, 'description')} />
         <${Upload} kind="ratio" ratio="1200 / 630" title="Click to upload" label="Ảnh chia sẻ" hint="1200 × 630 · ≤ 500KB" folder="site" name="og-image" maxKB=${500} ...${bind(seo, 'ogImage')} />
         <div class="site-icons">
