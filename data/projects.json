@@ -108,12 +108,79 @@
         "rows": []
       },
       "demo": {
-        "sections": [],
+        "sections": [
+          {
+            "badge": "Process",
+            "title": "One tag, a buyer flow and an admin behind it.",
+            "tags": [
+              "NFC & QR flow research",
+              "Old & QR batch cases",
+              "VI · EN · MY versions",
+              "Warranty form",
+              "Admin: product · serial",
+              "Dev handoff & QA"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/kamito-nfc/demo-1/scan-verify-mxdg98sp.2560x1438.c5c3c4.webp",
+                    "caption": "Scan & verify"
+                  },
+                  {
+                    "image": "assets/uploads/projects/kamito-nfc/demo-1/buyer-info-mxdg9gr8.1308x1636.c7c6c6.webp",
+                    "caption": "Buyer info"
+                  }
+                ],
+                "kind": "split",
+                "ui": "mobile",
+                "template": "2-1",
+                "device": "mobile"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/kamito-nfc/demo-1/store-picker-mxdga5zh.1308x1636.bbafb1.webp",
+                    "caption": "Store picker"
+                  },
+                  {
+                    "image": "assets/uploads/projects/kamito-nfc/demo-1/languages-mxdgadgn.1308x1636.cac7c8.webp",
+                    "caption": "Languages"
+                  },
+                  {
+                    "image": "assets/uploads/projects/kamito-nfc/demo-1/empty-states-mxdgahuw.1308x1643.cdcacb.webp",
+                    "caption": "Empty states"
+                  }
+                ],
+                "kind": "three",
+                "ui": "mobile",
+                "template": "3",
+                "device": "mobile"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/kamito-nfc/demo-1/build-a-quote-mxdgamhy.2112x2112.cac8c6.webp",
+                    "caption": "Build a quote"
+                  },
+                  {
+                    "image": "assets/uploads/projects/kamito-nfc/demo-1/quote-export-mxdgapca.2112x2112.d5d3d3.webp",
+                    "caption": "Quote & export"
+                  }
+                ],
+                "kind": "equal",
+                "ui": "mobile",
+                "template": "2",
+                "device": "mobile"
+              }
+            ]
+          }
+        ],
         "outcome": {
           "badge": "Outcome",
-          "title": "",
-          "description": "",
-          "image": ""
+          "title": "Genuine, with proof.",
+          "description": "Buyers tap, see their product's serial and activate the warranty with an invoice photo, then unlock a voucher for their next order.",
+          "image": "assets/uploads/projects/kamito-nfc/outcome-mxdgb3k9.2560x1440.f1e7e7.webp"
         }
       }
     },
