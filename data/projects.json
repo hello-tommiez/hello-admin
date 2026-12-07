@@ -156,12 +156,79 @@
         "rows": []
       },
       "demo": {
-        "sections": [],
+        "sections": [
+          {
+            "badge": "Process",
+            "title": "One app for three roles, screen by screen.",
+            "tags": [
+              "Role & permission mapping",
+              "B2B quote flow research",
+              "Component library",
+              "Dashboard · Catalog · Quote",
+              "Quote history & status",
+              "Dev handoff & QA"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/kamito-b2b/demo-1/sign-in-dashboard-mxdftevs.2560x1438.c6a7a8.webp",
+                    "caption": "Sign in & Dashboard"
+                  },
+                  {
+                    "image": "assets/uploads/projects/kamito-b2b/demo-1/product-details-mxdftml3.1308x1636.b7abab.webp",
+                    "caption": "Product details"
+                  }
+                ],
+                "kind": "split",
+                "ui": "mobile",
+                "template": "2-1",
+                "device": "mobile"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/kamito-b2b/demo-1/catalog-mxdfvdak.1308x1636.b1b0b1.webp",
+                    "caption": "Catalog"
+                  },
+                  {
+                    "image": "assets/uploads/projects/kamito-b2b/demo-1/filters-mxdfvgxx.1308x1636.bbb1b1.webp",
+                    "caption": "Filters"
+                  },
+                  {
+                    "image": "assets/uploads/projects/kamito-b2b/demo-1/empty-states-mxdfvk47.1308x1636.c1c1c3.webp",
+                    "caption": "Empty states"
+                  }
+                ],
+                "kind": "three",
+                "ui": "mobile",
+                "template": "3",
+                "device": "mobile"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/kamito-b2b/demo-1/build-a-quote-mxdfwgx7.2112x2112.d1cbcb.webp",
+                    "caption": "Build a quote"
+                  },
+                  {
+                    "image": "assets/uploads/projects/kamito-b2b/demo-1/quote-export-mxdfwkdd.2112x2112.cec9c9.webp",
+                    "caption": "Quote & export"
+                  }
+                ],
+                "kind": "equal",
+                "ui": "mobile",
+                "template": "2",
+                "device": "mobile"
+              }
+            ]
+          }
+        ],
         "outcome": {
           "badge": "Outcome",
-          "title": "",
-          "description": "",
-          "image": ""
+          "title": "Quotes in minutes.",
+          "description": "Sales reps pick a dealer, add products and send a priced quote as PDF, image or Excel, then follow it from pending to closed.",
+          "image": "assets/uploads/projects/kamito-b2b/outcome-mxdfx1t2.2560x1440.ebecee.webp"
         }
       }
     },
