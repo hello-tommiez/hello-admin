@@ -89,6 +89,7 @@ export const newProject = (slug, name) => ({
   cover: '',
   category: '',
   link: '',
+  external: false,
   howItWorks: { title: '', steps: [] },
   brief: { text: '', audience: [], challengeStat: '', challengeText: '', challengeSteps: ['', '', ''] },
   research: { enabled: false, badge: 'Research', title: '', methods: [], stats: [], rows: [] },
