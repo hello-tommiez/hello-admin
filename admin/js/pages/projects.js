@@ -197,8 +197,8 @@ function General({ p }) {
         <${Input} label="Thời gian" ...${bind(p, 'timeline')} />
         <${Input} label="Công cụ" ...${bind(p, 'tools')} />
       <//>
-      <${Upload} kind="dropzone" label="Ảnh hero · Laptop 1200 × 512" folder=${folder} name="hero" maxKB=${500} ...${bind(p, 'heroDesktop')} />
-      <${Upload} kind="dropzone" label="Ảnh hero · Mobile 350 × 512" folder=${folder} name="hero-m" maxKB=${500} ...${bind(p, 'heroMobile')} />
+      <${Upload} kind="dropzone" label="Ảnh hero · Laptop 1200 × 512" folder=${folder} name="hero" ...${bind(p, 'heroDesktop')} />
+      <${Upload} kind="dropzone" label="Ảnh hero · Mobile 350 × 512" folder=${folder} name="hero-m" ...${bind(p, 'heroMobile')} />
       <${Upload} label="Cover thẻ project · 768 × 360" folder=${folder} name="cover" ...${bind(p, 'cover')} />
       <${Row}>
         <${Input} label="Category" placeholder="AI · VIDEO · OCEANLABS" ...${bind(p, 'category')} />

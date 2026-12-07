@@ -24,6 +24,10 @@ export const SITE_TABS = [
  *  - Project đã gán ở BẤT KỲ vùng nào thì không hiện trong danh sách chọn nữa (cho tới khi bỏ ×).
  *  - Featured chỉ nhận project BẬT Research; More chỉ nhận project TẮT Research.
  */
+// Ảnh chia sẻ: JPEG (mạng xã hội không đọc WebP ổn định). Favicon / icon app: PNG 512px.
+const OG = { type: 'image/jpeg', maxW: 1200 };
+const ICON = { type: 'image/png', maxW: 512, maxH: 512 };
+
 const hasResearch = (p) => !!p?.research?.enabled;
 
 function ProjectPicker({ label, list, taken = [], research, limit = 3 }) {
@@ -96,8 +100,8 @@ export function PortfolioPage() {
         <${Switch} label="Hiện banner" checked=${d.banner.show !== false} onChange=${(v) => ((d.banner.show = v), store.touch())} />
       </div>
       <div class="pf-images">
-        <${Upload} kind="banner" title="Click to upload" label="Ảnh · Laptop" hint="1200 × 496" folder="portfolio" name="tms-banner" maxKB=${500} ...${bind(d.banner, 'imageDesktop')} />
-        <${Upload} kind="banner" label="Ảnh · Mobile" hint="350 × 592" folder="portfolio" name="tms-banner-m" maxKB=${500} ...${bind(d.banner, 'imageMobile')} />
+        <${Upload} kind="banner" title="Click to upload" label="Ảnh · Laptop" hint="1200 × 496" folder="portfolio" name="tms-banner" ...${bind(d.banner, 'imageDesktop')} />
+        <${Upload} kind="banner" label="Ảnh · Mobile" hint="350 × 592" folder="portfolio" name="tms-banner-m" ...${bind(d.banner, 'imageMobile')} />
       </div>
 
       <${Divider} label="More projects" />
@@ -119,10 +123,10 @@ export function SitePage({ tab }) {
         <${Input} label="Tên website" hint=${'Tiêu đề tab mọi trang: "[Tên trang] · Tên website" (vd "Portfolio · ' + (seo.siteName || DEFAULT_SITE_NAME) + '")'} placeholder=${DEFAULT_SITE_NAME} ...${bind(seo, 'siteName')} />
         <${Input} label="Tiêu đề chia sẻ (SEO)" hint="Hiện trên Google, Facebook, LinkedIn khi chia sẻ link" ...${bind(seo, 'title')} />
         <${TextArea} label="Mô tả" ...${bind(seo, 'description')} />
-        <${Upload} kind="ratio" ratio="1200 / 630" title="Click to upload" label="Ảnh chia sẻ" hint="1200 × 630 · ≤ 500KB" folder="site" name="og-image" maxKB=${500} ...${bind(seo, 'ogImage')} />
+        <${Upload} kind="ratio" ratio="1200 / 630" title="Click to upload" label="Ảnh chia sẻ" hint="1200 × 630" folder="site" name="og-image" output=${OG} ...${bind(seo, 'ogImage')} />
         <div class="site-icons">
-          <${Upload} kind="ratio" ratio="1 / 1" title="Click to upload" label="Favicon" hint="512 × 512 · ≤ 500KB" folder="site" name="favicon" maxKB=${500} ...${bind(seo, 'favicon')} />
-          <${Upload} kind="ratio" ratio="1 / 1" title="Click to upload" label="Icon App" hint="512 × 512 · ≤ 500KB" folder="site" name="app-icon" maxKB=${500} ...${bind(seo, 'appIcon')} />
+          <${Upload} kind="ratio" ratio="1 / 1" title="Click to upload" label="Favicon" hint="512 × 512" folder="site" name="favicon" output=${ICON} ...${bind(seo, 'favicon')} />
+          <${Upload} kind="ratio" ratio="1 / 1" title="Click to upload" label="Icon App" hint="512 × 512" folder="site" name="app-icon" output=${ICON} ...${bind(seo, 'appIcon')} />
         </div>
       <//>
       <${PreviewCard} eyebrow="" devices=${false}>

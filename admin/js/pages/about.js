@@ -34,7 +34,7 @@ const Split = ({ title, path, preview, children }) => html`<div class="split">
 
 const Hero = ({ d }) => html`<${Split} title="Hero Header" path="#hero" preview=${html`<${HeroPreview} hero=${d} />`}>
   <div class="hero-grid">
-    <${Upload} kind="portrait" label="Ảnh chân dung" folder="about" name="portrait" maxKB=${500} hint="256 × 320 · ≤ 500KB" ...${bind(d, 'portrait')} />
+    <${Upload} kind="portrait" label="Ảnh chân dung" folder="about" name="portrait" hint="256 × 320" ...${bind(d, 'portrait')} />
     <div class="stack-fields">
       <${Switch} label="Hiện trạng thái" checked=${d.showBadge} onChange=${touch(d, 'showBadge')} />
       <${Input} label="Trạng thái" ...${bind(d, 'badge')} />
