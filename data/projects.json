@@ -276,32 +276,53 @@
     },
     {
       "slug": "paydaes",
-      "color": "purple",
-      "eyebrow": "",
+      "color": "green",
+      "eyebrow": "HR Tech · ERP · 2024",
       "name": "Paydaes - HRMS+ Web App",
       "summary": "An all-in-one HR platform for Malaysian businesses: payroll, leave, attendance and claims in one place.",
-      "company": "",
-      "role": "",
-      "timeline": "",
-      "tools": "",
-      "heroDesktop": "",
-      "heroMobile": "",
-      "cover": "assets/uploads/projects/paydaes-cover.jpg",
+      "company": "Paydaes Sdn. Bhd.",
+      "role": "Design Lead",
+      "timeline": "Jun 2024",
+      "tools": "Figma, Jira",
+      "heroDesktop": "assets/uploads/projects/paydaes/hero-mxd4dhls.2560x1097.d7d8d8.webp",
+      "heroMobile": "assets/uploads/projects/paydaes/hero-m-mxd4dlr7.1400x2104.e8e8e9.webp",
+      "cover": "assets/uploads/projects/paydaes/cover-mxd4dwhi.2560x1280.343948.webp",
       "category": "HR TECH · ERP · PAYDAES",
       "link": "",
       "howItWorks": {
-        "title": "",
-        "steps": []
+        "title": "From setup to payday",
+        "steps": [
+          {
+            "name": "Set up",
+            "description": "Company, pay rules and foundation tables"
+          },
+          {
+            "name": "Run",
+            "description": "Payroll, leave, attendance and claims"
+          },
+          {
+            "name": "Approve",
+            "description": "Multi-level workflows on web and mobile"
+          },
+          {
+            "name": "Report",
+            "description": "Payslips, statutory forms and Query Report"
+          }
+        ]
       },
       "brief": {
-        "text": "",
-        "audience": [],
-        "challengeStat": "",
-        "challengeText": "",
+        "text": "Replace spreadsheets, paper forms and email approvals with one HR platform.",
+        "audience": [
+          "HR admins",
+          "Managers",
+          "Employees"
+        ],
+        "challengeStat": "5 agencies",
+        "challengeText": "Every payroll run must satisfy EPF, SOCSO, EIS, LHDN and Zakat, each with its own rates, forms and deadlines. I designed the foundation tables first so one payroll run could compute and file them all.",
         "challengeSteps": [
-          "",
-          "",
-          ""
+          "Setup",
+          "Payroll",
+          "Filing"
         ]
       },
       "research": {
