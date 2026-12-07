@@ -55,6 +55,12 @@ export const ensureHttps = (u) => (!u ? '' : /^[a-z]+:/i.test(u) ? u : `https://
 
 export const PAGES = { about: ROOT.href, portfolio: new URL('portfolio/', ROOT).href };
 export const projectUrl = (slug) => new URL(`portfolio/${encodeURIComponent(slug)}/`, ROOT).href;
+/** URL + attrs cho link tới 1 project: bật `external` và có `link` thì mở link ngoài (tab mới), ngược lại vào trang chi tiết. */
+export const projectHref = (p) => {
+  const ext = p?.external ? href(p.link) : '';
+  const url = ext || projectUrl(p.slug);
+  return { url, attrs: ext ? extAttrs(ext) : '' };
+};
 
 // ---------- Dữ liệu ----------
 // Ưu tiên data/ (CMS ghi, không nằm trong folder code) → fallback content/ (mặc định đi kèm code).
@@ -124,7 +130,7 @@ export const ProjectCard = (p, layout = 'v') =>
         <div class="p-card__media">${Img(p.cover, { label: '', sizes: '(max-width: 767px) 100vw, 600px' })}</div>
         <div class="p-card__body">
           ${p.category && html`<p class="p-card__eyebrow">${p.category}</p>`}
-          <h3 class="p-card__title"><a href="${projectUrl(p.slug)}">${p.name}</a></h3>
+          <h3 class="p-card__title"><a href="${projectHref(p).url}"${projectHref(p).attrs}>${p.name}</a></h3>
           ${p.summary && html`<p class="p-card__desc">${p.summary}</p>`}
         </div>
       </article>`

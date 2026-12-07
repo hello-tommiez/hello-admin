@@ -1,5 +1,5 @@
 // Trang About (home) — dữ liệu: content/about.json (+ projects.json cho thẻ "Project link").
-import { mount, html, raw, Img, Lines, Tags, Button, asset, href, extAttrs, projectUrl, findProject } from './site.js';
+import { mount, html, raw, Img, Lines, Tags, Button, asset, href, extAttrs, projectHref, findProject } from './site.js';
 
 const ARROW = raw(`<img src="${asset('arrow-right.svg')}" alt="" width="16" height="16" />`);
 
@@ -26,7 +26,7 @@ const SectionHead = (title, subtitle) => html`<header class="stack-12">
 
 const ProjectLink = (p) =>
   p
-    ? html`<a class="p-link" href="${projectUrl(p.slug)}">
+    ? html`<a class="p-link" href="${projectHref(p).url}"${projectHref(p).attrs}>
         <span class="p-link__thumb">${Img(p.cover, { sizes: '128px' })}</span>
         <span class="p-link__text">
           ${p.category && html`<small>${p.category}</small>`}
