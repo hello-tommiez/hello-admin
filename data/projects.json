@@ -106,24 +106,45 @@
       "role": "Product Designer",
       "timeline": "Mar 2026",
       "tools": "Figma",
-      "heroDesktop": "",
-      "heroMobile": "",
-      "cover": "assets/uploads/projects/kamito-cover.jpg",
+      "heroDesktop": "assets/uploads/projects/kamito-b2b/hero-mxdfm03p.2560x1097.d6d3d1.webp",
+      "heroMobile": "assets/uploads/projects/kamito-b2b/hero-m-mxdfmbws.1400x2104.f2f1f3.webp",
+      "cover": "assets/uploads/projects/kamito-b2b/cover-mxdfmmqi.2560x1280.3e2f30.webp",
       "category": "B2B · MOBILE WEB APP · MIDOMAX",
       "link": "",
       "howItWorks": {
-        "title": "",
-        "steps": []
+        "title": "From catalog to quote",
+        "steps": [
+          {
+            "name": "Sign in",
+            "description": "Phone login with a dashboard per role"
+          },
+          {
+            "name": "Browse",
+            "description": "Wholesale prices and stock by warehouse"
+          },
+          {
+            "name": "Quote",
+            "description": "Dealer, products, sizes and discount"
+          },
+          {
+            "name": "Send",
+            "description": "Export PDF, image or Excel, track status"
+          }
+        ]
       },
       "brief": {
-        "text": "",
-        "audience": [],
-        "challengeStat": "",
-        "challengeText": "",
+        "text": "One place for Kamito's sales team to check prices and send quotes.",
+        "audience": [
+          "Buyers",
+          "Stores & dealers",
+          "Kamito team"
+        ],
+        "challengeStat": "3 roles",
+        "challengeText": "Admin, sales reps and dealers share one mobile web app, each with their own dashboard, data and actions on a phone screen.",
         "challengeSteps": [
-          "",
-          "",
-          ""
+          "Catalog",
+          "Quote",
+          "Send"
         ]
       },
       "research": {
