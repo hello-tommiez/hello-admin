@@ -20,7 +20,18 @@ import {
   slugify,
 } from '../ui.js';
 import { PreviewCard, ProjectGeneralPreview, ResearchPreview, DemoPreview } from '../preview.js';
-import { PROJECT_COLORS, ROW_TEMPLATES, newProject, newRow } from '../seed.js';
+import {
+  PROJECT_COLORS,
+  ROW_TEMPLATES,
+  DEMO_KINDS,
+  DEMO_UIS,
+  DEMO_TEMPLATES,
+  demoSpec,
+  setDemoRow,
+  newDemoRow,
+  newProject,
+  newRow,
+} from '../seed.js';
 
 export const PROJECT_TABS = [
   { id: 'general', label: 'General' },
@@ -162,11 +173,110 @@ function ImageRows({ rows, folder }) {
   </div>`;
 }
 
+// ---------- Hàng demo (Kind × UI) ----------
+function SlotSummary({ spec }) {
+  return html`<div class="slot-summary">
+    <header>
+      <strong>Kích thước ảnh cần upload</strong>
+      <span class="slot-badge">Hàng cao ${spec.height}px</span>
+    </header>
+    <div class="slot-boxes">
+      ${spec.slots.map(
+        ([w, h, r], i) => html`<div class="slot-box" style=${{ flexGrow: w }}>
+          <strong>Ô ${i + 1} · ${r}</strong>
+          <span>${w * 2} × ${h * 2}</span>
+        </div>`,
+      )}
+    </div>
+  </div>`;
+}
+
+function DemoRowModal({ onClose, onPick }) {
+  const [kind, setKind] = useState('split');
+  const [ui, setUi] = useState('desktop');
+  return html`<${Modal}
+    class="modal-lg"
+    title="Thêm hàng demo"
+    description="Chọn bố cục cột và loại UI. Hệ thống tự tính chiều cao hàng và kích thước ảnh cần upload."
+    onClose=${onClose}
+    footer=${html`<${Button} variant="outline" onClick=${onClose}>Huỷ<//>
+      <${Button} onClick=${() => (onPick(kind, ui), onClose())}>Thêm hàng<//>`}
+  >
+    <div class="field">
+      <span class="field-label">Bố cục cột</span>
+      <div class="radio-grid">
+        ${DEMO_KINDS.map(
+          (k) => html`<${RadioCard} name="demo-kind" checked=${kind === k.id} onChange=${() => setKind(k.id)} title=${k.label} description=${k.description} />`,
+        )}
+      </div>
+    </div>
+    <div class="field">
+      <span class="field-label">Loại UI</span>
+      <div class="radio-grid">
+        ${DEMO_UIS.map(
+          (u) => html`<${RadioCard} name="demo-ui" checked=${ui === u.id} onChange=${() => setUi(u.id)} title=${u.label} description=${u.description} />`,
+        )}
+      </div>
+    </div>
+    <${SlotSummary} spec=${DEMO_TEMPLATES[`${kind}-${ui}`]} />
+  <//>`;
+}
+
+function DemoRows({ rows, folder }) {
+  const [picking, setPicking] = useState(false);
+  return html`<div class="stack-sm">
+    ${rows.map((row, i) => {
+      const { kind, ui, spec } = demoSpec(row);
+      const k = DEMO_KINDS.find((x) => x.id === kind);
+      const otherUi = DEMO_UIS.find((x) => x.id !== ui);
+      return html`<div class="image-row">
+        <header>
+          <div>
+            <small>HÀNG ${i + 1} · ${ui.toUpperCase()}</small>
+            <h3>${k.label}</h3>
+          </div>
+          <${MoreMenu}
+            items=${[
+              { label: 'Lên trên', disabled: i === 0, onClick: () => move(rows, i, i - 1) },
+              { label: 'Xuống dưới', disabled: i === rows.length - 1, onClick: () => move(rows, i, i + 1) },
+              ...DEMO_KINDS.filter((x) => x.id !== kind).map((x) => ({
+                label: `Đổi sang: ${x.label}`,
+                onClick: () => (setDemoRow(row, x.id, ui), store.touch()),
+              })),
+              { label: `Đổi UI sang: ${otherUi.label}`, onClick: () => (setDemoRow(row, kind, otherUi.id), store.touch()) },
+              { label: 'Xoá hàng', danger: true, onClick: () => confirm('Xoá hàng ảnh này?') && (rows.splice(i, 1), store.touch()) },
+            ]}
+          />
+        </header>
+        <div class="demo-cells">
+          ${spec.slots.map(([w, h], j) => {
+            const c = row.cells[j] || (row.cells[j] = { image: '', caption: '' });
+            return html`<div class="demo-cell" style=${{ flexGrow: w / h }}>
+              <${Upload}
+                kind="slot"
+                ratio=${`${w} / ${h}`}
+                hint=${`${w} × ${h}`}
+                expect=${{ w: w * 2, h: h * 2 }}
+                folder=${folder}
+                name=${c.caption || `row${i + 1}-${j + 1}`}
+                ...${bind(c, 'image')}
+              />
+              <${Input} placeholder="Page naming" ...${bind(c, 'caption')} />
+            </div>`;
+          })}
+        </div>
+      </div>`;
+    })}
+    <button type="button" class="add-block" onClick=${() => setPicking(true)}>+ Thêm hàng từ template</button>
+    ${picking && html`<${DemoRowModal} onClose=${() => setPicking(false)} onPick=${(k, u) => (rows.push(newDemoRow(k, u)), store.touch())} />`}
+  </div>`;
+}
+
 // ---------- General ----------
 function General({ p }) {
   const folder = `projects/${p.slug}`;
   return html`<div class="split">
-    <${Card} title="Thông tin chung" description="Có ở mọi project: màu, Hero, How it works, Brief & Challenge.">
+    <${Card} title="Thông tin chung">
       <div class="field">
         <span class="field-label">Màu dự án</span>
         <div class="color-chips" role="radiogroup">
@@ -197,9 +307,11 @@ function General({ p }) {
         <${Input} label="Thời gian" ...${bind(p, 'timeline')} />
         <${Input} label="Công cụ" ...${bind(p, 'tools')} />
       <//>
-      <${Upload} kind="dropzone" label="Ảnh hero · Laptop 1200 × 512" folder=${folder} name="hero" ...${bind(p, 'heroDesktop')} />
-      <${Upload} kind="dropzone" label="Ảnh hero · Mobile 350 × 512" folder=${folder} name="hero-m" ...${bind(p, 'heroMobile')} />
-      <${Upload} label="Cover thẻ project · 768 × 360" folder=${folder} name="cover" ...${bind(p, 'cover')} />
+      <div class="hero-uploads">
+        <${Upload} kind="ratio" ratio="1200 / 512" label="Ảnh · Laptop" hint="1200 × 512" folder=${folder} name="hero" ...${bind(p, 'heroDesktop')} />
+        <${Upload} kind="ratio" ratio="350 / 512" title="" label="Ảnh · Mobile" hint="350 × 512" folder=${folder} name="hero-m" ...${bind(p, 'heroMobile')} />
+      </div>
+      <${Upload} kind="ratio" ratio="768 / 360" label="Cover thẻ project" hint="768 × 360 · ≤ 500KB" folder=${folder} name="cover" ...${bind(p, 'cover')} />
       <${Row}>
         <${Input} label="Category" placeholder="AI · VIDEO · OCEANLABS" ...${bind(p, 'category')} />
         <${Input} label="Link ngoài" placeholder="https://" ...${bind(p, 'link')} />
@@ -209,7 +321,7 @@ function General({ p }) {
       <${Input} label="Tiêu đề" ...${bind(p.howItWorks, 'title')} />
       <${AccordionList}
         items=${p.howItWorks.steps}
-        heading=${(s, i) => ({ title: `${String(i + 1).padStart(2, '0')} · ${s.name}`, subtitle: s.description })}
+        heading=${(s) => ({ title: s.name || '-', subtitle: s.description || '-' })}
         onRemove=${(i) => (p.howItWorks.steps.splice(i, 1), store.touch())}
         removeLabel="Xoá bước"
         renderBody=${(s) => html`
@@ -217,7 +329,7 @@ function General({ p }) {
           <${Input} label="Mô tả" ...${bind(s, 'description')} />
         `}
       />
-      <${AddLink} onClick=${() => (p.howItWorks.steps.push({ name: '', description: '' }), store.touch())}>Thêm bước<//>
+      <${AddLink} block onClick=${() => (p.howItWorks.steps.push({ name: '', description: '' }), store.touch())}>Thêm bước<//>
 
       <${Divider} label="Brief & Challenge" />
       <${TextArea} label="Brief" ...${bind(p.brief, 'text')} />
@@ -299,7 +411,7 @@ function Demo({ p }) {
     <${Card} title="Demo" description="Mỗi section demo gồm nhiều hàng ảnh, mỗi hàng dựng từ 1 template.">
       <${AccordionList}
         items=${d.sections}
-        heading=${(s) => ({ title: s.badge, subtitle: s.title })}
+        heading=${(s) => ({ title: s.badge || '-', subtitle: s.title || '-' })}
         onRemove=${(i) => (d.sections.splice(i, 1), store.touch())}
         removeLabel="Xoá section"
         renderBody=${(s, i) => html`
@@ -307,16 +419,24 @@ function Demo({ p }) {
           <${Input} label="Tiêu đề" ...${bind(s, 'title')} />
           <${Tags} label="Đã làm gì" value=${s.tags} onChange=${(v) => ((s.tags = v), store.touch())} />
           <${Divider} label="Các hàng ảnh" />
-          <${ImageRows} rows=${s.rows} folder=${`projects/${p.slug}/demo-${i + 1}`} />
+          <${DemoRows} rows=${s.rows} folder=${`projects/${p.slug}/demo-${i + 1}`} />
         `}
       />
       <${AddLink} onClick=${() => (d.sections.push({ badge: '', title: '', tags: [], rows: [] }), store.touch())}>Thêm section demo<//>
 
       <${Divider} label="Outcome" />
-      <${Input} label="Badge" hint="Nền banner = màu đậm của màu dự án." ...${bind(d.outcome, 'badge')} />
+      <${Input} label="Badge" ...${bind(d.outcome, 'badge')} />
       <${Input} label="Tiêu đề" ...${bind(d.outcome, 'title')} />
       <${TextArea} label="Mô tả" ...${bind(d.outcome, 'description')} />
-      <${Upload} label="Ảnh (dùng chung mobile)" folder=${`projects/${p.slug}`} name="outcome" ...${bind(d.outcome, 'image')} />
+      <${Upload}
+        kind="ratio"
+        ratio="1200 / 675"
+        label="Ảnh chân trang"
+        hint="1200 × 675 · ≤ 500KB"
+        folder=${`projects/${p.slug}`}
+        name="outcome"
+        ...${bind(d.outcome, 'image')}
+      />
     <//>
     <${PreviewCard} path=${`portfolio/${p.slug}`}><${DemoPreview} p=${p} /><//>
   </div>`;
