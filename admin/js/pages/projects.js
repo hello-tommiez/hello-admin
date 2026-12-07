@@ -55,7 +55,7 @@ function NewProjectModal({ onClose }) {
   };
   return html`<${Modal}
     title="Project mới"
-    description="Đường dẫn sẽ là /portfolio/<slug>. Không nên đổi slug sau khi đã chia sẻ link."
+    description="Đường dẫn sẽ là /portfolio/<slug>. Không nên đổi slug sau khi đã chia sẻ link. Project chỉ trỏ ra link ngoài vẫn cần slug làm ID — bật “Mở link ngoài” trong tab General sau khi tạo."
     onClose=${onClose}
     footer=${html`<${Button} variant="outline" onClick=${onClose}>Huỷ<//>
       <${Button} onClick=${create} disabled=${!name.trim() || !finalSlug || taken}>Tạo project<//>`}
@@ -316,6 +316,15 @@ function General({ p }) {
         <${Input} label="Category" placeholder="AI · VIDEO · OCEANLABS" ...${bind(p, 'category')} />
         <${Input} label="Link ngoài" placeholder="https://" ...${bind(p, 'link')} />
       <//>
+      <div class=${`switch-card ${p.external ? 'is-on' : ''}`}>
+        <div>
+          <strong>Mở link ngoài thay vì trang chi tiết</strong>
+          <span>Bấm thẻ project trên website sẽ mở “Link ngoài” ở tab mới, không vào /portfolio/${p.slug}.</span>
+        </div>
+        <${Switch} checked=${!!p.external} onChange=${(v) => ((p.external = v), store.touch())} />
+      </div>
+      ${p.external && !String(p.link || '').trim() &&
+      html`<p class="field-hint is-error">Chưa có Link ngoài — website sẽ vẫn mở trang chi tiết.</p>`}
 
       <${Divider} label="How it works" />
       <${Input} label="Tiêu đề" ...${bind(p.howItWorks, 'title')} />
