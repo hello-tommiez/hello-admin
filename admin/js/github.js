@@ -108,14 +108,21 @@ export class GitHub {
     const parentSha = ref.object.sha;
     const parent = await this.req(`${this.repoPath}/git/commits/${parentSha}`);
 
-    const tree = [];
-    for (const f of files) {
-      const blob = await this.req(`${this.repoPath}/git/blobs`, {
-        method: 'POST',
-        body: { content: f.base64 ?? utf8ToBase64(f.text), encoding: 'base64' },
-      });
-      tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
-    }
+    // Tạo blob song song (tối đa 4 request cùng lúc) — mỗi ảnh có nhiều bản srcset.
+    const tree = new Array(files.length);
+    let next = 0;
+    const worker = async () => {
+      while (next < files.length) {
+        const i = next++;
+        const f = files[i];
+        const blob = await this.req(`${this.repoPath}/git/blobs`, {
+          method: 'POST',
+          body: { content: f.base64 ?? utf8ToBase64(f.text), encoding: 'base64' },
+        });
+        tree[i] = { path: f.path, mode: '100644', type: 'blob', sha: blob.sha };
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(4, files.length) }, worker));
 
     const newTree = await this.req(`${this.repoPath}/git/trees`, {
       method: 'POST',

@@ -1,6 +1,7 @@
 import { html, useState, useRef, useEffect } from './vendor/standalone.module.js';
 import { Icon } from './icons.js';
 import { store } from './store.js';
+import { processResponsive, processSingle, processRaw, keepAsIs } from './image.js';
 
 let uid = 0;
 const useId = () => useRef(`f${++uid}`).current;
@@ -295,28 +296,40 @@ export { slugify };
  * kind: 'tile' (ô 104px) | 'portrait' (144 × 180) | 'dropzone' (khung lớn)
  *       | 'ratio' (rộng theo cột, cao theo tỷ lệ `ratio`, vd "1200 / 630", "1 / 1")
  * folder: thư mục con trong uploadsDir; name: tên file gợi ý (không đuôi)
+ * output: bỏ trống = tự tạo nhiều kích thước WebP cho srcset (không giới hạn dung lượng file gốc);
+ *         { type, maxW, maxH } = 1 file cố định (ảnh chia sẻ, favicon, icon app).
  */
-export function Upload({ label, value, onChange, folder = 'misc', name, kind = 'tile', maxKB, hint, title, ratio }) {
+export function Upload({ label, value, onChange, folder = 'misc', name, kind = 'tile', hint, title, ratio, output }) {
   const inputRef = useRef();
   const [error, setError] = useState('');
+  const [info, setInfo] = useState('');
+  const [busy, setBusy] = useState(false);
   const [drag, setDrag] = useState(false);
   const id = useId();
 
-  const pick = (file) => {
-    if (!file) return;
+  const pick = async (file) => {
+    if (!file || busy) return;
     if (!file.type.startsWith('image/')) return setError('Chỉ nhận file ảnh.');
-    if (maxKB && file.size > maxKB * 1024)
-      return setError(`Ảnh ${Math.round(file.size / 1024)}KB — vượt giới hạn ${maxKB}KB.`);
     setError('');
-    const ext = (file.name.match(/\.[a-z0-9]+$/i)?.[0] || '.png').toLowerCase();
+    setInfo('');
+    setBusy(true);
     const base = name ? slugify(name) : slugify(file.name.replace(/\.[^.]+$/, '')) || 'image';
-    const path = `${store.config.uploadsDir}/${folder}/${base}-${Date.now().toString(36)}${ext}`;
-    const reader = new FileReader();
-    reader.onload = () => {
-      store.addUpload(path, reader.result);
-      onChange(path);
-    };
-    reader.readAsDataURL(file);
+    const stem = `${store.config.uploadsDir}/${folder}/${base}-${Date.now().toString(36)}`;
+    try {
+      const res = keepAsIs(file)
+        ? await processRaw(file, stem)
+        : output
+          ? await processSingle(file, stem, output)
+          : await processResponsive(file, stem);
+      res.files.forEach((f) => store.addUpload(f.path, f.dataUrl, res.path));
+      setInfo(res.summary);
+      onChange(res.path);
+    } catch (e) {
+      console.error(e);
+      setError(`Không xử lý được ảnh: ${e.message || e}`);
+    } finally {
+      setBusy(false);
+    }
   };
 
   const zoneProps = {
@@ -349,7 +362,7 @@ export function Upload({ label, value, onChange, folder = 'misc', name, kind = '
   const ratioStyle = kind === 'ratio' && ratio ? { aspectRatio: ratio } : null;
   let body;
   if (value) {
-    body = html`<div class=${`upload-preview ${kind}`} style=${ratioStyle}>
+    body = html`<div class=${`upload-preview ${kind} ${busy ? 'is-busy' : ''}`} style=${ratioStyle}>
       <img src=${src} alt="" />
       <div class="upload-actions">
         <button type="button" onClick=${() => inputRef.current.click()}>Đổi ảnh</button>
@@ -358,30 +371,36 @@ export function Upload({ label, value, onChange, folder = 'misc', name, kind = '
     </div>`;
   } else if (kind === 'ratio') {
     // Khung dashed theo tỷ lệ ảnh thật (trang Site · SEO & chia sẻ)
-    body = html`<button type="button" class=${`upload-zone ratio ${drag ? 'is-drag' : ''} ${error ? 'is-error' : ''}`} style=${ratioStyle} aria-label=${`Upload ${label || 'ảnh'}`} ...${zoneProps}>
+    body = html`<button type="button" class=${`upload-zone ratio ${drag ? 'is-drag' : ''} ${busy ? 'is-busy' : ''} ${error ? 'is-error' : ''}`} style=${ratioStyle} aria-label=${`Upload ${label || 'ảnh'}`} ...${zoneProps}>
       <span class="upload-icon">${Icon.cloud(24)}</span>
       <strong>${title || 'Click to upload'}</strong>
     </button>`;
   } else if (kind === 'banner') {
     // Khung dashed cao 132px, rộng theo cột (trang Portfolio · TM System banner)
-    body = html`<button type="button" class=${`upload-zone banner ${drag ? 'is-drag' : ''} ${error ? 'is-error' : ''}`} aria-label=${title ? undefined : `Upload ${label || 'ảnh'}`} ...${zoneProps}>
+    body = html`<button type="button" class=${`upload-zone banner ${drag ? 'is-drag' : ''} ${busy ? 'is-busy' : ''} ${error ? 'is-error' : ''}`} aria-label=${title ? undefined : `Upload ${label || 'ảnh'}`} ...${zoneProps}>
       <span class="upload-icon">${Icon.cloud(24)}</span>
       ${title && html`<strong>${title}</strong>`}
     </button>`;
   } else if (kind === 'dropzone') {
-    body = html`<button type="button" class=${`upload-zone dropzone ${drag ? 'is-drag' : ''} ${error ? 'is-error' : ''}`} ...${zoneProps}>
+    body = html`<button type="button" class=${`upload-zone dropzone ${drag ? 'is-drag' : ''} ${busy ? 'is-busy' : ''} ${error ? 'is-error' : ''}`} ...${zoneProps}>
       <span class="upload-icon">${Icon.cloud(22)}</span>
       <strong>Kéo thả ${name ? `${folder.split('/').pop()}/${name}.webp` : 'ảnh vào đây'}</strong>
-      <span class="upload-hint">${hint || `Export @2x${maxKB ? ` · ≤ ${maxKB}KB` : ''}`}</span>
+      <span class="upload-hint">${hint || 'File gốc, không giới hạn dung lượng — CMS tự tối ưu'}</span>
     </button>`;
   } else {
-    body = html`<button type="button" class=${`upload-zone ${kind} ${drag ? 'is-drag' : ''} ${error ? 'is-error' : ''}`} ...${zoneProps}>
+    body = html`<button type="button" class=${`upload-zone ${kind} ${drag ? 'is-drag' : ''} ${busy ? 'is-busy' : ''} ${error ? 'is-error' : ''}`} ...${zoneProps}>
       ${Icon.plus(22)}
       <span>Upload</span>
     </button>`;
   }
 
-  return html`<${Field} label=${label} error=${error} hint=${!error && kind !== 'dropzone' ? hint : ''} id=${id}>
+  const status = busy ? 'Đang tối ưu ảnh…' : info;
+  return html`<${Field}
+    label=${label}
+    error=${error}
+    hint=${error ? '' : status || (kind !== 'dropzone' ? hint : '')}
+    id=${id}
+  >
     ${file}${body}
   <//>`;
 }

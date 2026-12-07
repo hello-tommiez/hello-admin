@@ -15,7 +15,7 @@ export const store = {
   status: 'boot', // boot | login | loading | ready
   content: {},
   original: {}, // JSON string đã có trên repo (null = file chưa tồn tại)
-  uploads: new Map(), // path trong repo -> { dataUrl, base64 }
+  uploads: new Map(), // path trong repo -> { dataUrl, base64, owner } — owner = ảnh chính mà bản phụ (srcset) thuộc về
   saving: false,
   toast: null,
   listeners: new Set(),
@@ -225,7 +225,10 @@ export const store = {
   /** Ảnh đã chọn nhưng chưa commit, và vẫn còn được dùng trong content. */
   pendingUploads() {
     const all = JSON.stringify(this.content);
-    return [...this.uploads.keys()].filter((p) => !this.uploads.get(p).committed && all.includes(JSON.stringify(p)));
+    return [...this.uploads.keys()].filter((p) => {
+      const u = this.uploads.get(p);
+      return !u.committed && all.includes(JSON.stringify(u.owner));
+    });
   },
 
   async save() {
@@ -239,7 +242,8 @@ export const store = {
         ...changed.map((k) => ({ path: this.filePath(k), text: JSON.stringify(this.content[k], null, 2) + '\n' })),
         ...images.map((p) => ({ path: p, base64: this.uploads.get(p).base64 })),
       ];
-      const parts = [...changed, ...(images.length ? [`${images.length} ảnh`] : [])];
+      const mains = images.filter((p) => this.uploads.get(p).owner === p).length;
+      const parts = [...changed, ...(mains ? [`${mains} ảnh`] : [])];
       const commit = await this.gh.commit(files, `cms: cập nhật ${parts.join(', ')}`);
       changed.forEach((k) => (this.original[k] = JSON.stringify(this.content[k])));
       // Giữ dataURL để hiển thị đến khi Pages build xong, nhưng đánh dấu đã commit.
@@ -266,8 +270,9 @@ export const store = {
   },
 
   // ---------- Ảnh ----------
-  addUpload(path, dataUrl) {
-    this.uploads.set(path, { dataUrl, base64: dataUrl.split(',')[1], committed: false });
+  /** owner: ảnh chính (giá trị lưu trong JSON). Bản phụ chỉ được commit khi ảnh chính còn được dùng. */
+  addUpload(path, dataUrl, owner = path) {
+    this.uploads.set(path, { dataUrl: owner === path ? dataUrl : '', base64: dataUrl.split(',')[1], owner, committed: false });
   },
 
   imgUrl(path) {
