@@ -2,7 +2,7 @@
 import { html, useState } from './vendor/standalone.module.js';
 import { store } from './store.js';
 import { Segmented, Divider } from './ui.js';
-import { PROJECT_COLORS } from './seed.js';
+import { PROJECT_COLORS, DEMO_KINDS, demoSpec } from './seed.js';
 
 const Img = ({ src, class: cls = '', label }) =>
   src
@@ -113,7 +113,7 @@ export const ContactPreview = ({ data }) => html`<div class="pv-section pv-cente
 </div>`;
 
 // ---------- Project ----------
-const Cell = ({ cell, color }) => html`<figure class="pv-cell" style=${{ background: color.soft }}>
+const Cell = ({ cell, color, ratio }) => html`<figure class="pv-cell" style=${{ background: color.soft, '--r': ratio }}>
   ${cell.caption && html`<figcaption>${cell.caption}</figcaption>`}
   <${Img} src=${cell.image} />
 </figure>`;
@@ -124,6 +124,16 @@ const Rows = ({ rows = [], color }) =>
       ${r.cells.map((c) => html`<${Cell} cell=${c} color=${color} />`)}
     </div>`,
   );
+
+// Hàng demo: kind × ui → số ô và tỷ lệ từng ô theo DEMO_TEMPLATES
+const DemoRows = ({ rows = [], color }) =>
+  rows.map((r) => {
+    const { kind, ui, spec } = demoSpec(r);
+    const t = DEMO_KINDS.find((k) => k.id === kind).template;
+    return html`<div class=${`pv-row pv-row-${t} pv-row-${ui}`}>
+      ${spec.slots.map(([w, h], j) => html`<${Cell} cell=${r.cells[j] || {}} color=${color} ratio=${`${w} / ${h}`} />`)}
+    </div>`;
+  });
 
 export function ProjectGeneralPreview({ p }) {
   const c = colorOf(p.color);
@@ -201,7 +211,7 @@ export function DemoPreview({ p }) {
         <span class="pv-badge" style=${{ background: c.soft, color: c.strong }}>${s.badge}</span>
         <h2 class="pv-h1">${s.title}</h2>
         <${Chips} items=${s.tags} />
-        <${Rows} rows=${s.rows} color=${c} />
+        <${DemoRows} rows=${s.rows} color=${c} />
       </div>`,
     )}
     ${(o.title || o.description) &&

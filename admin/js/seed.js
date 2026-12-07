@@ -28,6 +28,52 @@ export const newRow = (template = '2', captions = []) => {
   };
 };
 
+// ---------- Hàng demo = Kind × UI (Figma: Spec · Demo row) ----------
+// Mỗi hàng demo lưu kind + ui. Vẫn ghi kèm template/device (tên cũ) để dữ liệu cũ và website đọc được.
+export const DEMO_KINDS = [
+  { id: 'equal', label: '2 cột đều', description: '2 ô bằng nhau', template: '2' },
+  { id: 'split', label: '2 cột lệch', description: 'Ô lớn + ô nhỏ', template: '2-1' },
+  { id: 'three', label: '3 cột', description: '3 ô bằng nhau', template: '3' },
+];
+export const DEMO_UIS = [
+  { id: 'desktop', label: 'Desktop', description: 'Ảnh desktop · ngang', device: 'laptop' },
+  { id: 'mobile', label: 'Mobile', description: 'Ảnh điện thoại · dọc', device: 'mobile' },
+];
+/** height = chiều cao hàng (px); slots = [rộng, cao, tỷ lệ] mỗi ô (1x); upload = slot × 2. */
+export const DEMO_TEMPLATES = {
+  'equal-desktop': { height: 369, slots: [[528, 297, '16:9'], [528, 297, '16:9']] },
+  'equal-mobile': { height: 632, slots: [[528, 528, '1:1'], [528, 528, '1:1']] },
+  'split-desktop': { height: 481, slots: [[728, 409, '16:9'], [327, 409, '4:5']] },
+  'split-mobile': { height: 513, slots: [[728, 409, '16:9'], [327, 409, '4:5']] },
+  'three-desktop': { height: 255, slots: [[325, 183, '16:9'], [325, 183, '16:9'], [325, 183, '16:9']] },
+  'three-mobile': { height: 513, slots: [[327, 409, '4:5'], [327, 409, '4:5'], [327, 409, '4:5']] },
+};
+const KIND_BY_TEMPLATE = { 1: 'equal', 2: 'equal', '2-1': 'split', '1-2': 'split', 3: 'three' };
+
+/** Đọc kind/ui của 1 hàng demo (hàng cũ chỉ có template/device thì suy ra). */
+export function demoSpec(row) {
+  const kind = DEMO_KINDS.some((k) => k.id === row.kind) ? row.kind : KIND_BY_TEMPLATE[row.template] || 'equal';
+  const ui = row.ui === 'mobile' || row.ui === 'desktop' ? row.ui : row.device === 'mobile' ? 'mobile' : 'desktop';
+  return { kind, ui, key: `${kind}-${ui}`, spec: DEMO_TEMPLATES[`${kind}-${ui}`] };
+}
+
+/** Đặt kind/ui cho hàng (giữ ảnh đã có, thêm/bớt ô cho đủ số cột). */
+export function setDemoRow(row, kind, ui) {
+  const k = DEMO_KINDS.find((x) => x.id === kind);
+  const u = DEMO_UIS.find((x) => x.id === ui);
+  const cols = DEMO_TEMPLATES[`${kind}-${ui}`].slots.length;
+  row.kind = kind;
+  row.ui = ui;
+  row.template = k.template;
+  row.device = u.device;
+  row.cells = row.cells || [];
+  while (row.cells.length < cols) row.cells.push({ image: '', caption: '' });
+  if (row.cells.length > cols) row.cells.length = cols;
+  return row;
+}
+
+export const newDemoRow = (kind = 'split', ui = 'desktop') => setDemoRow({ cells: [] }, kind, ui);
+
 export const newProject = (slug, name) => ({
   slug,
   color: 'yellow',

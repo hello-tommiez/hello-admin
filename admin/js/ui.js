@@ -1,7 +1,7 @@
 import { html, useState, useRef, useEffect } from './vendor/standalone.module.js';
 import { Icon } from './icons.js';
 import { store } from './store.js';
-import { processResponsive, processSingle, processRaw, keepAsIs } from './image.js';
+import { processResponsive, processSingle, processRaw, keepAsIs, RESPONSIVE_RE } from './image.js';
 
 let uid = 0;
 const useId = () => useRef(`f${++uid}`).current;
@@ -20,10 +20,11 @@ export const Divider = ({ label }) =>
     ></span>
   </div>`;
 
-export function Field({ label, hint, error, children, id }) {
+export function Field({ label, hint, error, warn, children, id }) {
   return html`<div class="field">
     ${label && html`<label class="field-label" for=${id}>${label}</label>`} ${children}
     ${error ? html`<p class="field-hint is-error">${error}</p>` : hint && html`<p class="field-hint">${hint}</p>`}
+    ${!error && warn && html`<p class="field-hint is-warn">${warn}</p>`}
   </div>`;
 }
 
@@ -295,11 +296,14 @@ export { slugify };
 /**
  * kind: 'tile' (ô 104px) | 'portrait' (144 × 180) | 'dropzone' (khung lớn)
  *       | 'ratio' (rộng theo cột, cao theo tỷ lệ `ratio`, vd "1200 / 630", "1 / 1")
+ *       | 'slot' (ô ảnh hàng demo: "Upload" + kích thước `hint` trong khung, ảnh hiện trọn — contain)
+ *       ratio + title="" = khung chỉ có icon (ô hẹp).
+ * expect: { w, h } = kích thước nên có → cảnh báo nếu ảnh nhỏ hơn hoặc lệch tỉ lệ > 5%.
  * folder: thư mục con trong uploadsDir; name: tên file gợi ý (không đuôi)
  * output: bỏ trống = tự tạo nhiều kích thước WebP cho srcset (không giới hạn dung lượng file gốc);
  *         { type, maxW, maxH } = 1 file cố định (ảnh chia sẻ, favicon, icon app).
  */
-export function Upload({ label, value, onChange, folder = 'misc', name, kind = 'tile', hint, title, ratio, output }) {
+export function Upload({ label, value, onChange, folder = 'misc', name, kind = 'tile', hint, title, ratio, output, expect }) {
   const inputRef = useRef();
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
@@ -359,7 +363,7 @@ export function Upload({ label, value, onChange, folder = 'misc', name, kind = '
     }}
   />`;
 
-  const ratioStyle = kind === 'ratio' && ratio ? { aspectRatio: ratio } : null;
+  const ratioStyle = (kind === 'ratio' || kind === 'slot') && ratio ? { aspectRatio: ratio } : null;
   let body;
   if (value) {
     body = html`<div class=${`upload-preview ${kind} ${busy ? 'is-busy' : ''}`} style=${ratioStyle}>
@@ -373,7 +377,13 @@ export function Upload({ label, value, onChange, folder = 'misc', name, kind = '
     // Khung dashed theo tỷ lệ ảnh thật (trang Site · SEO & chia sẻ)
     body = html`<button type="button" class=${`upload-zone ratio ${drag ? 'is-drag' : ''} ${busy ? 'is-busy' : ''} ${error ? 'is-error' : ''}`} style=${ratioStyle} aria-label=${`Upload ${label || 'ảnh'}`} ...${zoneProps}>
       <span class="upload-icon">${Icon.cloud(24)}</span>
-      <strong>${title || 'Click to upload'}</strong>
+      ${title !== '' && html`<strong>${title || 'Click to upload'}</strong>`}
+    </button>`;
+  } else if (kind === 'slot') {
+    body = html`<button type="button" class=${`upload-zone slot ${drag ? 'is-drag' : ''} ${busy ? 'is-busy' : ''} ${error ? 'is-error' : ''}`} style=${ratioStyle} ...${zoneProps}>
+      <span class="upload-icon">${Icon.cloud(20)}</span>
+      <strong>${title || 'Upload'}</strong>
+      ${hint && html`<small>${hint}</small>`}
     </button>`;
   } else if (kind === 'banner') {
     // Khung dashed cao 132px, rộng theo cột (trang Portfolio · TM System banner)
@@ -394,11 +404,21 @@ export function Upload({ label, value, onChange, folder = 'misc', name, kind = '
     </button>`;
   }
 
-  const status = busy ? 'Đang tối ưu ảnh…' : info;
+  const status = busy ? 'Đang tối ưu ảnh…' : kind === 'slot' ? '' : info;
+  // Kích thước ảnh đã lưu nằm trong tên file (…/ten.1456x818.abc123.webp)
+  let warn = '';
+  const dims = expect && !busy && value?.match(RESPONSIVE_RE);
+  if (dims) {
+    const [W, H] = [Number(dims[1]), Number(dims[2])];
+    const off = Math.abs(W / H / (expect.w / expect.h) - 1);
+    if (W < expect.w || H < expect.h) warn = `Ảnh ${W} × ${H} nhỏ hơn ${expect.w} × ${expect.h}.`;
+    else if (off > 0.05) warn = `Ảnh lệch tỉ lệ ${Math.round(off * 100)}% so với ${expect.w} × ${expect.h}.`;
+  }
   return html`<${Field}
     label=${label}
     error=${error}
-    hint=${error ? '' : status || (kind !== 'dropzone' ? hint : '')}
+    warn=${warn}
+    hint=${error ? '' : status || (kind !== 'dropzone' && kind !== 'slot' ? hint : '')}
     id=${id}
   >
     ${file}${body}
@@ -406,14 +426,14 @@ export function Upload({ label, value, onChange, folder = 'misc', name, kind = '
 }
 
 // ---------- Modal ----------
-export function Modal({ title, description, onClose, children, footer }) {
+export function Modal({ title, description, onClose, children, footer, class: cls = '' }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, []);
   return html`<div class="overlay" onClick=${(e) => e.target === e.currentTarget && onClose()}>
-    <div class="modal" role="dialog" aria-modal="true" aria-label=${title}>
+    <div class=${`modal ${cls}`} role="dialog" aria-modal="true" aria-label=${title}>
       <header class="modal-header">
         <div>
           <h2>${title}</h2>
