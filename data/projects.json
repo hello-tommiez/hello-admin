@@ -3,31 +3,52 @@
     {
       "slug": "kamito-zma",
       "color": "red",
-      "eyebrow": "",
+      "eyebrow": "E-commerce · Zalo Mini App · 2026",
       "name": "Kamito - Zalo Mini App",
       "summary": "A sportswear store inside Zalo for Kamito: browse, add to cart and check out without leaving the chat app.",
-      "company": "",
-      "role": "",
-      "timeline": "",
-      "tools": "",
-      "heroDesktop": "",
-      "heroMobile": "",
-      "cover": "assets/uploads/projects/kamito-cover.jpg",
+      "company": "Midomax",
+      "role": "Product Designer",
+      "timeline": "May 2026",
+      "tools": "Figma",
+      "heroDesktop": "assets/uploads/projects/kamito-zma/hero-mxdgdeui.2560x1097.d7cfce.webp",
+      "heroMobile": "assets/uploads/projects/kamito-zma/hero-m-mxdgdjf8.1400x2104.c9c7c3.webp",
+      "cover": "assets/uploads/projects/kamito-zma/cover-mxdgd703.2560x1280.3e2f30.webp",
       "category": "E-COMMERCE · ZMA · MIDOMAX",
       "link": "",
       "howItWorks": {
-        "title": "",
-        "steps": []
+        "title": "From browse to checkout",
+        "steps": [
+          {
+            "name": "Discover",
+            "description": "Banners, categories and Flash Sales"
+          },
+          {
+            "name": "Choose",
+            "description": "Filters, product details, size and color"
+          },
+          {
+            "name": "Cart",
+            "description": "Gifts, vouchers and quantity edits"
+          },
+          {
+            "name": "Checkout",
+            "description": "Zalo address, payment and order success"
+          }
+        ]
       },
       "brief": {
-        "text": "",
-        "audience": [],
-        "challengeStat": "",
-        "challengeText": "",
+        "text": "Bring Kamito's online store into Zalo, where its customers already chat every day.",
+        "audience": [
+          "Pickleball players",
+          "Sports fans",
+          "Kamito team"
+        ],
+        "challengeStat": "4 tabs",
+        "challengeText": "The whole store had to fit a mini app: Zalo's own header controls, four bottom tabs and a phone screen, with nothing that feels like a website.",
         "challengeSteps": [
-          "",
-          "",
-          ""
+          "Browse",
+          "Cart",
+          "Order"
         ]
       },
       "research": {
