@@ -2009,6 +2009,14 @@ textarea::placeholder {
   aspect-ratio: var(--r, 16 / 10);
   border-radius: 3px 3px 0 0;
 }
+.pv-row:not(.pv-row-mobile) .pv-cell {
+  overflow: hidden;
+}
+.pv-row:not(.pv-row-mobile) .pv-cell .pv-img {
+  flex: 1;
+  min-height: 0;
+  object-position: center top;
+}
 .pv-row-mobile .pv-cell {
   padding-bottom: 6px;
 }
