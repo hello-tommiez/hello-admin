@@ -64,10 +64,27 @@ export async function loadContent(names) {
 }
 export const findProject = (projects, slug) => projects.find((p) => p.slug === slug);
 
+// ---------- Ảnh responsive ----------
+// CMS (/admin/js/image.js) tạo nhiều bản cho mỗi ảnh và ghi thông tin vào tên file:
+//   hero-xxx.2400x1024.f2efe9.webp (bản lớn nhất) + hero-xxx.2400x1024.f2efe9.w480|w960|w1440|w1920.webp
+// Ảnh cũ (tên thường) vẫn hiển thị như trước.
+const STEPS = [480, 960, 1440, 1920];
+const RESPONSIVE_RE = /\.(\d+)x(\d+)\.([0-9a-f]{6})\.(webp|jpg|png)$/i;
+
+/** Thuộc tính src/srcset/sizes/style cho <img>. sizes: bề rộng hiển thị (CSS sizes). */
+export const imgAttrs = (path, sizes = '100vw') => {
+  const m = String(path || '').match(RESPONSIVE_RE);
+  if (!m) return html`src="${media(path)}"`;
+  const [, W, H, hex, ext] = m;
+  const base = path.slice(0, -ext.length - 1);
+  const srcset = [...STEPS.filter((w) => w < W * 0.85).map((w) => `${media(`${base}.w${w}.${ext}`)} ${w}w`), `${media(path)} ${W}w`];
+  return html`src="${media(path)}" srcset="${srcset.join(', ')}" sizes="${sizes}" style="${`aspect-ratio:${W}/${H};background-color:#${hex}`}"`;
+};
+
 // ---------- Mảnh UI dùng chung ----------
-export const Img = (src, { alt = '', cls = 'cover-img', label = '', eager = false } = {}) =>
+export const Img = (src, { alt = '', cls = 'cover-img', label = '', eager = false, sizes } = {}) =>
   src
-    ? html`<img class="${cls}" src="${media(src)}" alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" />`
+    ? html`<img class="${cls}" ${imgAttrs(src, sizes)} alt="${alt}" loading="${eager ? 'eager' : 'lazy'}"${raw(eager ? ' fetchpriority="high"' : '')} decoding="async" />`
     : html`<div class="${`ph ${cls}`}" role="img" aria-label="${alt || label}">${label}</div>`;
 
 export const Lines = (text = '') =>
@@ -93,7 +110,7 @@ export const Button = ({ label, url, variant = 'primary', size = 'lg', icon = ''
 export const ProjectCard = (p, layout = 'v') =>
   p
     ? html`<article class="${`p-card${layout === 'h' ? ' p-card--h' : ''}`}">
-        <div class="p-card__media">${Img(p.cover, { label: '' })}</div>
+        <div class="p-card__media">${Img(p.cover, { label: '', sizes: '(max-width: 767px) 100vw, 600px' })}</div>
         <div class="p-card__body">
           ${p.category && html`<p class="p-card__eyebrow">${p.category}</p>`}
           <h3 class="p-card__title"><a href="${projectUrl(p.slug)}">${p.name}</a></h3>

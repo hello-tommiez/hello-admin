@@ -16,7 +16,7 @@ const Hero = (h) => html`<section class="hero wrap">
       ${Button({ label: h.secondary?.label, url: h.secondary?.href, variant: 'outline' })}
     </div>
   </div>
-  <div class="hero__portrait">${Img(h.portrait, { alt: h.name, cls: '', eager: true })}</div>
+  <div class="hero__portrait">${Img(h.portrait, { alt: h.name, cls: '', eager: true, sizes: '(max-width: 767px) 100vw, 352px' })}</div>
 </section>`;
 
 const SectionHead = (title, subtitle) => html`<header class="stack-12">
@@ -27,7 +27,7 @@ const SectionHead = (title, subtitle) => html`<header class="stack-12">
 const ProjectLink = (p) =>
   p
     ? html`<a class="p-link" href="${projectUrl(p.slug)}">
-        <span class="p-link__thumb">${Img(p.cover)}</span>
+        <span class="p-link__thumb">${Img(p.cover, { sizes: '128px' })}</span>
         <span class="p-link__text">
           ${p.category && html`<small>${p.category}</small>`}
           <strong>${p.name}</strong>

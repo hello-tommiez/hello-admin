@@ -35,8 +35,8 @@ const Hero = (p) => {
     </div>
     ${has(p.heroDesktop) || has(p.heroMobile)
       ? html`<div class="case-cover">
-          ${Img(p.heroDesktop || p.heroMobile, { alt: p.name, cls: 'cover-img only-desktop', eager: true })}
-          ${Img(p.heroMobile || p.heroDesktop, { alt: p.name, cls: 'cover-img only-mobile', eager: true })}
+          ${Img(p.heroDesktop || p.heroMobile, { alt: p.name, cls: 'cover-img only-desktop', eager: true, sizes: '(max-width: 1279px) 100vw, 1200px' })}
+          ${Img(p.heroMobile || p.heroDesktop, { alt: p.name, cls: 'cover-img only-mobile', eager: true, sizes: '100vw' })}
         </div>`
       : ''}
   </section>`;
@@ -91,6 +91,14 @@ const Brief = (b = {}) => {
 
 // ---------- Gallery (hàng ảnh dùng chung cho Research & Demo) ----------
 const TEMPLATES = new Set(['1', '2', '2-1', '1-2', '3']);
+// Bề rộng ô lớn nhất theo template (khung nội dung 1200px) — để srcset chọn đúng bản ảnh.
+const CELL_SIZES = {
+  1: '(max-width: 1023px) 100vw, 1200px',
+  2: '(max-width: 1023px) 100vw, 600px',
+  '2-1': '(max-width: 1023px) 100vw, 800px',
+  '1-2': '(max-width: 1023px) 100vw, 800px',
+  3: '(max-width: 1023px) 100vw, 400px',
+};
 const Gallery = (rows = []) => {
   const list = rows.filter((r) => r.cells?.length);
   if (!list.length) return '';
@@ -101,7 +109,7 @@ const Gallery = (rows = []) => {
         ${r.cells.map(
           (c) => html`<figure class="g-cell">
             ${c.caption && html`<figcaption class="badge">${c.caption}</figcaption>`}
-            <div class="g-media">${Img(c.image, { alt: c.caption, cls: '', label: '' })}</div>
+            <div class="g-media">${Img(c.image, { alt: c.caption, cls: '', label: '', sizes: CELL_SIZES[t] })}</div>
           </figure>`,
         )}
       </div>`;
@@ -148,7 +156,7 @@ const Outcome = (o = {}) =>
           ${o.title && html`<h2 class="display-sm">${o.title}</h2>`}
           ${o.description && html`<p class="body-lg">${o.description}</p>`}
         </div>
-        ${o.image ? html`<div class="outcome__media">${Img(o.image, { alt: o.title, cls: '' })}</div>` : ''}
+        ${o.image ? html`<div class="outcome__media">${Img(o.image, { alt: o.title, cls: '', sizes: '(max-width: 1279px) 100vw, 640px' })}</div>` : ''}
       </section>`
     : '';
 

@@ -1,5 +1,5 @@
 // Trang Portfolio · Overview — dữ liệu: content/portfolio.json + projects.json.
-import { mount, html, asset, href, media, extAttrs, ProjectCard, findProject } from './site.js';
+import { mount, html, asset, href, media, imgAttrs, extAttrs, ProjectCard, findProject } from './site.js';
 
 const Head = (title, description, tag = 'h2', cls = 'h2', descCls = 'body-lg') => html`<header class="stack-12">
   ${tag === 'h1' ? html`<h1 class="${cls}">${title}</h1>` : html`<h2 class="${cls}">${title}</h2>`}
@@ -53,8 +53,8 @@ function Banner(b = {}) {
   if (b.imageDesktop || b.imageMobile) {
     const d = b.imageDesktop || b.imageMobile;
     const m = b.imageMobile || b.imageDesktop;
-    const imgs = html`<img class="only-desktop" src="${media(d)}" alt="TM's System — AI legible design system" loading="lazy" />
-      <img class="only-mobile" src="${media(m)}" alt="TM's System — AI legible design system" loading="lazy" />`;
+    const imgs = html`<img class="only-desktop" ${imgAttrs(d, '(max-width: 1279px) 100vw, 1200px')} alt="TM's System — AI legible design system" loading="lazy" decoding="async" />
+      <img class="only-mobile" ${imgAttrs(m, '100vw')} alt="TM's System — AI legible design system" loading="lazy" decoding="async" />`;
     return link ? html`<a class="banner-img" href="${link}"${extAttrs(link)}>${imgs}</a>` : html`<div class="banner-img">${imgs}</div>`;
   }
   return html`<section class="tm-banner" aria-labelledby="tm-system-title">
