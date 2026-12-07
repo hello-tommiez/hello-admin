@@ -60,12 +60,79 @@
         "rows": []
       },
       "demo": {
-        "sections": [],
+        "sections": [
+          {
+            "badge": "Process",
+            "title": "Built inside Zalo's frame, screen by screen.",
+            "tags": [
+              "Zalo Mini App guidelines",
+              "E-commerce flow research",
+              "Component library",
+              "Home · Category · Cart",
+              "Checkout flow",
+              "Dev handoff & QA"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/kamito-zma/demo-1/home-search-mxdibncn.2560x1438.b7b4b3.webp",
+                    "caption": "Home & Search"
+                  },
+                  {
+                    "image": "assets/uploads/projects/kamito-zma/demo-1/product-details-mxdibwl7.1308x1636.b9a8a8.webp",
+                    "caption": "Product details"
+                  }
+                ],
+                "kind": "split",
+                "ui": "mobile",
+                "template": "2-1",
+                "device": "mobile"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/kamito-zma/demo-1/categories-mxdibz9j.1308x1636.cccbcb.webp",
+                    "caption": "Categories"
+                  },
+                  {
+                    "image": "assets/uploads/projects/kamito-zma/demo-1/filters-mxdickm6.1308x1636.b8b6b8.webp",
+                    "caption": "Filters"
+                  },
+                  {
+                    "image": "assets/uploads/projects/kamito-zma/demo-1/member-mxdicofy.1308x1643.d1c0c1.webp",
+                    "caption": "Member"
+                  }
+                ],
+                "kind": "three",
+                "ui": "mobile",
+                "template": "3",
+                "device": "mobile"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/kamito-zma/demo-1/cart-mxdictsz.2112x2112.d6d1d1.webp",
+                    "caption": "Cart"
+                  },
+                  {
+                    "image": "assets/uploads/projects/kamito-zma/demo-1/checkout-success-mxdicw85.2112x2112.afb8b0.webp",
+                    "caption": "Checkout & success"
+                  }
+                ],
+                "kind": "equal",
+                "ui": "mobile",
+                "template": "2",
+                "device": "mobile"
+              }
+            ]
+          }
+        ],
         "outcome": {
           "badge": "Outcome",
-          "title": "",
-          "description": "",
-          "image": ""
+          "title": "Live inside Zalo.",
+          "description": "Shoppers find pickleball gear, apparel and Flash Sales in a few taps, then pay with their saved Zalo address.",
+          "image": "assets/uploads/projects/kamito-zma/outcome-mxdidi8j.2560x1440.a7b7aa.webp"
         }
       }
     },
