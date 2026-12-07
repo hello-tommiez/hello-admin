@@ -176,7 +176,12 @@ export function ProjectGeneralPreview({ p }) {
         <span class="pv-badge" style=${{ background: c.soft, color: c.strong }}>Challenge</span>
         <p class="pv-stat">${p.brief.challengeStat}</p>
         <p class="pv-body">${p.brief.challengeText}</p>
-        <div class="pv-clips">${p.brief.challengeSteps.filter(Boolean).map((s) => html`<span style=${{ background: c.strong }}>${s}</span>`)}</div>
+        <div class="pv-clips">
+          ${p.brief.challengeSteps.filter(Boolean).map(
+            (s, i) => html`${i > 0 && html`<i class="pv-check" style=${{ background: c.soft, color: c.strong }} aria-hidden="true">✓</i>`}
+              <span style=${{ background: c.strong }}>${s}</span>`,
+          )}
+        </div>
       </div>
     </div>`}
   </div>`;
