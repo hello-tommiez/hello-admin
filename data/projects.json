@@ -51,31 +51,52 @@
     {
       "slug": "kamito-nfc",
       "color": "red",
-      "eyebrow": "",
+      "eyebrow": "Warranty · NFC & Admin · 2026",
       "name": "Kamito - NFC Warranty",
       "summary": "Tap the NFC tag or scan the QR on a Kamito product to check it's genuine and activate its e-warranty, with an admin site behind it.",
-      "company": "",
-      "role": "",
-      "timeline": "",
-      "tools": "",
-      "heroDesktop": "",
-      "heroMobile": "",
-      "cover": "assets/uploads/projects/kamito-cover.jpg",
+      "company": "Midomax",
+      "role": "Product Designer",
+      "timeline": "Apr 2026",
+      "tools": "Figma",
+      "heroDesktop": "assets/uploads/projects/kamito-nfc/hero-mxdg0fdh.2560x1097.e3dedd.webp",
+      "heroMobile": "assets/uploads/projects/kamito-nfc/hero-m-mxdg0rrk.1400x2104.efe4e4.webp",
+      "cover": "assets/uploads/projects/kamito-nfc/cover-mxdg044w.2560x1280.3e2f30.webp",
       "category": "WARRANTY · NFC & ADMIN · MIDOMAX",
       "link": "",
       "howItWorks": {
-        "title": "",
-        "steps": []
+        "title": "From tap to warranty",
+        "steps": [
+          {
+            "name": "Scan",
+            "description": "Tap NFC or scan the QR on the product"
+          },
+          {
+            "name": "Verify",
+            "description": "Product, serial and authenticity check"
+          },
+          {
+            "name": "Activate",
+            "description": "Buyer, store and invoice photos"
+          },
+          {
+            "name": "Reward",
+            "description": "Warranty active, voucher unlocked"
+          }
+        ]
       },
       "brief": {
-        "text": "",
-        "audience": [],
-        "challengeStat": "",
-        "challengeText": "",
+        "text": "Prove each Kamito product is genuine and activate its warranty in a minute.",
+        "audience": [
+          "Buyers",
+          "Stores & dealers",
+          "Kamito team"
+        ],
+        "challengeStat": "2 sides",
+        "challengeText": "Buyers activate on their phone in three languages, while the Kamito team manages products, serials and warranties on a desktop admin.",
         "challengeSteps": [
-          "",
-          "",
-          ""
+          "Scan",
+          "Activate",
+          "Reward"
         ]
       },
       "research": {
