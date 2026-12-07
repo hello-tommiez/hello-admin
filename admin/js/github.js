@@ -35,6 +35,10 @@ export class DemoGitHub {
     const res = await fetch(`../${path}`, { cache: 'no-store' });
     return res.ok ? res.json() : null;
   }
+  async readText(path) {
+    const res = await fetch(`../${path}`, { cache: 'no-store' });
+    return res.ok ? res.text() : null;
+  }
   async commit(files, message) {
     console.info('[demo] commit bỏ qua:', message, files.map((f) => f.path));
     await new Promise((r) => setTimeout(r, 400));
@@ -85,18 +89,22 @@ export class GitHub {
     return this.req(this.repoPath);
   }
 
-  /** Đọc file JSON trong repo. Trả về null nếu file chưa tồn tại. */
-  async readJson(path) {
+  /** Đọc file text trong repo. Trả về null nếu file chưa tồn tại. */
+  async readText(path) {
     try {
-      const text = await this.req(
-        `${this.repoPath}/contents/${encodeURI(path)}?ref=${encodeURIComponent(this.branch)}`,
-        { accept: 'application/vnd.github.raw+json' },
-      );
-      return JSON.parse(text);
+      return await this.req(`${this.repoPath}/contents/${encodeURI(path)}?ref=${encodeURIComponent(this.branch)}`, {
+        accept: 'application/vnd.github.raw+json',
+      });
     } catch (e) {
       if (e.status === 404) return null;
       throw e;
     }
+  }
+
+  /** Đọc file JSON trong repo. Trả về null nếu file chưa tồn tại. */
+  async readJson(path) {
+    const text = await this.readText(path);
+    return text == null ? null : JSON.parse(text);
   }
 
   /**

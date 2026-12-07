@@ -1,6 +1,7 @@
 import config from '../config.js';
 import { GitHub, DemoGitHub } from './github.js';
 import { seed } from './seed.js';
+import { SEO_PAGES, applySeo } from './seo-html.js';
 
 const TOKEN_KEY = 'tm-cms-token';
 const EXPIRES_KEY = 'tm-cms-token-expires';
@@ -241,6 +242,7 @@ export const store = {
       const files = [
         ...changed.map((k) => ({ path: this.filePath(k), text: JSON.stringify(this.content[k], null, 2) + '\n' })),
         ...images.map((p) => ({ path: p, base64: this.uploads.get(p).base64 })),
+        ...(changed.includes('site') ? await this.seoHtmlFiles() : []),
       ];
       const mains = images.filter((p) => this.uploads.get(p).owner === p).length;
       const parts = [...changed, ...(mains ? [`${mains} ảnh`] : [])];
@@ -267,6 +269,27 @@ export const store = {
       this.saving = false;
       this.emit();
     }
+  },
+
+  /**
+   * Zalo/Facebook không chạy JS khi tạo ô xem trước link → ghi SEO vào <head> tĩnh của các trang HTML.
+   * File chưa có khối SEO:BEGIN … SEO:END (code cũ) thì bỏ qua.
+   */
+  async seoHtmlFiles() {
+    const seo = this.content.site?.seo || {};
+    const out = await Promise.all(
+      SEO_PAGES.map(async (p) => {
+        try {
+          const text = await this.gh.readText(p.path);
+          const next = text && applySeo(text, seo, p, config.siteUrl);
+          return next && next !== text ? { path: p.path, text: next } : null;
+        } catch (e) {
+          console.warn('Không cập nhật được SEO cho', p.path, e);
+          return null;
+        }
+      }),
+    );
+    return out.filter(Boolean);
   },
 
   // ---------- Ảnh ----------
