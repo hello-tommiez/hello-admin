@@ -360,16 +360,19 @@ body.menu-open { overflow: hidden; }
 .g-row--split-mobile { --row-h: 513px; }
 .g-row--three-desktop { --row-h: 255px; }
 .g-row--three-mobile { --row-h: 513px; }
+/* Figma Gallery: UI=Desktop không có padding dưới (ảnh sát đáy, cắt phần dưới); UI=Mobile padding đủ 4 cạnh */
+.g-row--flush .g-cell { padding-bottom: 0; }
+.g-row--flush .g-media { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .g-row--spec.g-row--mobile .g-media img { width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: center top; }
 .g-media .ph { width: 100%; height: 100%; min-height: 160px; background: rgba(255, 255, 255, 0.55); color: var(--p-ink); border-radius: var(--radius-card); }
 
-/* Outcome: chữ bên trái, ảnh neo góc dưới-phải, tràn sát mép phải + mép dưới (Figma: Outcome) */
-.outcome { display: flex; align-items: stretch; gap: 48px; padding: 64px 0 0 64px; border-radius: var(--radius-sheet); overflow: hidden; background: var(--p-strong); color: var(--p-on-strong); }
-.outcome__text { width: 488px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-bottom: 64px; }
-.outcome__media { flex: 1; min-width: 0; align-self: flex-end; max-height: 400px; overflow: hidden; display: flex; align-items: flex-start; border-top-left-radius: var(--radius-control); }
-.outcome__media img { display: block; width: 100%; height: auto; }
+/* Outcome (Figma: outcome banner 1200×401): padding chỉ trái + trên 64, gap 40; ảnh 600×337 sát mép phải + mép dưới */
+.outcome { display: flex; align-items: flex-start; gap: 40px; padding: 64px 0 0 64px; border-radius: var(--radius-sheet); overflow: hidden; background: var(--p-strong); color: var(--p-on-strong); }
+.outcome__text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-bottom: 64px; }
+.outcome__media { width: 600px; height: 337px; flex-shrink: 0; align-self: flex-end; overflow: hidden; }
+.outcome__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 .outcome--solo { padding-right: 64px; }
-.outcome--solo .outcome__text { width: auto; max-width: 760px; }
+.outcome--solo .outcome__text { max-width: 760px; }
 
 .next { padding-block: 80px; background: var(--bg-section); display: flex; flex-direction: column; gap: 32px; }
 .next__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -387,9 +390,10 @@ body.menu-open { overflow: hidden; }
   .leader, .leader-node, .leader-label { display: none; }
   .tm-chip { position: relative; left: auto; top: auto; transform: none; margin: 8px 0 40px; }
   .case-title-row { flex-direction: column; align-items: flex-start; gap: 32px; }
-  .outcome { flex-direction: column; gap: 0; }
-  .outcome__text { width: auto; max-width: 760px; padding-right: 64px; }
-  .outcome__media { width: 100%; max-height: 360px; }
+  .outcome { flex-direction: column; gap: 24px; padding: 64px 64px 0; }
+  .outcome__text { width: 100%; max-width: 760px; padding-bottom: 0; }
+  .outcome--solo { padding-bottom: 64px; }
+  .outcome__media { width: 100%; height: auto; aspect-ratio: 16 / 9; align-self: stretch; }
 }
 
 @media (max-width: 1023px) {
@@ -407,6 +411,7 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 767px) {
   :root { --gutter: 20px; --section-y: 48px; }
   .display-md, .display-sm { font-size: 32px; line-height: 1.3; letter-spacing: -1px; }
+  .outcome .display-sm { font-size: 24px; line-height: 1.3; letter-spacing: 0; }
   .h1 { font-size: 28px; }
   .body-xl { font-size: 16px; }
   .btn--lg { height: 40px; padding: 0 16px; font-size: 14px; }
@@ -462,6 +467,7 @@ body.menu-open { overflow: hidden; }
   .g-row.g-row--spec { grid-template-columns: 1fr; height: auto; }
   .g-row--spec .g-cell { height: var(--cell-h); }
   .g-row--spec .g-media { flex: 1; max-height: none; }
+  .g-row--flush .g-cell { padding-bottom: 0; }
   .g-row--equal-desktop, .g-row--three-desktop, .g-row--split-desktop { --cell-h: 235px; }
   .g-row--equal-mobile, .g-row--split-mobile { --cell-h: 390px; }
   .g-row--three-mobile { --cell-h: 469px; }
@@ -469,10 +475,9 @@ body.menu-open { overflow: hidden; }
   .g-row--split-mobile .g-cell:nth-child(2) { --cell-h: 469px; }
   .g-cell { padding: 16px; border-radius: var(--radius-container); }
   .g-media { flex: none; max-height: 480px; }
-  .outcome { padding: 32px 0 0 24px; }
-  .outcome--solo { padding-right: 24px; }
-  .outcome__text { padding: 0 24px 24px 0; }
-  .outcome__media { max-height: 206px; }
+  /* Figma outcome banner · Mobile: padding 24 (trái/trên/phải), gap 24, tiêu đề heading-2, ảnh 16:9 sát đáy */
+  .outcome { padding: 24px 24px 0; }
+  .outcome--solo { padding-bottom: 24px; }
   .next { padding-block: 48px; }
   .p-card--h .p-card__media { width: 120px; }
 }
