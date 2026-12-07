@@ -97,8 +97,24 @@ Website: http://localhost:8788/ · CMS: http://localhost:8788/admin/?demo — **
 - Lần đầu sau khi cập nhật, CMS hiện thông báo "Đang đọc dữ liệu từ content/…": kiểm tra lại rồi bấm **Save** một lần để tạo `data/`.
 - Không tạo/upload thư mục `data/` từ máy local.
 
+## SEO & ô xem trước khi chia sẻ link (Zalo, Facebook…)
+
+- Zalo/Facebook/Messenger **không chạy JavaScript** khi tạo ô xem trước, chỉ đọc `<head>` tĩnh trong HTML.
+- Vì vậy các trang `index.html`, `portfolio/index.html`, `portfolio/project/index.html`, `404.html` có khối `<!-- SEO:BEGIN … SEO:END -->`. Mỗi lần Save *Site settings*, CMS ghi lại khối này (cùng commit) bằng `admin/js/seo-html.js`: title, description, `og:*`, `twitter:*`, favicon; ảnh dùng URL tuyệt đối từ `siteUrl`.
+- Upload code thủ công sẽ ghi đè khối này bằng bản local → sau khi upload, vào CMS sửa/Save *Site settings* một lần nếu SEO local đã cũ.
+- Zalo lưu cache ô xem trước theo link: khi test, share link mới (vd. thêm `?v=2`).
+
 ## Ghi chú
 
 - **Media / Graphic**: thiết kế chưa có layout nên hai mục này đang để "sắp có".
 - Xoá ảnh trong CMS chỉ gỡ khỏi nội dung; file cũ vẫn nằm trong `assets/uploads/`.
 - Nếu Save báo "Repo vừa có commit khác", chỉ cần bấm Save lại.
+
+## Ảnh upload (tự tối ưu)
+
+Không giới hạn dung lượng file gốc — cứ kéo thả PNG/JPG xuất từ Figma. Trước khi commit, CMS (`admin/js/image.js`) tự xử lý ngay trong trình duyệt:
+
+- Thu nhỏ chất lượng cao về tối đa 2560px, tạo thêm các bản 1920 / 1440 / 960 / 480px, mã hoá WebP chất lượng 0.9 (trình duyệt không mã hoá được WebP → JPEG/PNG).
+- Thông tin ghi trong tên file: `hero-xxx.2560x1092.e3e9f7.webp` (bản lớn nhất, lưu trong JSON) + `hero-xxx.2560x1092.e3e9f7.w960.webp`… → website dựng `srcset`/`sizes`, giữ chỗ bằng `aspect-ratio` và màu nền trung bình, nên không giật layout và mỗi thiết bị chỉ tải bản vừa đủ nét.
+- Ảnh chia sẻ → 1 file JPEG 1200px; favicon / icon app → PNG 512px. GIF và SVG giữ nguyên.
+- File gốc không được commit. Ảnh cũ (tên thường) vẫn hiển thị như trước.
