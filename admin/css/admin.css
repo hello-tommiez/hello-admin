@@ -2398,3 +2398,8 @@ textarea::placeholder {
 .share-body strong {
   font-weight: 600;
 }
+
+/* Upload đang tối ưu ảnh */
+.upload-zone.is-busy,
+.upload-preview.is-busy { pointer-events: none; opacity: 0.6; cursor: progress; animation: upload-pulse 1.2s ease-in-out infinite; }
+@keyframes upload-pulse { 50% { opacity: 0.35; } }
