@@ -363,6 +363,8 @@ body.menu-open { overflow: hidden; }
 /* Figma Gallery: UI=Desktop không có padding dưới (ảnh sát đáy, cắt phần dưới); UI=Mobile padding đủ 4 cạnh */
 .g-row--flush .g-cell { padding-bottom: 0; }
 .g-row--flush .g-media { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+/* Ảnh desktop lấp đầy tới đáy ô, neo mép trên, cắt phần dưới — không lộ nền xanh */
+.g-row--flush .g-media img { height: 100%; object-fit: cover; object-position: center top; }
 .g-row--spec.g-row--mobile .g-media img { width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: center top; }
 .g-media .ph { width: 100%; height: 100%; min-height: 160px; background: rgba(255, 255, 255, 0.55); color: var(--p-ink); border-radius: var(--radius-card); }
 
