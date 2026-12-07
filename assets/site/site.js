@@ -3,6 +3,17 @@
 
 /** Gốc website, suy ra từ vị trí file này: /assets/site/site.js → / */
 export const ROOT = new URL('../../', import.meta.url);
+
+// Màu nền placeholder (màu trung bình trong tên file) chỉ dùng lúc ảnh đang tải:
+// gỡ đi khi ảnh tải xong, nếu không ảnh PNG/WebP trong suốt (mockup điện thoại, laptop) bị lộ nền xám.
+if (typeof document !== 'undefined')
+  document.addEventListener(
+    'load',
+    (e) => {
+      if (e.target instanceof HTMLImageElement && e.target.style.backgroundColor) e.target.style.backgroundColor = '';
+    },
+    true,
+  );
 const ASSETS = new URL('./img/', import.meta.url);
 export const asset = (name) => new URL(name, ASSETS).href;
 

@@ -325,6 +325,7 @@ body.menu-open { overflow: hidden; }
 .tile--dark { background: var(--bg-inverse); color: var(--text-inverse); gap: 16px; }
 .tile__top { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; }
 .clips { display: flex; align-items: center; gap: 8px; width: 100%; }
+.clips .badge { align-self: center; justify-content: center; line-height: 1; }
 .clip {
   flex: 1; min-width: 0; padding: 12px 16px; border-radius: var(--radius-control);
   background: var(--p-strong); color: var(--p-on-strong); font-size: 12px; font-weight: 600; text-align: center;
@@ -359,15 +360,15 @@ body.menu-open { overflow: hidden; }
 .g-row--split-mobile { --row-h: 513px; }
 .g-row--three-desktop { --row-h: 255px; }
 .g-row--three-mobile { --row-h: 513px; }
-.g-row--flush .g-cell { padding-bottom: 0; }
-.g-row--flush .g-media { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .g-row--spec.g-row--mobile .g-media img { width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: center top; }
 .g-media .ph { width: 100%; height: 100%; min-height: 160px; background: rgba(255, 255, 255, 0.55); color: var(--p-ink); border-radius: var(--radius-card); }
 
-.outcome { display: flex; align-items: flex-start; padding-top: 64px; border-radius: var(--radius-sheet); overflow: hidden; background: var(--p-strong); color: var(--p-on-strong); }
-.outcome__text { width: 600px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 0 64px 64px; }
-.outcome__media { flex: 1; min-width: 0; height: 360px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; padding-right: 64px; }
-.outcome__media img { width: 100%; height: auto; }
+/* Outcome: chữ bên trái, ảnh neo góc dưới-phải, tràn sát mép phải + mép dưới (Figma: Outcome) */
+.outcome { display: flex; align-items: stretch; gap: 48px; padding: 64px 0 0 64px; border-radius: var(--radius-sheet); overflow: hidden; background: var(--p-strong); color: var(--p-on-strong); }
+.outcome__text { width: 488px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-bottom: 64px; }
+.outcome__media { flex: 1; min-width: 0; align-self: flex-end; max-height: 400px; overflow: hidden; display: flex; align-items: flex-start; border-top-left-radius: var(--radius-control); }
+.outcome__media img { display: block; width: 100%; height: auto; }
+.outcome--solo { padding-right: 64px; }
 .outcome--solo .outcome__text { width: auto; max-width: 760px; }
 
 .next { padding-block: 80px; background: var(--bg-section); display: flex; flex-direction: column; gap: 32px; }
@@ -386,9 +387,9 @@ body.menu-open { overflow: hidden; }
   .leader, .leader-node, .leader-label { display: none; }
   .tm-chip { position: relative; left: auto; top: auto; transform: none; margin: 8px 0 40px; }
   .case-title-row { flex-direction: column; align-items: flex-start; gap: 32px; }
-  .outcome { flex-direction: column; }
-  .outcome__text { width: auto; max-width: 760px; }
-  .outcome__media { width: 100%; padding: 0 64px; }
+  .outcome { flex-direction: column; gap: 0; }
+  .outcome__text { width: auto; max-width: 760px; padding-right: 64px; }
+  .outcome__media { width: 100%; max-height: 360px; }
 }
 
 @media (max-width: 1023px) {
@@ -461,7 +462,6 @@ body.menu-open { overflow: hidden; }
   .g-row.g-row--spec { grid-template-columns: 1fr; height: auto; }
   .g-row--spec .g-cell { height: var(--cell-h); }
   .g-row--spec .g-media { flex: 1; max-height: none; }
-  .g-row--flush .g-cell { padding-bottom: 0; }
   .g-row--equal-desktop, .g-row--three-desktop, .g-row--split-desktop { --cell-h: 235px; }
   .g-row--equal-mobile, .g-row--split-mobile { --cell-h: 390px; }
   .g-row--three-mobile { --cell-h: 469px; }
@@ -469,9 +469,10 @@ body.menu-open { overflow: hidden; }
   .g-row--split-mobile .g-cell:nth-child(2) { --cell-h: 469px; }
   .g-cell { padding: 16px; border-radius: var(--radius-container); }
   .g-media { flex: none; max-height: 480px; }
-  .outcome { padding-top: 32px; }
-  .outcome__text { padding: 0 24px 24px; }
-  .outcome__media { height: 206px; padding: 0 24px; }
+  .outcome { padding: 32px 0 0 24px; }
+  .outcome--solo { padding-right: 24px; }
+  .outcome__text { padding: 0 24px 24px 0; }
+  .outcome__media { max-height: 206px; }
   .next { padding-block: 48px; }
   .p-card--h .p-card__media { width: 120px; }
 }
