@@ -99,14 +99,26 @@ const CELL_SIZES = {
   '1-2': '(max-width: 1023px) 100vw, 800px',
   3: '(max-width: 1023px) 100vw, 400px',
 };
-const Gallery = (rows = []) => {
+// Hàng demo = Kind × UI (Figma: Spec · Demo row). Hàng cũ chỉ có template/device thì suy ra.
+const DEMO_KIND = { 1: 'equal', 2: 'equal', '2-1': 'split', '1-2': 'split', 3: 'three' };
+const DEMO_TPL = { equal: '2', split: '2-1', three: '3' };
+const DEMO_COLS = { equal: 2, split: 2, three: 3 };
+const demoClass = (r) => {
+  const kind = DEMO_COLS[r.kind] ? r.kind : DEMO_KIND[r.template] || 'equal';
+  const ui = r.ui === 'mobile' || r.ui === 'desktop' ? r.ui : r.device === 'mobile' ? 'mobile' : 'desktop';
+  return { t: DEMO_TPL[kind], cols: DEMO_COLS[kind], cls: `g-row g-row--spec g-row--${kind}-${ui} g-row--${ui === 'mobile' ? 'mobile' : 'flush'}` };
+};
+
+const Gallery = (rows = [], demo = false) => {
   const list = rows.filter((r) => r.cells?.length);
   if (!list.length) return '';
   return html`<div class="gallery">
     ${list.map((r) => {
-      const t = TEMPLATES.has(r.template) ? r.template : '2';
-      return html`<div class="${`g-row g-row--${t}${r.device === 'mobile' ? ' g-row--mobile' : ''}`}">
-        ${r.cells.map(
+      const d = demo ? demoClass(r) : null;
+      const t = d ? d.t : TEMPLATES.has(r.template) ? r.template : '2';
+      const cells = d ? r.cells.slice(0, d.cols) : r.cells;
+      return html`<div class="${d ? d.cls : `g-row g-row--${t}${r.device === 'mobile' ? ' g-row--mobile' : ''}`}">
+        ${cells.map(
           (c) => html`<figure class="g-cell">
             ${c.caption && html`<figcaption class="badge">${c.caption}</figcaption>`}
             <div class="g-media">${Img(c.image, { alt: c.caption, cls: '', label: '', sizes: CELL_SIZES[t] })}</div>
@@ -145,7 +157,7 @@ const Research = (r = {}) => {
 
 const DemoSection = (s) =>
   has(s.title) || s.rows?.length
-    ? html`<section class="stack-16">${Heading(s.badge, s.title, s.tags)}${Gallery(s.rows)}</section>`
+    ? html`<section class="stack-16">${Heading(s.badge, s.title, s.tags)}${Gallery(s.rows, true)}</section>`
     : '';
 
 const Outcome = (o = {}) =>

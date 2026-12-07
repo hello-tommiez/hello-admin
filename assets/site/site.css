@@ -349,6 +349,19 @@ body.menu-open { overflow: hidden; }
 .g-media img { width: 100%; height: auto; }
 .g-row--mobile .g-media { border-radius: 0; }
 .g-row--mobile .g-media img { width: auto; max-width: 100%; }
+/* Hàng demo = Kind × UI (Figma: Spec · Demo row). Ảnh desktop tràn mép dưới (padding-bottom 0); ảnh mobile padding 32 bốn phía. */
+.g-row--equal-desktop, .g-row--equal-mobile { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g-row--split-desktop, .g-row--split-mobile { grid-template-columns: minmax(0, 792fr) minmax(0, 392fr); }
+.g-row--three-desktop, .g-row--three-mobile { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g-row--equal-desktop { --row-h: 369px; }
+.g-row--equal-mobile { --row-h: 632px; }
+.g-row--split-desktop { --row-h: 481px; }
+.g-row--split-mobile { --row-h: 513px; }
+.g-row--three-desktop { --row-h: 255px; }
+.g-row--three-mobile { --row-h: 513px; }
+.g-row--flush .g-cell { padding-bottom: 0; }
+.g-row--flush .g-media { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.g-row--spec.g-row--mobile .g-media img { width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: center top; }
 .g-media .ph { width: 100%; height: 100%; min-height: 160px; background: rgba(255, 255, 255, 0.55); color: var(--p-ink); border-radius: var(--radius-card); }
 
 .outcome { display: flex; align-items: flex-start; padding-top: 64px; border-radius: var(--radius-sheet); overflow: hidden; background: var(--p-strong); color: var(--p-on-strong); }
@@ -444,6 +457,16 @@ body.menu-open { overflow: hidden; }
   .stat { padding: 20px; }
   .stat strong { font-size: 32px; }
   .g-row, .g-row--1, .g-row--2, .g-row--2-1, .g-row--1-2, .g-row--3 { grid-template-columns: 1fr; height: auto; }
+  /* Responsive = Yes: xếp dọc, mỗi ô cao cố định theo spec */
+  .g-row.g-row--spec { grid-template-columns: 1fr; height: auto; }
+  .g-row--spec .g-cell { height: var(--cell-h); }
+  .g-row--spec .g-media { flex: 1; max-height: none; }
+  .g-row--flush .g-cell { padding-bottom: 0; }
+  .g-row--equal-desktop, .g-row--three-desktop, .g-row--split-desktop { --cell-h: 235px; }
+  .g-row--equal-mobile, .g-row--split-mobile { --cell-h: 390px; }
+  .g-row--three-mobile { --cell-h: 469px; }
+  .g-row--split-desktop .g-cell:nth-child(2) { --cell-h: 453px; }
+  .g-row--split-mobile .g-cell:nth-child(2) { --cell-h: 469px; }
   .g-cell { padding: 16px; border-radius: var(--radius-container); }
   .g-media { flex: none; max-height: 480px; }
   .outcome { padding-top: 32px; }
