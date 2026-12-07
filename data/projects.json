@@ -334,12 +334,79 @@
         "rows": []
       },
       "demo": {
-        "sections": [],
+        "sections": [
+          {
+            "badge": "Process",
+            "title": "Designed module by module, signed off batch by batch.",
+            "tags": [
+              "Requirement workshops with BA",
+              "Malaysian statutory research",
+              "Design system",
+              "Web app + mobile app",
+              "Batch sign-off with client",
+              "Dev handoff & QA"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/paydaes/demo-1/payroll-processing-mxd4or7f.2560x1438.eaeaeb.webp",
+                    "caption": "Payroll processing"
+                  },
+                  {
+                    "image": "assets/uploads/projects/paydaes/demo-1/responsive-in-mobile-mxd4ozf7.1312x1636.d4d4d5.webp",
+                    "caption": "Responsive in Mobile"
+                  }
+                ],
+                "kind": "split",
+                "ui": "desktop",
+                "template": "2-1",
+                "device": "laptop"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/paydaes/demo-1/leave-mxd4p78a.1300x732.e7e8e9.webp",
+                    "caption": "Leave"
+                  },
+                  {
+                    "image": "assets/uploads/projects/paydaes/demo-1/time-attendance-mxd4ph4r.1300x732.e8e9ea.webp",
+                    "caption": "Time & Attendance"
+                  },
+                  {
+                    "image": "assets/uploads/projects/paydaes/demo-1/claims-mxd4pnkn.1300x732.eaeaeb.webp",
+                    "caption": "Claims"
+                  }
+                ],
+                "kind": "three",
+                "ui": "desktop",
+                "template": "3",
+                "device": "laptop"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/paydaes/demo-1/foundation-tables-mxd4pyfp.2112x1188.e8e8ea.webp",
+                    "caption": "Foundation tables"
+                  },
+                  {
+                    "image": "assets/uploads/projects/paydaes/demo-1/reports-mxd4q6y2.2112x1188.eaeaeb.webp",
+                    "caption": "Reports"
+                  }
+                ],
+                "kind": "equal",
+                "ui": "desktop",
+                "template": "2",
+                "device": "laptop"
+              }
+            ]
+          }
+        ],
         "outcome": {
           "badge": "Outcome",
-          "title": "",
-          "description": "",
-          "image": ""
+          "title": "Live for Malaysian businesses.",
+          "description": "Paydaes HRMS+ runs payroll, leave, attendance and claims for real companies. Phase 2 continues with enhancements and a mobile app.",
+          "image": "assets/uploads/projects/paydaes/outcome-mxd4m34y.2560x1440.e5e6e6.webp"
         }
       }
     },
