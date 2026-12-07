@@ -222,11 +222,11 @@
                 "device": "laptop",
                 "cells": [
                   {
-                    "image": "",
+                    "image": "assets/uploads/projects/qvid/demo-1/timeline-editor-mxdf50wh.2560x1438.adb3ac.webp",
                     "caption": "Timeline editor"
                   },
                   {
-                    "image": "",
+                    "image": "assets/uploads/projects/qvid/demo-1/mobile-web-mxdf55fg.1312x1636.a4a9a1.webp",
                     "caption": "Mobile web"
                   }
                 ]
@@ -236,15 +236,15 @@
                 "device": "laptop",
                 "cells": [
                   {
-                    "image": "",
+                    "image": "assets/uploads/projects/qvid/demo-1/dashboard-mxdf5gmp.1300x732.979b92.webp",
                     "caption": "Dashboard"
                   },
                   {
-                    "image": "",
+                    "image": "assets/uploads/projects/qvid/demo-1/my-voices-mxdf5l52.1300x732.e5e5e7.webp",
                     "caption": "My Voices"
                   },
                   {
-                    "image": "",
+                    "image": "assets/uploads/projects/qvid/demo-1/asset-library-mxdf5p52.1300x732.afa9a7.webp",
                     "caption": "Asset Library"
                   }
                 ]
@@ -254,11 +254,11 @@
                 "device": "laptop",
                 "cells": [
                   {
-                    "image": "",
+                    "image": "assets/uploads/projects/qvid/demo-1/media-panel-mxdf67dl.2112x1188.a6aba4.webp",
                     "caption": "Media panel"
                   },
                   {
-                    "image": "",
+                    "image": "assets/uploads/projects/qvid/demo-1/my-videos-mxdf6c6d.2112x1188.a0a197.webp",
                     "caption": "My Videos"
                   }
                 ]
@@ -270,7 +270,7 @@
           "badge": "Outcome",
           "title": "Shipped to real users.",
           "description": "From idea to an export-ready video for TikTok, Reels and Shorts. QVID is no longer active, but it changed how I work: AI in my process, building fast with the team.",
-          "image": ""
+          "image": "assets/uploads/projects/qvid/outcome-mxdf6iuz.2560x1440.a0a197.webp"
         }
       },
       "external": false
