@@ -154,9 +154,9 @@
       "role": "Product Designer",
       "timeline": "Oct 2025 – Sep 2026",
       "tools": "Figma, Antigravity, v0",
-      "heroDesktop": "",
-      "heroMobile": "",
-      "cover": "assets/uploads/projects/qvid-cover.jpg",
+      "heroDesktop": "assets/uploads/projects/qvid/hero-mxdf0avc.2560x1097.b8bbb9.webp",
+      "heroMobile": "assets/uploads/projects/qvid/hero-m-mxdf0dzq.1400x2104.bfc8c1.webp",
+      "cover": "assets/uploads/projects/qvid/cover-mxdf0i6n.2560x1280.445d51.webp",
       "category": "AI · VIDEO · OCEANLABS",
       "link": "",
       "howItWorks": {
@@ -272,7 +272,8 @@
           "description": "From idea to an export-ready video for TikTok, Reels and Shorts. QVID is no longer active, but it changed how I work: AI in my process, building fast with the team.",
           "image": ""
         }
-      }
+      },
+      "external": false
     },
     {
       "slug": "paydaes",
