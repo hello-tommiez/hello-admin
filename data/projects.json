@@ -882,9 +882,9 @@
       "tools": "",
       "heroDesktop": "",
       "heroMobile": "",
-      "cover": "assets/uploads/projects/hrm-cover.jpg",
+      "cover": "assets/uploads/projects/hrm/cover-mxe4nvi2.2560x1280.66503f.webp",
       "category": "HRTECH · DESIGNVELOPER",
-      "link": "",
+      "link": "https://www.behance.net/gallery/153678965/HRM-HR-Project-Management-Web-App",
       "howItWorks": {
         "title": "",
         "steps": []
@@ -916,7 +916,8 @@
           "description": "",
           "image": ""
         }
-      }
+      },
+      "external": true
     }
   ]
 }
