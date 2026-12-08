@@ -61,12 +61,79 @@
         "rows": []
       },
       "demo": {
-        "sections": [],
+        "sections": [
+          {
+            "badge": "Process",
+            "title": "One timeline, a role for each stage.",
+            "tags": [
+              "Stage & role mapping",
+              "Sportswear dev research",
+              "Component library",
+              "Listing · Concept form",
+              "Comments & activity log",
+              "Dev handoff & QA"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/midomax-plm/demo-1/authentication-mxe7pfnf.2112x1188.e6e6e7.webp",
+                    "caption": "Authentication"
+                  },
+                  {
+                    "image": "assets/uploads/projects/midomax-plm/demo-1/product-listing-mxe7pjyl.2112x1188.e7e7e8.webp",
+                    "caption": "Product listing"
+                  }
+                ],
+                "kind": "equal",
+                "ui": "desktop",
+                "template": "2",
+                "device": "laptop"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/midomax-plm/demo-1/create-concept-mxe7poql.1300x732.ebebeb.webp",
+                    "caption": "Create concept"
+                  },
+                  {
+                    "image": "assets/uploads/projects/midomax-plm/demo-1/design-versions-mxe7pso1.1300x732.e4e2e5.webp",
+                    "caption": "Design versions"
+                  },
+                  {
+                    "image": "assets/uploads/projects/midomax-plm/demo-1/tech-pack-mxe7pv6b.1300x732.e6e6e8.webp",
+                    "caption": "Tech pack"
+                  }
+                ],
+                "kind": "three",
+                "ui": "desktop",
+                "template": "3",
+                "device": "laptop"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/midomax-plm/demo-1/costing-mxe7py4z.2112x1188.e4e3e6.webp",
+                    "caption": "Costing"
+                  },
+                  {
+                    "image": "assets/uploads/projects/midomax-plm/demo-1/sampling-mxe7q0js.2112x1188.e6e6e8.webp",
+                    "caption": "Sampling"
+                  }
+                ],
+                "kind": "equal",
+                "ui": "desktop",
+                "template": "2",
+                "device": "laptop"
+              }
+            ]
+          }
+        ],
         "outcome": {
           "badge": "Outcome",
-          "title": "",
-          "description": "",
-          "image": ""
+          "title": "Concept to SKU, on one page.",
+          "description": "Every stage, file and decision for a product now lives on one timeline, so the team sees where each product is and who it is waiting on.",
+          "image": "assets/uploads/projects/midomax-plm/outcome-mxe7q4i5.2560x1440.e9e9e9.webp"
         }
       }
     },
