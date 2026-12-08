@@ -1,6 +1,76 @@
 {
   "items": [
     {
+      "slug": "midomax-cw",
+      "color": "blue",
+      "eyebrow": "Corporate · Website · 2026",
+      "name": "Midomax - Company Website",
+      "summary": "A redesign of Midomax's company site: brand story, sports fields, news, careers and dealer sign-up, on desktop and mobile.",
+      "company": "Midomax",
+      "role": "Product Designer",
+      "timeline": "Mar 2026",
+      "tools": "Figma",
+      "heroDesktop": "assets/uploads/projects/midomax-cw/hero-mxe3ytjw.2560x1097.a7a7a6.webp",
+      "heroMobile": "assets/uploads/projects/midomax-cw/hero-m-mxe3ywbf.1400x2104.b5bbbc.webp",
+      "cover": "assets/uploads/projects/midomax-cw/cover-mxe3yyvl.768x384.3b3e47.webp",
+      "category": "",
+      "link": "",
+      "external": false,
+      "howItWorks": {
+        "title": "From visit to lead",
+        "steps": [
+          {
+            "name": "Discover",
+            "description": "Brand story, fields and partners"
+          },
+          {
+            "name": "Explore",
+            "description": "Products and brands like Kamito"
+          },
+          {
+            "name": "Read",
+            "description": "News and blog articles"
+          },
+          {
+            "name": "Connect",
+            "description": "Dealer sign-up, contact and careers"
+          }
+        ]
+      },
+      "brief": {
+        "text": "Give Midomax a modern site that tells its sports brand story and turns visitors into dealers and candidates.",
+        "audience": [
+          "Dealers",
+          "Partners",
+          "Job seekers"
+        ],
+        "challengeStat": "6 pages",
+        "challengeText": "Home, Explore, About, Blog, Careers and Contact, each designed for desktop and mobile, plus the job apply flow and email templates. Every page had to tell the same brand story and end with a clear next step.",
+        "challengeSteps": [
+          "Explore",
+          "Careers",
+          "Contact"
+        ]
+      },
+      "research": {
+        "enabled": false,
+        "badge": "Research",
+        "title": "",
+        "methods": [],
+        "stats": [],
+        "rows": []
+      },
+      "demo": {
+        "sections": [],
+        "outcome": {
+          "badge": "Outcome",
+          "title": "",
+          "description": "",
+          "image": ""
+        }
+      }
+    },
+    {
       "slug": "kamito-zma",
       "color": "red",
       "eyebrow": "E-commerce · Zalo Mini App · 2026",
