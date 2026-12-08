@@ -61,12 +61,79 @@
         "rows": []
       },
       "demo": {
-        "sections": [],
+        "sections": [
+          {
+            "badge": "Process",
+            "title": "Redesigned page by page, desktop and mobile.",
+            "tags": [
+              "v1.0 site audit",
+              "Sports brand moodboard",
+              "Design system",
+              "Desktop + mobile",
+              "Career & apply flow",
+              "Dev handoff & QA"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/midomax-cw/demo-1/explore-mxe5ln0j.2560x1438.a29c9e.webp",
+                    "caption": "Explore"
+                  },
+                  {
+                    "image": "assets/uploads/projects/midomax-cw/demo-1/responsive-in-mobile-mxe5lye8.1312x1636.9aa3a2.webp",
+                    "caption": "Responsive in Mobile"
+                  }
+                ],
+                "kind": "split",
+                "ui": "desktop",
+                "template": "2-1",
+                "device": "laptop"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/midomax-cw/demo-1/about-mxe5m80j.1300x732.a7a8aa.webp",
+                    "caption": "About"
+                  },
+                  {
+                    "image": "assets/uploads/projects/midomax-cw/demo-1/blog-mxe5mexo.1300x732.c8c4d3.webp",
+                    "caption": "Blog"
+                  },
+                  {
+                    "image": "assets/uploads/projects/midomax-cw/demo-1/blog-details-mxe5mprg.1300x732.dddcdf.webp",
+                    "caption": "Blog details"
+                  }
+                ],
+                "kind": "three",
+                "ui": "desktop",
+                "template": "3",
+                "device": "laptop"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/midomax-cw/demo-1/careers-mxe5mz3j.2112x1188.cbd3db.webp",
+                    "caption": "Careers"
+                  },
+                  {
+                    "image": "assets/uploads/projects/midomax-cw/demo-1/row3-2-mxe5n1di.2112x1188.d3dbe1.webp",
+                    "caption": "Apply"
+                  }
+                ],
+                "kind": "equal",
+                "ui": "desktop",
+                "template": "2",
+                "device": "laptop"
+              }
+            ]
+          }
+        ],
         "outcome": {
           "badge": "Outcome",
-          "title": "",
-          "description": "",
-          "image": ""
+          "title": "A brand site, not a brochure.",
+          "description": "The new site leads with Midomax's sports story and partners, and gives dealers, partners and job seekers a clear next step on every page.",
+          "image": "assets/uploads/projects/midomax-cw/outcome-mxe5niki.2560x1440.a0a4be.webp"
         }
       }
     },
