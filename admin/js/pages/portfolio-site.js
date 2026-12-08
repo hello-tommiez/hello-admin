@@ -82,8 +82,6 @@ function ProjectPicker({ label, list, taken = [], research, limit = 3 }) {
 
 export function PortfolioPage() {
   const d = store.content.portfolio;
-  // Figma: tiền tố rút gọn “...github.io/” (link tính từ gốc website)
-  const host = `...${new URL(store.config.siteUrl).hostname.split('.').slice(-2).join('.')}/`;
   return html`<div class="split pf-split">
     <${Card} class="pf-form" title="Feature Project">
       <${Divider} label="Intro" />
@@ -97,9 +95,10 @@ export function PortfolioPage() {
 
       <${Divider} label="TM System banner" />
       <div class="pf-link">
-        <${Input} label="Link" prefix=${host} placeholder="playground" ...${bind(d.banner, 'link')} />
+        <${Input} label="Link (không bắt buộc)" placeholder="https://" ...${bind(d.banner, 'link')} />
         <${Switch} label="Hiện banner" checked=${d.banner.show !== false} onChange=${(v) => ((d.banner.show = v), store.touch())} />
       </div>
+      <p class="field-hint">Dán đường dẫn đầy đủ (vd. link Figma). Để trống thì banner không bấm được.</p>
       <div class="pf-images">
         <${Upload} kind="banner" title="Click to upload" label="Ảnh · Laptop" hint="1200 × 496" folder="portfolio" name="tms-banner" ...${bind(d.banner, 'imageDesktop')} />
         <${Upload} kind="banner" label="Ảnh · Mobile" hint="350 × 592" folder="portfolio" name="tms-banner-m" ...${bind(d.banner, 'imageMobile')} />
