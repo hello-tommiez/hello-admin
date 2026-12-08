@@ -205,6 +205,18 @@ mount({
   main: ({ projects, portfolio }) => {
     const p = findProject(projects, currentSlug());
     if (!p) return { body: NotFound(), title: 'Not found' };
+    // Bật "Mở link ngoài" + có Link ngoài → trang chi tiết không có nội dung: chuyển thẳng sang link ngoài.
+    const ext = p.external ? href(p.link) : '';
+    if (ext) {
+      location.replace(ext);
+      return {
+        title: p.name,
+        body: html`<div class="page-state wrap" role="status">
+          <div class="spinner"></div>
+          <p>Opening <a href="${ext}">${p.name}</a>…</p>
+        </div>`,
+      };
+    }
     return {
       theme: p.color || 'yellow',
       title: p.name,
