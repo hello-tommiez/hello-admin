@@ -1,6 +1,76 @@
 {
   "items": [
     {
+      "slug": "midomax-plm",
+      "color": "blue",
+      "eyebrow": "PLM · Web App · 2026",
+      "name": "Midomax - PLM Web App",
+      "summary": "A product lifecycle tool for Midomax's sportswear team: take each new product from concept to production in one shared workspace.",
+      "company": "Midomax",
+      "role": "Product Designer",
+      "timeline": "May 2026",
+      "tools": "Figma",
+      "heroDesktop": "assets/uploads/projects/midomax-plm/hero-mxe74o29.2560x1097.d3d3d5.webp",
+      "heroMobile": "assets/uploads/projects/midomax-plm/hero-m-mxe74qi4.1400x2104.e3e3e3.webp",
+      "cover": "assets/uploads/projects/midomax-plm/cover-mxe74hhn.768x384.3b3e47.webp",
+      "category": "PLM · WEB APP · MIDOMAX",
+      "link": "",
+      "external": false,
+      "howItWorks": {
+        "title": "From concept to production",
+        "steps": [
+          {
+            "name": "Concept",
+            "description": "Request with target price, dates and team"
+          },
+          {
+            "name": "Design",
+            "description": "Concept files, versions and feedback"
+          },
+          {
+            "name": "Tech pack & cost",
+            "description": "Specs tech design, quotes sourcing"
+          },
+          {
+            "name": "Report",
+            "description": "Payslips, statutory forms and Query Report"
+          }
+        ]
+      },
+      "brief": {
+        "text": "Move every new product from concept to SKU in one place, not across chats and spreadsheets.",
+        "audience": [
+          "Product owners",
+          "Designers",
+          "Sourcing & QA"
+        ],
+        "challengeStat": "6 stages",
+        "challengeText": "Each product moves through Concept, Design, Tech Pack, Costing, Sampling and Production, and each stage belongs to a different role with its own files, approvals and comments. I designed one timeline that the product owner signs off step by step.",
+        "challengeSteps": [
+          "Setup",
+          "Payroll",
+          "Filing"
+        ]
+      },
+      "research": {
+        "enabled": false,
+        "badge": "Research",
+        "title": "",
+        "methods": [],
+        "stats": [],
+        "rows": []
+      },
+      "demo": {
+        "sections": [],
+        "outcome": {
+          "badge": "Outcome",
+          "title": "",
+          "description": "",
+          "image": ""
+        }
+      }
+    },
+    {
       "slug": "midomax-zbs",
       "color": "blue",
       "eyebrow": "CRM · Web App · 2026",
