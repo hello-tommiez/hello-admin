@@ -14,8 +14,8 @@
   "banner": {
     "imageDesktop": "assets/uploads/portfolio/tms-banner-mxann14q.jpg",
     "imageMobile": "assets/uploads/portfolio/tms-banner-m-mxann46d.jpg",
-    "link": "playground",
-    "show": false
+    "link": "https://www.figma.com/design/knaUbfFooeR5ljoDxbjyZH/TM-s-System?node-id=1-2&t=ePHAv91q6J5qjuFf-1",
+    "show": true
   },
   "more": {
     "title": "More projects",
