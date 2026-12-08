@@ -14,7 +14,7 @@ export default {
   uploadsDir: 'assets/uploads',
 
   // URL website public (nút "Xem website" + preview link)
-  siteUrl: 'https://hello-tommiez.github.io/hello-admin',
+  siteUrl: 'https://hello-tommiez.github.io',
 
   // Chỉ cho các tài khoản GitHub này đăng nhập. Để [] = ai có quyền push vào repo đều vào được.
   allowedUsers: ['hello-tommiez'],
