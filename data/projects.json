@@ -797,7 +797,7 @@
         ]
       },
       "research": {
-        "enabled": false,
+        "enabled": true,
         "badge": "Research",
         "title": "Why money apps lose people by day 30.",
         "methods": [
