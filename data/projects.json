@@ -846,18 +846,56 @@
             ],
             "rows": [
               {
-                "template": "2-1",
-                "device": "laptop",
                 "cells": [
                   {
-                    "image": "",
-                    "caption": ""
+                    "image": "assets/uploads/projects/perfima/demo-1/permi-voice-chat-nudge-mxe5a3ou.2560x1438.74747a.webp",
+                    "caption": "Permi · voice, chat, nudge"
                   },
                   {
-                    "image": "",
-                    "caption": ""
+                    "image": "assets/uploads/projects/perfima/demo-1/transfer-mxe5aalm.1308x1636.ba9fb0.webp",
+                    "caption": "Transfer"
                   }
-                ]
+                ],
+                "kind": "split",
+                "ui": "mobile",
+                "template": "2-1",
+                "device": "mobile"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/perfima/demo-1/onboarding-mxe5ae2f.1308x1636.c3c1ca.webp",
+                    "caption": "Onboarding"
+                  },
+                  {
+                    "image": "assets/uploads/projects/perfima/demo-1/wallets-mxe5agme.1308x1636.bca4b2.webp",
+                    "caption": "Wallets"
+                  },
+                  {
+                    "image": "assets/uploads/projects/perfima/demo-1/budgets-mxe5ak3t.1308x1636.c1c0c5.webp",
+                    "caption": "Budgets"
+                  }
+                ],
+                "kind": "three",
+                "ui": "mobile",
+                "template": "3",
+                "device": "mobile"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/perfima/demo-1/5-home-states-mxe5an88.2112x2112.bdafcb.webp",
+                    "caption": "5 home states"
+                  },
+                  {
+                    "image": "assets/uploads/projects/perfima/demo-1/trust-your-data-mxe5arro.1056x1056.d4d2d4.webp",
+                    "caption": "Trust & your data"
+                  }
+                ],
+                "kind": "equal",
+                "ui": "mobile",
+                "template": "2",
+                "device": "mobile"
               }
             ]
           }
@@ -866,7 +904,7 @@
           "badge": "Outcome",
           "title": "Ready for real users.",
           "description": "150+ screens across five modules, built 100% on TM's System. Next: 5–8 interviews, a survey and usability tests on voice logging.",
-          "image": ""
+          "image": "assets/uploads/projects/perfima/outcome-mxe5b1y6.2560x1440.826f80.webp"
         }
       }
     },
