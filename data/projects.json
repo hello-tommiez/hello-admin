@@ -61,12 +61,79 @@
         "rows": []
       },
       "demo": {
-        "sections": [],
+        "sections": [
+          {
+            "badge": "Process",
+            "title": "One customer record, four modules.",
+            "tags": [
+              "Zalo OA & ZNS research",
+              "Sales & care workflows",
+              "Component library",
+              "List & kanban views",
+              "5-step campaign builder",
+              "Dev handoff & QA"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/midomax-zbs/demo-1/deal-pipeline-mxe6z34g.2112x1188.d9dbe5.webp",
+                    "caption": "Deal pipeline"
+                  },
+                  {
+                    "image": "assets/uploads/projects/midomax-zbs/demo-1/deal-chat-mxe6z67g.2112x1188.d8d9e3.webp",
+                    "caption": "Deal chat"
+                  }
+                ],
+                "kind": "equal",
+                "ui": "desktop",
+                "template": "2",
+                "device": "laptop"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/midomax-zbs/demo-1/tickets-mxe6z9kt.1300x732.d3d5e0.webp",
+                    "caption": "Tickets"
+                  },
+                  {
+                    "image": "assets/uploads/projects/midomax-zbs/demo-1/ticket-chat-mxe6zbmc.1300x732.dbdce5.webp",
+                    "caption": "Ticket chat"
+                  },
+                  {
+                    "image": "assets/uploads/projects/midomax-zbs/demo-1/customers-mxe6zfy5.1300x732.d3d5e0.webp",
+                    "caption": "Customers"
+                  }
+                ],
+                "kind": "three",
+                "ui": "desktop",
+                "template": "3",
+                "device": "laptop"
+              },
+              {
+                "cells": [
+                  {
+                    "image": "assets/uploads/projects/midomax-zbs/demo-1/create-campaign-mxe6zlpw.2112x1188.e0e2eb.webp",
+                    "caption": "Create campaign"
+                  },
+                  {
+                    "image": "assets/uploads/projects/midomax-zbs/demo-1/campaign-report-mxe6zo3h.2112x1188.d7d9e3.webp",
+                    "caption": "Campaign report"
+                  }
+                ],
+                "kind": "equal",
+                "ui": "desktop",
+                "template": "2",
+                "device": "laptop"
+              }
+            ]
+          }
+        ],
         "outcome": {
           "badge": "Outcome",
-          "title": "",
-          "description": "",
-          "image": ""
+          "title": "Every chat, one pipeline.",
+          "description": "Tickets, deals and ZNS campaigns now share one customer record, so sales and care see the full story and marketing can tie each campaign to real revenue.",
+          "image": "assets/uploads/projects/midomax-zbs/outcome-mxe6zrfa.2560x1440.dddfe9.webp"
         }
       }
     },
