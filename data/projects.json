@@ -1,6 +1,76 @@
 {
   "items": [
     {
+      "slug": "midomax-zbs",
+      "color": "blue",
+      "eyebrow": "CRM · Web App · 2026",
+      "name": "Midomax - ZBS Web App",
+      "summary": "A CRM built on Zalo for Midomax's sales, care and marketing teams: tickets, deals, customers and ZNS campaigns in one place.",
+      "company": "Midomax",
+      "role": "Product Designer",
+      "timeline": "Apr 2026",
+      "tools": "Figma",
+      "heroDesktop": "assets/uploads/projects/midomax-zbs/hero-mxe6fxv7.2560x1097.ccced8.webp",
+      "heroMobile": "assets/uploads/projects/midomax-zbs/hero-m-mxe6g0me.1400x2104.cccfe4.webp",
+      "cover": "assets/uploads/projects/midomax-zbs/cover-mxe6g6ke.768x384.3b3e47.webp",
+      "category": "CRM · WEB APP · MIDOMAX",
+      "link": "",
+      "external": false,
+      "howItWorks": {
+        "title": "From message to deal",
+        "steps": [
+          {
+            "name": "Reach",
+            "description": "ZNS campaigns to dealers and customers"
+          },
+          {
+            "name": "Support",
+            "description": "Zalo tickets with assignee and status"
+          },
+          {
+            "name": "Sell",
+            "description": "Deals tracked stage by stage"
+          },
+          {
+            "name": "Measure",
+            "description": "Campaign reports, deals and revenue"
+          }
+        ]
+      },
+      "brief": {
+        "text": "Turn Zalo chats and ZNS messages into tickets, deals and campaigns the whole team can follow.",
+        "audience": [
+          "Sales team",
+          "Customer care",
+          "Marketing"
+        ],
+        "challengeStat": "4 modules",
+        "challengeText": "Tickets, deals, customers and campaigns are run by different teams, yet they all point to the same customer. I designed the four modules around one shared customer record, with list and pipeline views, filters and an activity history on every item.",
+        "challengeSteps": [
+          "Ticket",
+          "Deal",
+          "ZNS"
+        ]
+      },
+      "research": {
+        "enabled": false,
+        "badge": "Research",
+        "title": "",
+        "methods": [],
+        "stats": [],
+        "rows": []
+      },
+      "demo": {
+        "sections": [],
+        "outcome": {
+          "badge": "Outcome",
+          "title": "",
+          "description": "",
+          "image": ""
+        }
+      }
+    },
+    {
       "slug": "midomax-cw",
       "color": "blue",
       "eyebrow": "Corporate · Website · 2026",
