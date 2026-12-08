@@ -23,6 +23,7 @@ export const SITE_TABS = [
  * Quy tắc chung cho Featured & More projects:
  *  - Project đã gán ở BẤT KỲ vùng nào thì không hiện trong danh sách chọn nữa (cho tới khi bỏ ×).
  *  - Featured chỉ nhận project BẬT Research; More chỉ nhận project TẮT Research.
+ *  - Project vừa thêm nằm ĐẦU danh sách (cho tới khi kéo đổi thứ tự).
  */
 // Ảnh chia sẻ: JPEG (mạng xã hội không đọc WebP ổn định). Favicon / icon app: PNG 512px.
 const OG = { type: 'image/jpeg', maxW: 1200 };
@@ -44,7 +45,7 @@ function ProjectPicker({ label, list, taken = [], research, limit = 3 }) {
       value=""
       placeholder=${options.length ? 'Thêm project' : emptyText}
       options=${options}
-      onChange=${(v) => v && !list.includes(v) && !taken.includes(v) && (list.push(v), store.touch())}
+      onChange=${(v) => v && !list.includes(v) && !taken.includes(v) && (list.unshift(v), store.touch())}
     />
     ${shown.length > 0 &&
     html`<div class="picked-list">
