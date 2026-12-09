@@ -177,12 +177,18 @@ function Header(g, current) {
 }
 
 function Footer(g) {
-  const mail = g.email ? `mailto:${g.email}` : '';
+  // mailto: không làm gì nếu máy không có app mail → mở Gmail soạn thư (giống nút "Get in touch"/"Email me").
+  const email = String(g.email || '').trim().replace(/^mailto:/i, '');
+  const mail = !email
+    ? ''
+    : /^https?:/i.test(email)
+      ? email
+      : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
   const li = ensureHttps(g.linkedin);
   return html`<footer class="site-footer wrap">
     <p>${g.copyright}</p>
     <nav aria-label="Contact">
-      ${mail && html`<a href="${mail}">Email</a>`}
+      ${mail && html`<a href="${mail}" target="_blank" rel="noopener">Email</a>`}
       ${li && html`<a href="${li}" target="_blank" rel="noopener">LinkedIn</a>`}
     </nav>
   </footer>`;
