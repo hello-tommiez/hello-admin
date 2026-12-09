@@ -1,4 +1,43 @@
 {
+  "blocks": [
+    {
+      "type": "persona",
+      "name": "Persona",
+      "badge": "3 proto-personas",
+      "sizes": [
+        "large",
+        "medium"
+      ]
+    },
+    {
+      "type": "hmw",
+      "name": "How Might We",
+      "badge": "How might we",
+      "sizes": [
+        "large",
+        "medium",
+        "tiny"
+      ]
+    },
+    {
+      "type": "barrier",
+      "name": "Barrier & Pillar",
+      "badge": "Barrier → Pillar",
+      "sizes": [
+        "medium",
+        "small"
+      ]
+    },
+    {
+      "type": "ia",
+      "name": "Information Architecture",
+      "badge": "Information Architecture",
+      "sizes": [
+        "large",
+        "small"
+      ]
+    }
+  ],
   "items": [
     {
       "slug": "kamito-zma",
@@ -36,7 +75,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [],
@@ -84,7 +124,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [],
@@ -132,7 +173,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [],
@@ -201,7 +243,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [
@@ -310,7 +353,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [],
@@ -386,34 +430,74 @@
             "source": "Vero & Kadence, 2026"
           }
         ],
-        "rows": [
+        "rows": [],
+        "blocks": [
           {
-            "template": "2-1",
-            "device": "laptop",
-            "cells": [
+            "type": "persona",
+            "size": "medium",
+            "badge": "3 proto-personas",
+            "personas": [
               {
-                "image": "",
-                "caption": "Proto-personas"
+                "name": "Minh Tuấn",
+                "meta": "27 · Marketer",
+                "quote": "“Money in 3 e-wallets, 2 cards. No time to log it all.”",
+                "tag": "Barrier · Friction"
               },
               {
-                "image": "",
-                "caption": "How might we"
+                "name": "Linh Đan",
+                "meta": "22 · Creator",
+                "quote": "“I keep saving… until a TikTok deal shows up.”",
+                "tag": "Barrier · Impulse"
+              },
+              {
+                "name": "Hoàng Nam",
+                "meta": "30 · Freelancer",
+                "quote": "“Irregular income. No bank login for a new app.”",
+                "tag": "Barrier · Trust"
               }
             ]
           },
           {
-            "template": "2",
-            "device": "laptop",
-            "cells": [
+            "type": "hmw",
+            "size": "tiny",
+            "badge": "How might we",
+            "questions": [
+              "…let people log a spend in 3 seconds, without asking for bank access?",
+              "…show one honest total across every wallet and card?",
+              "…nudge people before the buy, not after the overspend?"
+            ],
+            "note": "Primary of five “How might we” questions"
+          },
+          {
+            "type": "barrier",
+            "size": "small",
+            "badge": "Barrier → Pillar",
+            "pairs": [
               {
-                "image": "",
-                "caption": "Insight → decision"
+                "barrier": "Manual entry is a chore",
+                "pillar": "Voice & chat capture"
               },
               {
-                "image": "",
-                "caption": "Information architecture"
+                "barrier": "Money in too many wallets",
+                "pillar": "One honest total"
+              },
+              {
+                "barrier": "Apps react after the overspend",
+                "pillar": "Nudge before the buy"
+              },
+              {
+                "barrier": "Afraid to link a bank",
+                "pillar": "Value before bank access"
               }
-            ]
+            ],
+            "note": "Every number is a hypothesis until validated with interviews."
+          },
+          {
+            "type": "ia",
+            "size": "small",
+            "badge": "Information Architecture",
+            "image": "",
+            "alt": ""
           }
         ]
       },
@@ -463,7 +547,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [],
