@@ -467,16 +467,19 @@ a.stat__source:hover { text-decoration: underline; }
   .stat { padding: 20px; min-height: 0; }
   .stat strong { font-size: 32px; }
   .g-row, .g-row--1, .g-row--2, .g-row--2-1, .g-row--1-2, .g-row--3 { grid-template-columns: 1fr; height: auto; }
-  /* Responsive = Yes: xếp dọc, mỗi ô cao cố định theo spec */
+  /* Figma Gallery · Responsive=Yes: mọi ô xếp dọc full width, cao hug theo ảnh (không chừa khoảng trống);
+     ảnh dài hơn khung spec (318 × h) thì cắt phần dưới. UI=Mobile padding 16 bốn phía, UI=Desktop không padding dưới. */
   .g-row.g-row--spec { grid-template-columns: 1fr; height: auto; }
-  .g-row--spec .g-cell { height: var(--cell-h); }
-  .g-row--spec .g-media { flex: 1; max-height: none; }
+  .g-row--spec .g-cell { height: auto; container-type: inline-size; }
+  .g-row--spec .g-media { flex: none; max-height: calc(100cqi * var(--g-ratio, 1)); }
+  .g-row--spec .g-media img,
+  .g-row--spec.g-row--mobile .g-media img { width: 100%; height: auto; max-width: none; object-fit: initial; }
+  .g-row--spec.g-row--flush { --g-ratio: calc(179 / 318); }
+  .g-row--equal-mobile, .g-row--split-mobile { --g-ratio: 1; }
+  .g-row--three-mobile,
+  .g-row--split-mobile .g-cell:nth-child(2),
+  .g-row--split-desktop .g-cell:nth-child(2) { --g-ratio: calc(397 / 318); }
   .g-row--flush .g-cell { padding-bottom: 0; }
-  .g-row--equal-desktop, .g-row--three-desktop, .g-row--split-desktop { --cell-h: 235px; }
-  .g-row--equal-mobile, .g-row--split-mobile { --cell-h: 390px; }
-  .g-row--three-mobile { --cell-h: 469px; }
-  .g-row--split-desktop .g-cell:nth-child(2) { --cell-h: 453px; }
-  .g-row--split-mobile .g-cell:nth-child(2) { --cell-h: 469px; }
   .g-cell { padding: 16px; border-radius: var(--radius-container); }
   .g-media { flex: none; max-height: 480px; }
   /* Figma outcome banner · Mobile: padding 24 (trái/trên/phải), gap 24, tiêu đề heading-2, ảnh 16:9 sát đáy */

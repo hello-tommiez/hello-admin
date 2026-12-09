@@ -146,9 +146,11 @@
 @container (max-width: 520px) {
   .rb-persona__cards { grid-template-columns: 1fr; }
 }
+/* Figma Barrier & Pillar · Responsive=Yes: barrier full width; dưới là hàng [mũi tên → · pillar], gap 8 */
 @container (max-width: 440px) {
-  .rb-pair { flex-direction: column; }
-  .rb-arrow { transform: rotate(90deg); }
+  .rb-pair { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; }
+  .rb-pair__barrier { grid-column: 1 / -1; }
+  .rb-arrow { width: 24px; height: 24px; }
 }
 
 /* ---------- Mobile (Responsive=Yes · ≤ 767): 1 cột, padding 16, bo 16 ---------- */
@@ -158,4 +160,7 @@
   .rb-hmw__questions { flex-direction: column; gap: 16px; padding-bottom: 16px; }
   .rb-hmw__questions p { font-size: 20px; }
   .rb-hmw__divider { flex-basis: 1px; height: 1px; }
+  .rb-pair { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; }
+  .rb-pair__barrier { grid-column: 1 / -1; }
+  .rb-arrow { width: 24px; height: 24px; }
 }
