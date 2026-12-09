@@ -58,7 +58,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [
@@ -195,7 +196,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [
@@ -332,7 +334,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [
@@ -468,7 +471,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [
@@ -604,7 +608,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [
@@ -740,7 +745,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [
@@ -876,7 +882,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [
@@ -1007,7 +1014,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [
@@ -1150,27 +1158,100 @@
         ],
         "stats": [
           {
-            "value": "4–5%",
+            "value": "64%",
             "description": "still active on day 30",
-            "source": "AppsFlyer, Business of Apps"
+            "source": "View UOB report, p. 40 ↗",
+            "link": "https://www.uobgroup.com/assets/web-resources/asean-insights/pdf/acss-2026-vietnam-report.pdf"
           },
           {
-            "value": "14%",
-            "description": "finish onboarding in 30 days",
-            "source": "Business of Apps"
+            "value": "88%",
+            "description": "have acted on AI money advice",
+            "source": "View UOB report, p. 36 ↗",
+            "link": "https://www.uobgroup.com/assets/web-resources/asean-insights/pdf/acss-2026-vietnam-report.pdf"
           },
           {
-            "value": "77%",
-            "description": "of VN Gen Z say saving is hard",
-            "source": "UOB ASEAN Sentiment 2025"
+            "value": "49%",
+            "description": "want AI nudges to save for goals",
+            "source": "View UOB report, p. 38 ↗",
+            "link": "https://www.uobgroup.com/assets/web-resources/asean-insights/pdf/acss-2026-vietnam-report.pdf"
           },
           {
-            "value": "79%",
-            "description": "rank scams the top digital risk",
-            "source": "Vero & Kadence, 2026"
+            "value": "85%",
+            "description": "met a scam in the past year",
+            "source": "View GASA summary ↗",
+            "link": "https://gasa.org/knowledge-base/reports/state-of-scams-in-vietnam-2026"
           }
         ],
-        "rows": []
+        "rows": [],
+        "blocks": [
+          {
+            "type": "persona",
+            "size": "medium",
+            "badge": "3 proto-personas",
+            "personas": [
+              {
+                "name": "Minh Tuấn",
+                "meta": "27y · Marketer",
+                "quote": "“Money in 3 e-wallets, 2 cards. No time to log it all.”",
+                "tag": "Barrier · Friction"
+              },
+              {
+                "name": "Linh Đan",
+                "meta": "22y · Creator",
+                "quote": "“I keep saving… until a TikTok deal shows up.”",
+                "tag": "Barrier · Impulse"
+              },
+              {
+                "name": "Hoàng Nam",
+                "meta": "30y · Freelancer",
+                "quote": "“Irregular income. No bank login for a new app.”",
+                "tag": "Barrier · Trust"
+              }
+            ]
+          },
+          {
+            "type": "hmw",
+            "size": "tiny",
+            "badge": "How might we",
+            "questions": [
+              "…let people log a spend in 3 seconds, without asking for bank access?",
+              "",
+              ""
+            ],
+            "note": "Primary of five “How might we” questions"
+          },
+          {
+            "type": "barrier",
+            "size": "small",
+            "badge": "Barrier → Pillar",
+            "pairs": [
+              {
+                "barrier": "Manual entry is a chore",
+                "pillar": "Voice & chat capture"
+              },
+              {
+                "barrier": "Money in too many wallets",
+                "pillar": "One honest total"
+              },
+              {
+                "barrier": "Apps react after the overspend",
+                "pillar": "Nudge before the buy"
+              },
+              {
+                "barrier": "Afraid to link a bank",
+                "pillar": "Value before bank access"
+              }
+            ],
+            "note": "Every number is a hypothesis until validated with interviews."
+          },
+          {
+            "type": "ia",
+            "size": "small",
+            "badge": "Information Architecture",
+            "image": "assets/uploads/projects/perfima/research/information-architecture-mxfx1u7x.2112x1404.b3a8ce.webp",
+            "alt": ""
+          }
+        ]
       },
       "demo": {
         "sections": [
@@ -1285,7 +1366,8 @@
         "title": "",
         "methods": [],
         "stats": [],
-        "rows": []
+        "rows": [],
+        "blocks": []
       },
       "demo": {
         "sections": [],
@@ -1297,6 +1379,45 @@
         }
       },
       "external": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "persona",
+      "name": "Persona",
+      "badge": "3 proto-personas",
+      "sizes": [
+        "large",
+        "medium"
+      ]
+    },
+    {
+      "type": "hmw",
+      "name": "How Might We",
+      "badge": "How might we",
+      "sizes": [
+        "large",
+        "medium",
+        "tiny"
+      ]
+    },
+    {
+      "type": "barrier",
+      "name": "Barrier & Pillar",
+      "badge": "Barrier → Pillar",
+      "sizes": [
+        "medium",
+        "small"
+      ]
+    },
+    {
+      "type": "ia",
+      "name": "Information Architecture",
+      "badge": "Information Architecture",
+      "sizes": [
+        "large",
+        "small"
+      ]
     }
   ]
 }
