@@ -3,7 +3,7 @@
 // - ResearchBlocks: danh sách block trong tab Research của 1 project.
 import { html, useState } from '../vendor/standalone.module.js';
 import { store, bind } from '../store.js';
-import { Button, Card, Input, Select, Divider, Row, Upload, AccordionList, AddLink, Modal, RadioCard } from '../ui.js';
+import { Button, Card, Input, Select, Divider, Row, Upload, AccordionList, AddLink, Modal, RadioCard, Switch } from '../ui.js';
 import { BlocksPreview } from '../preview.js';
 import { BLOCK_TYPES, BLOCK_SIZES, typeOf, sizeOf, libraryOf, newBlock, changeBlockType } from '../seed.js';
 import { hmwCount } from '../../../assets/site/research-blocks.js';
@@ -197,6 +197,7 @@ export function ResearchBlocks({ p }) {
             />
           <//>
           <${Input} label="Badge" ...${bind(b, 'badge')} />
+          <${Switch} label="Dùng màu neutral (thay màu theme project)" checked=${!!b.neutral} onChange=${(v) => ((b.neutral = v), store.touch())} />
           <${BlockFields} b=${b} folder=${`projects/${p.slug}/research`} />
         `;
       }}
