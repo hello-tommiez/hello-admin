@@ -13,6 +13,15 @@
 .rb-scope[data-theme='blue'] { --p-soft: #e0ecff; --p-line: #bcd3fb; --p-ink: #1d4ed8; --p-strong: #2f6fed; --p-on-strong: #fff; }
 .rb-scope[data-theme='purple'] { --p-soft: #fcf3ff; --p-line: #ded0ff; --p-ink: #6043d1; --p-strong: #7c59f1; --p-on-strong: #fff; }
 
+/* Block bật "Dùng màu neutral": bỏ màu project, dùng bảng neutral của theme. */
+.rb-block[data-tone='neutral'] {
+  --p-soft: var(--bg-section, #f8f8f8);
+  --p-line: var(--border-divider, #e6e6e6);
+  --p-ink: var(--text-default, #2f2f2f);
+  --p-strong: var(--bg-inverse, #2f2f2f);
+  --p-on-strong: var(--text-inverse, #fff);
+}
+
 .rb-grid {
   --rb-text: var(--text-default, #2f2f2f);
   --rb-supporting: var(--text-supporting, #464646);
@@ -69,7 +78,7 @@
 .rb-badge--soft { background: var(--p-soft); color: var(--p-ink); }
 .rb-badge--on-strong { background: var(--rb-surface); color: var(--p-ink); }
 .rb-card { background: var(--rb-surface); border: 1px solid var(--rb-border); border-radius: 12px; }
-.rb-note { font-size: 12px; color: var(--rb-hint); width: 100%; }
+.rb-note { font-size: 12px; color: var(--rb-hint); width: 100%; margin-top: auto; } /* luôn nằm cuối card */
 .rb-note--on-strong { font-size: 14px; color: var(--p-on-strong); }
 
 /* ---------- Persona ---------- */

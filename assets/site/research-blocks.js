@@ -151,7 +151,7 @@ function ia(b, img) {
 const RENDER = { persona, hmw, barrier, ia };
 
 /**
- * Lưới block. blocks: [{ type, size, badge, ...dữ liệu theo loại }] — type 'blank' = ô trống (preview thư viện).
+ * Lưới block. blocks: [{ type, size, badge, neutral?, ...dữ liệu theo loại }] — neutral: dùng màu neutral thay màu project — type 'blank' = ô trống (preview thư viện).
  * img(path, alt) → chuỗi <img>; img.placeholder(label) (tuỳ chọn) → khung giữ chỗ khi chưa có ảnh.
  */
 export function renderBlocks(blocks = [], img = () => '') {
@@ -160,7 +160,8 @@ export function renderBlocks(blocks = [], img = () => '') {
       const size = sizeOf(b.size);
       if (b.type === 'blank') return `<div class="rb-blank" style="--span:${size.span}" aria-hidden="true"></div>`;
       const inner = RENDER[b.type]?.(b, img);
-      return inner ? `<div class="rb-block rb-${b.type}-block" data-size="${size.id}" style="--span:${size.span}">${inner}</div>` : '';
+      const tone = b.neutral ? ' data-tone="neutral"' : '';
+      return inner ? `<div class="rb-block rb-${b.type}-block" data-size="${size.id}"${tone} style="--span:${size.span}">${inner}</div>` : '';
     })
     .filter(Boolean);
   return items.length ? `<div class="rb-grid">${items.join('')}</div>` : '';
