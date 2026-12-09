@@ -2578,3 +2578,129 @@ textarea::placeholder {
 .upload-zone.is-busy,
 .upload-preview.is-busy { pointer-events: none; opacity: 0.6; cursor: progress; animation: upload-pulse 1.2s ease-in-out infinite; }
 @keyframes upload-pulse { 50% { opacity: 0.35; } }
+
+/* ============ Research blocks (Figma: CMS · Blocks) ============ */
+.split-lib {
+  grid-template-columns: 360px minmax(0, 1fr);
+}
+.lib-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lib-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  color: var(--text-default);
+  text-decoration: none;
+}
+.lib-item:hover {
+  background: var(--bg-section);
+}
+.lib-item.is-active {
+  background: var(--bg-selected);
+}
+.lib-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 14px;
+}
+.lib-text small {
+  font-size: 12px;
+  color: var(--text-supporting);
+}
+.lib-count {
+  font-size: 10px;
+  color: var(--text-hint);
+  white-space: nowrap;
+}
+.check-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.check-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-container);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+.check-card:hover {
+  background: var(--bg-section);
+}
+.check-card.is-checked {
+  background: var(--bg-selected);
+  border: 2px solid var(--border-interactive);
+  padding: 13px 15px;
+}
+.check-card input {
+  accent-color: var(--brand);
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+}
+.check-card span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.check-card strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.check-card small {
+  font-size: 12px;
+  color: var(--text-supporting);
+}
+.scale-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.scale-row {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.scale-meta {
+  display: flex;
+  flex-direction: column;
+}
+.scale-meta strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+.scale-meta small {
+  font-size: 10px;
+  color: var(--text-supporting);
+}
+.scale-preview {
+  padding: 8px;
+  border-radius: var(--radius-card);
+  background: var(--bg-section);
+}
+.pv-blocks {
+  width: 100%;
+  overflow: hidden;
+}
+.pv-section .pv-blocks {
+  margin-top: 6px;
+}
+@media (max-width: 1100px) {
+  .split-lib {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .check-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
