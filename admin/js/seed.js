@@ -101,6 +101,7 @@ export function changeBlockType(block, library, type) {
   const prev = libraryOf(library, block.type);
   const next = newBlock(library, type, block.size);
   if (block.badge && block.badge !== prev.badge) next.badge = block.badge;
+  if (block.neutral) next.neutral = true;
   Object.keys(block).forEach((k) => delete block[k]);
   Object.assign(block, next);
 }
