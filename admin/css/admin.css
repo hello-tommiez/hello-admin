@@ -234,6 +234,9 @@ code {
   flex: 1;
   min-width: 0;
   overflow-y: auto;
+  /* Giữ chỗ cho scrollbar: nếu không, scrollbar bật/tắt làm đổi bề rộng → preview blocks (zoom theo bề rộng)
+     đổi chiều cao → scrollbar lại tắt/bật… → trang giật liên tục khi nội dung cao xấp xỉ màn hình. */
+  scrollbar-gutter: stable;
   display: flex;
   flex-direction: column;
 }
