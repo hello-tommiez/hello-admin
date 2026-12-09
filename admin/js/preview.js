@@ -1,8 +1,9 @@
 // Preview nháp: dựng lại các section của website từ dữ liệu đang sửa (chưa cần Save).
-import { html, useState } from './vendor/standalone.module.js';
+import { html, useState, useRef, useLayoutEffect } from './vendor/standalone.module.js';
 import { store } from './store.js';
 import { Segmented, Divider } from './ui.js';
 import { PROJECT_COLORS, DEMO_KINDS, demoSpec } from './seed.js';
+import { renderBlocks } from '../../assets/site/research-blocks.js';
 
 const Img = ({ src, class: cls = '', label }) =>
   src
@@ -19,6 +20,44 @@ const Lines = ({ text = '' }) =>
     .map((l) => html`<p class="pv-line">${l}</p>`);
 
 const colorOf = (id) => PROJECT_COLORS.find((c) => c.id === id) || PROJECT_COLORS[2];
+
+// ---------- Research blocks (cùng markup + CSS với website, thu nhỏ bằng zoom) ----------
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+const blockImg = (path, alt) =>
+  `<img src="${store.imgUrl(path).replace(/[&<>"]/g, (c) => ESC[c])}" alt="${String(alt || '').replace(/[&<>"]/g, (c) => ESC[c])}" />`;
+blockImg.placeholder = (label) => `<div class="rb-ia__ph">${label}</div>`;
+
+/**
+ * Dựng blocks ở kích thước thật (desktop 1200 · mobile 350) rồi thu nhỏ vừa khung.
+ * width: cố định bề rộng (bỏ qua chế độ Desktop/Mobile của PreviewCard).
+ */
+export function BlocksPreview({ blocks, color = 'yellow', width }) {
+  const ref = useRef(null);
+  const [box, setBox] = useState({ w: width || 1200, z: 0 });
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      const mobile = !width && el.closest('.pv')?.dataset.device === 'mobile';
+      const w = width || (mobile ? 350 : 1200);
+      setBox({ w, z: el.clientWidth / w });
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [width]);
+  const markup = renderBlocks(blocks, blockImg);
+  if (!markup) return null;
+  return html`<div class="pv-blocks" ref=${ref}>
+    <div
+      class="rb-scope"
+      data-theme=${color}
+      style=${{ width: `${box.w}px`, zoom: box.z || 0.0001 }}
+      dangerouslySetInnerHTML=${{ __html: markup }}
+    ></div>
+  </div>`;
+}
 
 export function PreviewCard({ path, eyebrow, title = 'Preview', children, devices = true }) {
   const [device, setDevice] = useState('desktop');
@@ -199,11 +238,13 @@ export function ResearchPreview({ p }) {
     <div class="pv-stats">
       ${r.stats.map(
         (s) => html`<div style=${{ background: c.soft }}>
-          <strong style=${{ color: c.strong }}>${s.value}</strong><span>${s.description}</span><small>${s.source}</small>
+          <strong style=${{ color: c.strong }}>${s.value}</strong><span>${s.description}</span>
+          <small style=${{ color: c.strong }}>${s.source}</small>
         </div>`,
       )}
     </div>
-    <${Rows} rows=${r.rows} color=${c} />
+    <${BlocksPreview} blocks=${r.blocks || []} color=${c.id} />
+    <${Rows} rows=${r.rows || []} color=${c} />
   </div>`;
 }
 

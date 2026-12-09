@@ -6,6 +6,7 @@ import { Button, Tabs } from './ui.js';
 import { LoginPage } from './pages/login.js';
 import { AboutPage, ABOUT_TABS } from './pages/about.js';
 import { ProjectList, ProjectEditor, PROJECT_TABS } from './pages/projects.js';
+import { BlocksPage } from './pages/blocks.js';
 import { PortfolioPage, SitePage, PORTFOLIO_TABS, SITE_TABS } from './pages/portfolio-site.js';
 
 // ---------- Router (hash) ----------
@@ -111,8 +112,7 @@ function resolve(route) {
       return { section, title: 'Portfolio', tabs: tabsFor(PORTFOLIO_TABS, '#/portfolio', tab), body: html`<${PortfolioPage} />` };
     }
     case 'blocks':
-      // Thiết kế trang Blocks chưa chốt: chỉ giữ chỗ cho mục menu.
-      return { section, title: 'Research blocks', body: html`<p class="empty">Trang Research blocks sẽ làm khi có thiết kế.</p>` };
+      return { section, title: 'Research blocks', body: html`<${BlocksPage} type=${a} key=${a || ''} />` };
     case 'site': {
       const tab = pick(SITE_TABS, a);
       return { section, title: 'Site settings', tabs: tabsFor(SITE_TABS, '#/site', tab), body: html`<${SitePage} tab=${tab} key=${tab} />` };

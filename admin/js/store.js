@@ -1,6 +1,6 @@
 import config from '../config.js';
 import { GitHub, DemoGitHub } from './github.js';
-import { seed } from './seed.js';
+import { seed, defaultLibrary, normalizeBlock } from './seed.js';
 import { SEO_PAGES, applySeo } from './seo-html.js';
 
 const TOKEN_KEY = 'tm-cms-token';
@@ -307,6 +307,9 @@ export const store = {
   },
 
   // ---------- Helpers ----------
+  get blockLibrary() {
+    return this.content.projects?.blocks || [];
+  },
   get projects() {
     return this.content.projects?.items || [];
   },
@@ -323,6 +326,16 @@ function migrate(k, d) {
       if (!Array.isArray(it.projects)) it.projects = it.project ? [it.project] : [];
       delete it.project;
     });
+  // Research blocks: thư viện block (projects.json · blocks) + research.blocks của từng project.
+  if (k === 'projects' && d) {
+    if (!Array.isArray(d.blocks)) d.blocks = defaultLibrary();
+    d.items?.forEach((p) => {
+      if (!p.research) return;
+      if (!Array.isArray(p.research.blocks)) p.research.blocks = [];
+      if (!Array.isArray(p.research.rows)) p.research.rows = [];
+      p.research.blocks.forEach(normalizeBlock);
+    });
+  }
   return d;
 }
 

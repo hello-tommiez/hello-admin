@@ -1,3 +1,5 @@
+import { BLOCK_TYPES, BLOCK_SIZES, typeOf, sizeOf } from '../../assets/site/research-blocks.js';
+
 /** Tên website — đuôi chung của mọi tiêu đề tab: "[Tên trang] · Tommiez's Portfolio". */
 export const DEFAULT_SITE_NAME = "Tommiez's Portfolio";
 
@@ -74,6 +76,48 @@ export function setDemoRow(row, kind, ui) {
 
 export const newDemoRow = (kind = 'split', ui = 'desktop') => setDemoRow({ cells: [] }, kind, ui);
 
+// ---------- Research blocks (Figma: CMS · Blocks) ----------
+// Thư viện block (projects.json · blocks): tên, badge mặc định, vị trí cột cho phép của từng loại.
+// Giao diện mỗi loại do code dựng (assets/site/research-blocks.js) — CMS chỉ chỉnh các mặc định này.
+export { BLOCK_TYPES, BLOCK_SIZES, typeOf, sizeOf };
+export const defaultLibrary = () => BLOCK_TYPES.map((t) => ({ type: t.id, name: t.name, badge: t.badge, sizes: [...t.sizes] }));
+
+/** Mục thư viện của 1 loại (bổ sung mặc định nếu thiếu). */
+export function libraryOf(library = [], type) {
+  const t = typeOf(type) || BLOCK_TYPES[0];
+  const lib = library.find((l) => l.type === t.id) || {};
+  const sizes = BLOCK_SIZES.map((s) => s.id).filter((id) => (lib.sizes || t.sizes).includes(id));
+  return { type: t.id, name: lib.name || t.name, badge: lib.badge ?? t.badge, sizes: sizes.length ? sizes : [...t.sizes] };
+}
+
+/** Block mới trong tab Research của project. */
+export function newBlock(library, type, size) {
+  const lib = libraryOf(library, type);
+  return { type: lib.type, size: lib.sizes.includes(size) ? size : lib.sizes[0], badge: lib.badge, ...typeOf(lib.type).fields() };
+}
+
+/** Đổi loại block: giữ vị trí cột nếu loại mới cho phép, badge đổi theo mặc định nếu chưa sửa tay. */
+export function changeBlockType(block, library, type) {
+  const prev = libraryOf(library, block.type);
+  const next = newBlock(library, type, block.size);
+  if (block.badge && block.badge !== prev.badge) next.badge = block.badge;
+  Object.keys(block).forEach((k) => delete block[k]);
+  Object.assign(block, next);
+}
+
+/** Bổ sung field còn thiếu (dữ liệu cũ, hoặc JSON sửa tay). */
+export function normalizeBlock(b) {
+  const t = typeOf(b.type) || BLOCK_TYPES[0];
+  const base = t.fields();
+  b.type = t.id;
+  if (!BLOCK_SIZES.some((s) => s.id === b.size)) b.size = t.sizes[0];
+  Object.keys(base).forEach((k) => {
+    if (b[k] === undefined) b[k] = base[k];
+    else if (Array.isArray(base[k])) while (b[k].length < base[k].length) b[k].push(base[k][b[k].length]);
+  });
+  return b;
+}
+
 export const newProject = (slug, name) => ({
   slug,
   color: 'yellow',
@@ -92,7 +136,7 @@ export const newProject = (slug, name) => ({
   external: false,
   howItWorks: { title: '', steps: [] },
   brief: { text: '', audience: [], challengeStat: '', challengeText: '', challengeSteps: ['', '', ''] },
-  research: { enabled: false, badge: 'Research', title: '', methods: [], stats: [], rows: [] },
+  research: { enabled: false, badge: 'Research', title: '', methods: [], stats: [], blocks: [], rows: [] },
   demo: {
     sections: [],
     outcome: { badge: 'Outcome', title: '', description: '', image: '' },
@@ -260,6 +304,7 @@ export const seed = {
   },
 
   projects: {
+    blocks: defaultLibrary(),
     items: [
       project({
         slug: 'kamito-zma',
@@ -356,7 +401,13 @@ export const seed = {
             { value: '77%', description: 'of VN Gen Z say saving is hard', source: 'UOB ASEAN Sentiment 2025' },
             { value: '79%', description: 'rank scams the top digital risk', source: 'Vero & Kadence, 2026' },
           ],
-          rows: [newRow('2-1', ['Proto-personas', 'How might we']), newRow('2', ['Insight → decision', 'Information architecture'])],
+          blocks: [
+            { type: 'persona', size: 'medium', badge: '3 proto-personas', ...typeOf('persona').sample() },
+            { type: 'hmw', size: 'tiny', badge: 'How might we', ...typeOf('hmw').sample() },
+            { type: 'barrier', size: 'small', badge: 'Barrier → Pillar', ...typeOf('barrier').sample() },
+            { type: 'ia', size: 'small', badge: 'Information Architecture', image: '', alt: '' },
+          ],
+          rows: [],
         },
       }),
       project({
