@@ -59,7 +59,7 @@ export class GitHub {
   }
 
   async req(path, { method = 'GET', body, accept } = {}) {
-    const res = await fetch(API + path, {
+    const init = {
       method,
       headers: {
         Authorization: `Bearer ${this.token}`,
@@ -69,7 +69,26 @@ export class GitHub {
       },
       body: body ? JSON.stringify(body) : undefined,
       cache: 'no-store',
-    });
+    };
+    // "Failed to fetch" = lỗi mạng (rớt kết nối, VPN/proxy, extension chặn) — không có response.
+    // Mọi bước ghi ở đây đều an toàn để gửi lại (blob/tree/commit trùng nội dung, PATCH ref cùng sha),
+    // nên thử lại vài lần trước khi báo lỗi.
+    let res;
+    for (let attempt = 0; ; attempt++) {
+      try {
+        res = await fetch(API + path, init);
+        break;
+      } catch (e) {
+        if (attempt >= 2) {
+          const step = path.replace(this.repoPath, '').split('?')[0] || path;
+          throw new GitHubError(
+            0,
+            `không kết nối được GitHub (${method} ${step}). Kiểm tra mạng/VPN, tắt extension chặn quảng cáo cho trang này rồi Save lại.`,
+          );
+        }
+        await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+      }
+    }
     if (!res.ok) {
       let msg = res.statusText;
       try {
