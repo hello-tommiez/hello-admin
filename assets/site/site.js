@@ -32,6 +32,8 @@ const out = (v) => {
 export const html = (strings, ...values) =>
   raw(strings.reduce((acc, s, i) => acc + s + (i < values.length ? out(values[i]) : ''), ''));
 export const render = (el, tpl) => (el.innerHTML = out(tpl));
+/** html`` → chuỗi HTML (để ghép với module trả về chuỗi, vd research-blocks.js). */
+export const toHTML = (tpl) => out(tpl);
 
 // ---------- URL ----------
 /** Đường dẫn trong repo ("assets/uploads/…") → URL đầy đủ. Giữ nguyên http(s)/data. */

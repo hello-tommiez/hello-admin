@@ -1,6 +1,14 @@
 // Trang Portfolio · Project detail — dữ liệu: 1 mục trong content/projects.json.
 // URL: /portfolio/<slug>/ (qua 404.html trên GitHub Pages) hoặc /portfolio/project/?p=<slug>
-import { mount, html, Img, Tags, ProjectCard, PAGES, href, extAttrs, findProject, ROOT } from './site.js';
+import { mount, html, raw, toHTML, Img, Tags, ProjectCard, PAGES, href, extAttrs, findProject, ROOT } from './site.js';
+import { renderBlocks } from './research-blocks.js';
+
+// Style của Research blocks (file riêng, dùng chung với preview CMS) — nạp từ đây để không phải sửa các file HTML.
+if (!document.querySelector('link[data-rb]')) {
+  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: new URL('./research-blocks.css', import.meta.url).href });
+  link.dataset.rb = '';
+  document.head.appendChild(link);
+}
 
 function currentSlug() {
   const q = new URLSearchParams(location.search).get('p');
@@ -138,19 +146,26 @@ const Heading = (badge, title, tags) => html`<header class="stack-16">
 const Research = (r = {}) => {
   if (!r.enabled) return '';
   const stats = (r.stats || []).filter((s) => has(s.value));
+  const blockImg = (path, alt) => toHTML(Img(path, { alt, cls: '', sizes: '(max-width: 767px) 100vw, 1136px' }));
   return html`<section class="stack-32" id="research">
     ${Heading(r.badge, r.title, r.methods)}
     ${stats.length
       ? html`<div class="stats">
-          ${stats.map(
-            (s) => html`<div class="stat">
-              <strong class="display-md">${s.value}</strong>
-              ${s.description && html`<p class="body-lg">${s.description}</p>`}
-              ${s.source && html`<small>${s.source}</small>`}
-            </div>`,
-          )}
+          ${stats.map((s) => {
+            const link = href(s.link);
+            return html`<div class="stat">
+              <div class="stat__content">
+                <strong class="display-md">${s.value}</strong>
+                ${s.description && html`<p class="body-lg">${s.description}</p>`}
+              </div>
+              ${link
+                ? html`<a class="stat__source" href="${link}"${extAttrs(link)}>${s.source || 'Source'}</a>`
+                : s.source && html`<small class="stat__source">${s.source}</small>`}
+            </div>`;
+          })}
         </div>`
       : ''}
+    ${raw(renderBlocks(r.blocks, blockImg))}
     ${Gallery(r.rows)}
   </section>`;
 };
