@@ -19,6 +19,7 @@ import {
   move,
   slugify,
 } from '../ui.js';
+import { ResearchBlocks } from './blocks.js';
 import { PreviewCard, ProjectGeneralPreview, ResearchPreview, DemoPreview } from '../preview.js';
 import {
   PROJECT_COLORS,
@@ -397,15 +398,23 @@ function Research({ p }) {
             items=${r.stats}
             heading=${(s) => ({ title: s.value, subtitle: s.description })}
             onRemove=${(i) => (r.stats.splice(i, 1), store.touch())}
+            removeLabel="Xoá con số"
             renderBody=${(s) => html`
-              <${Input} label="Con số" ...${bind(s, 'value')} />
-              <${Input} label="Mô tả" ...${bind(s, 'description')} />
-              <${Input} label="Nguồn" ...${bind(s, 'source')} />
+              <${Input} label="Con số" placeholder="4–5%" ...${bind(s, 'value')} />
+              <${Input} label="Mô tả" placeholder="still active on day 30" ...${bind(s, 'description')} />
+              <${Row}>
+                <${Input} label="Nguồn" placeholder="AppsFlyer, Business of..." ...${bind(s, 'source')} />
+                <${Input} label="Link" placeholder="/document" ...${bind(s, 'link')} />
+              <//>
             `}
           />
-          <${AddLink} onClick=${() => (r.stats.push({ value: '', description: '', source: '' }), store.touch())}>Thêm con số<//>
-          <${Divider} label="Các hàng ảnh" />
-          <${ImageRows} rows=${r.rows} folder=${`projects/${p.slug}/research`} />
+          <${AddLink} block onClick=${() => (r.stats.push({ value: '', description: '', source: '', link: '' }), store.touch())}>Thêm con số<//>
+          <${Divider} label="Blocks" />
+          <${ResearchBlocks} p=${p} />
+          ${r.rows.length > 0 &&
+          html`<${Divider} label="Hàng ảnh (cũ)" />
+            <p class="field-hint">Hàng ảnh từ phiên bản trước, vẫn hiện dưới các block. Có thể thay bằng block rồi xoá hàng.</p>
+            <${ImageRows} rows=${r.rows} folder=${`projects/${p.slug}/research`} />`}
         </div>
       </div>
     <//>
