@@ -40,7 +40,10 @@ export function BlocksPreview({ blocks, color = 'yellow', width }) {
     const fit = () => {
       const mobile = !width && el.closest('.pv')?.dataset.device === 'mobile';
       const w = width || (mobile ? 350 : 1200);
-      setBox({ w, z: el.clientWidth / w });
+      // Làm tròn + bỏ qua khi không đổi: tránh render lại (và vòng lặp ResizeObserver) vì sai số lẻ pixel.
+      if (!el.clientWidth) return; // đang ẩn (chưa có block) — đo lại khi hiện ra
+      const z = Math.round((el.clientWidth / w) * 1e4) / 1e4;
+      setBox((b) => (b.w === w && b.z === z ? b : { w, z }));
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -48,8 +51,9 @@ export function BlocksPreview({ blocks, color = 'yellow', width }) {
     return () => ro.disconnect();
   }, [width]);
   const markup = renderBlocks(blocks, blockImg);
-  if (!markup) return null;
-  return html`<div class="pv-blocks" ref=${ref}>
+  // Luôn giữ khung (kể cả khi chưa có block) để ref + ResizeObserver được gắn ngay từ đầu:
+  // nếu trả về null, thêm block sau đó sẽ không bao giờ đo lại → zoom kẹt ở 0.0001.
+  return html`<div class="pv-blocks" ref=${ref} hidden=${!markup}>
     <div
       class="rb-scope"
       data-theme=${color}
