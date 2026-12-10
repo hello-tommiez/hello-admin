@@ -457,7 +457,9 @@ a.stat__source:hover { text-decoration: underline; }
 
   .case { padding-block: 24px 48px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-  .case-cover { height: 512px; }
+  /* Figma mobile cover 350 × 526: cao theo tỉ lệ chiều rộng nên không cắt ảnh */
+  .case-cover { height: auto; aspect-ratio: 350 / 526; }
+  .case-cover .only-mobile { object-position: center top; }
   .case-cover .only-desktop { display: none; }
   .case-cover .only-mobile { display: block; }
   .tile { padding: 24px; }
