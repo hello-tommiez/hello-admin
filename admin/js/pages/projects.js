@@ -310,7 +310,7 @@ function General({ p }) {
       <//>
       <div class="hero-uploads">
         <${Upload} kind="ratio" ratio="1200 / 512" label="Ảnh · Laptop" hint="1200 × 512" folder=${folder} name="hero" ...${bind(p, 'heroDesktop')} />
-        <${Upload} kind="ratio" ratio="350 / 512" title="" label="Ảnh · Mobile" hint="350 × 512" folder=${folder} name="hero-m" ...${bind(p, 'heroMobile')} />
+        <${Upload} kind="ratio" ratio="350 / 526" title="" label="Ảnh · Mobile" hint="File: hero-mobile@2x.png · 700 × 1052 (frame 350 × 526 @2x)" expect=${{ w: 700, h: 1052 }} folder=${folder} name="hero-m" ...${bind(p, 'heroMobile')} />
       </div>
       <${Upload} kind="ratio" ratio="768 / 360" label="Cover thẻ project" hint="768 × 360 · ≤ 500KB" folder=${folder} name="cover" ...${bind(p, 'cover')} />
       <${Row}>
