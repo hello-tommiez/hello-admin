@@ -1848,7 +1848,7 @@ textarea::placeholder {
 }
 .pv[data-device='mobile'] img.pv-only-mobile {
   display: block !important;
-  aspect-ratio: 350 / 512;
+  aspect-ratio: 350 / 526;
 }
 .pv[data-device='mobile'] .pv-only-desktop {
   display: none !important;
